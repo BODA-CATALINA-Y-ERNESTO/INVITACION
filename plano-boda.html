@@ -389,7 +389,9 @@ table.k-tbl td.num,table.k-tbl th.num{text-align:center;font-variant-numeric:tab
       <!-- Quick floating bar when element is selected -->
       <div class="quickbar" id="quickbar">
         <span class="qb-title" id="qbTitle">Elemento</span>
-        <button id="qbChild" class="sky" style="display:none" title="Agregar 1 silla extra de niño sin sobrecupo">＋👶 Silla niño</button>
+        <button id="qbSeatAdd" style="display:none;background:#24422c;border-color:#58b873;color:#d6fae0" title="Sumar 1 silla adulto a esta mesa">＋🪑 Silla</button>
+        <button id="qbSeatRem" style="display:none" title="Quitar 1 silla adulto de esta mesa">－🪑</button>
+        <button id="qbChild" class="sky" style="display:none" title="Agregar 1 silla extra de niño sin sobrecupo">＋👶 Niño</button>
         <button id="qbRotL" title="Rotar -15°">↺ -15°</button>
         <button id="qbRotR" title="Rotar +15°">↻ +15°</button>
         <button id="qbRot90" title="Rotar 90°">↻ 90°</button>
@@ -409,6 +411,7 @@ table.k-tbl td.num,table.k-tbl th.num{text-align:center;font-variant-numeric:tab
         <button class="hud-btn" id="viewAllBtn">Terreno</button>
         <button class="hud-btn" id="viewClearingBtn">Claro 15×35</button>
         <button class="hud-btn" id="viewTentBtn">Carpa</button>
+        <button class="hud-btn" id="viewCeremonyBtn">🌿 Rito</button>
         <button class="hud-btn" id="viewCampBtn">⛺ Camping</button>
         <button class="hud-btn" id="zoomOutBtn">－</button>
         <span class="chip" id="zoomHud" style="min-width:50px;justify-content:center">100%</span>
@@ -449,6 +452,10 @@ table.k-tbl td.num,table.k-tbl th.num{text-align:center;font-variant-numeric:tab
           <label>Categoría</label>
           <select id="neCategory">
             <option value="zone">Espacio / Estructura (CAD)</option>
+            <option value="ceremony">🌿 Rito (Semicírculo sombreado + Arco)</option>
+            <option value="firepit">🔥 Fogón + Fardos para sentarse</option>
+            <option value="parking">🅿️ Corrida de Estacionamiento</option>
+            <option value="foh">🎛️ Mesa Sonidista / FOH</option>
             <option value="campTent">⛺ Carpa Camping individual</option>
             <option value="rect10">Mesa Rect. 10 (2,40 × 0,80 m)</option>
             <option value="rect8">Mesa Rect. 8 (1,80 × 0,80 m)</option>
@@ -555,7 +562,8 @@ const DEFAULT_FB_CONFIG = {
 const DEFAULT_APPS_URL = "https://script.google.com/macros/s/AKfycbxIG0L_QuFF4zqPf9bVrf5bl-110mPqc87LpMBmpDEwXBmZ0CWNXU3zTyE1pOhpyyoS/exec";
 const USER_LABELS = {
   'recesivonacho@gmail.com': 'Nacho',
-  'catalinasalgadoruz@gmail.com': 'Cata'
+  'catalinasalgadoruz@gmail.com': 'Cata',
+  'rquiroznakai@gmail.com': 'Romi'
 };
 const FB_NODE = 'plano_cad_v2';
 const STORAGE_KEY = 'ce27CadLayoutV3';
@@ -591,14 +599,14 @@ const PRESETS = [
   {name:'Mesa Rect. 10', cat:'rect10', shape:'rect', w:0.8, h:2.4, color:'#d9c396', sub:'10 puestos'},
   {name:'Mesa Rect. 8',  cat:'rect8',  shape:'rect', w:0.8, h:1.8, color:'#d9c396', sub:'8 puestos'},
   {name:'Mesa Redonda',  cat:'round10',shape:'circle',w:1.8,h:1.8, color:'#d9c396', sub:'10 puestos'},
+  {name:'Rito Semicírculo',cat:'ceremony',shape:'rect',w:18.0,h:9.0,color:'#d8ceb3', sub:'~125 pers. + Arco'},
+  {name:'Fogón + Fardos',cat:'firepit',shape:'circle',w:5.6, h:5.6, color:'#e08238', sub:'6 fardos'},
+  {name:'Sonidista / FOH',cat:'foh',   shape:'rect', w:2.0, h:2.0, color:'#4a6fa5', sub:'Consola audio/luces'},
+  {name:'Estac. Corrida',cat:'parking',shape:'rect', w:4.0, h:58.0,color:'#2d6ba8', sub:'4m entre pinos'},
   {name:'Carpa Camping', cat:'campTent',shape:'rect', w:2.6, h:3.0, color:'#4fa876', sub:'2 pers.'},
   {name:'Toldo / Carpa', cat:'zone', shape:'rect', w:3.0, h:3.0, color:'#e8dcc2', sub:'3 × 3 m'},
   {name:'Barra extra',   cat:'zone', shape:'rect', w:2.0, h:4.0, color:'#a97744', sub:'Tragos'},
-  {name:'Auto (ref.)',   cat:'zone', shape:'rect', w:1.85,h:4.5, color:'#4c7ca8', sub:'Vehículo'},
   {name:'Baño VIP / Quím',cat:'zone', shape:'rect', w:2.2, h:5.5, color:'#cdd8d6', sub:'Baños'},
-  {name:'Parlante / Luz',cat:'zone', shape:'rect', w:0.7, h:0.7, color:'#3a4448', sub:'Audio/FX'},
-  {name:'Generador',     cat:'zone', shape:'rect', w:2.4, h:1.1, color:'#c98a32', sub:'Energía'},
-  {name:'Zona Fotocall', cat:'zone', shape:'rect', w:3.0, h:1.5, color:'#c979a8', sub:'Backdrop LED'},
   {name:'Zona Libre',    cat:'zone', shape:'rect', w:4.0, h:4.0, color:'#6994c9', sub:'Personalizado'}
 ];
 
@@ -748,6 +756,92 @@ function shortCampLabel(name) {
 }
 
 /* ==================== INITIAL STATE ==================== */
+function createV4Extras() {
+  return [
+    {
+      id: 'ceremony',
+      name: 'Rito · Semicírculo Sombreado + Arco',
+      sub: 'Base límite terreno · ~125 pers.',
+      kind: 'ceremony',
+      shape: 'rect',
+      x: -2.0,
+      y: 40.5,
+      w: 18.0,
+      h: 9.0,
+      angle: 0,
+      color: '#d8ceb3',
+      locked: false,
+      zOrder: 2
+    },
+    {
+      id: 'firepit1',
+      name: 'Fogón 1 + Fardos',
+      sub: '6 fardos (~15 pers.)',
+      kind: 'firepit',
+      shape: 'circle',
+      x: 3.0,
+      y: -6.5,
+      w: 5.6,
+      h: 5.6,
+      bales: 6,
+      angle: 0,
+      color: '#e08238',
+      locked: false,
+      zOrder: 3
+    },
+    {
+      id: 'firepit2',
+      name: 'Fogón 2 + Fardos',
+      sub: '6 fardos (~15 pers.)',
+      kind: 'firepit',
+      shape: 'circle',
+      x: -10.0,
+      y: 5.5,
+      w: 5.6,
+      h: 5.6,
+      bales: 6,
+      angle: 0,
+      color: '#e08238',
+      locked: false,
+      zOrder: 3
+    },
+    {
+      id: 'parking2',
+      name: 'Estacionamientos 2 (2ª corrida)',
+      sub: '4,0 m ancho · pinos c/ 2,5 m',
+      kind: 'parking',
+      shape: 'rect',
+      x: 24.8,
+      y: 27.0,
+      w: 4.0,
+      h: 58.0,
+      angle: 0,
+      color: '#2d6ba8',
+      locked: false,
+      zOrder: 1
+    },
+    {
+      id: 'foh',
+      name: 'Mesa Sonidista / FOH',
+      sub: '2,0 × 2,0 m · Consola audio/luces',
+      kind: 'foh',
+      shape: 'rect',
+      x: 2.0,
+      y: 26.5,
+      w: 2.0,
+      h: 2.0,
+      angle: 0,
+      color: '#4a6fa5',
+      locked: false,
+      zOrder: 4
+    }
+  ];
+}
+
+function sanitizeForFirebase(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
+
 function buildInitial() {
   const spec = {
     '1':  {pieces:['rect10','rect10'], x:4.0,  y:12.6, angle:0, extraChildSeats:0},
@@ -795,6 +889,7 @@ function buildInitial() {
       name: 'Grupo ' + g,
       group: g,
       pieces: sp.pieces.map(type => ({type})),
+      extraAdultSeats: 0,
       extraChildSeats: sp.extraChildSeats || 0,
       x: sp.x,
       y: sp.y,
@@ -830,7 +925,8 @@ function buildInitial() {
     {id:'lineR',   name:'Line Array R', sub:'PA Der', kind:'speaker', shape:'rect', x:9.4, y:32.1, w:0.6, h:0.8, angle:0, color:'#2c3333', locked:false, zOrder:6},
     {id:'sub',     name:'Subwoofer', sub:'Sub', kind:'sub', shape:'rect', x:7.0, y:31.3, w:0.9, h:0.7, angle:0, color:'#232929', locked:false, zOrder:6},
     {id:'fillL',   name:'Caja activa L', sub:'Comedor L', kind:'speaker', shape:'rect', x:2.9, y:17.5, w:0.5, h:0.65, angle:15, color:'#2c3333', locked:false, zOrder:6},
-    {id:'fillR',   name:'Caja activa R', sub:'Comedor R', kind:'speaker', shape:'rect', x:11.1, y:17.5, w:0.5, h:0.65, angle:-15, color:'#2c3333', locked:false, zOrder:6}
+    {id:'fillR',   name:'Caja activa R', sub:'Comedor R', kind:'speaker', shape:'rect', x:11.1, y:17.5, w:0.5, h:0.65, angle:-15, color:'#2c3333', locked:false, zOrder:6},
+    ...createV4Extras()
   ];
 
   // Crear carpas individuales ubicadas limpiamente en los pasillos entre hileras de pinos del camping
@@ -862,7 +958,8 @@ function buildInitial() {
   });
 
   return {
-    schemaVersion: 3,
+    schemaVersion: 4,
+    v4ExtrasAdded: true,
     updatedAt: new Date().toISOString(),
     lastDriveSync: null,
     tables,
@@ -889,11 +986,13 @@ function saveSettings() {
 
 function normalizeState(raw) {
   const def = buildInitial();
-  const s = Object.assign({}, def, raw || {});
+  const cleanRaw = raw ? sanitizeForFirebase(raw) : {};
+  const s = Object.assign({}, def, cleanRaw);
   s.tables = Array.isArray(s.tables) ? s.tables.map(t => ({
     ...t,
     angle: t.angle !== undefined ? t.angle : (t.orientation === 'h' ? 90 : 0),
     locked: !!t.locked,
+    extraAdultSeats: Number(t.extraAdultSeats) || 0,
     extraChildSeats: Math.max(0, Number(t.extraChildSeats) || 0),
     guests: Array.isArray(t.guests) ? t.guests.map(g => ({
       ...g,
@@ -902,13 +1001,25 @@ function normalizeState(raw) {
       dietManual: !!g.dietManual,
       allergy: g.allergy || '',
       driveAllergy: g.driveAllergy !== undefined ? g.driveAllergy : (g.allergy || ''),
-      allergyManual: !!g.allergyManual
+      allergyManual: !!g.allergyManual,
+      nameManual: !!g.nameManual,
+      groupManual: !!g.groupManual,
+      familyManual: !!g.familyManual
     })) : []
   })) : def.tables;
   s.aux = Array.isArray(s.aux) ? s.aux : def.aux;
+  // Inyectar una sola vez los nuevos elementos (Rito, Fogones, Estac. 2, FOH) sin tocar tu orden actual de mesas/invitados
+  if (!cleanRaw.v4ExtrasAdded) {
+    const existingIds = new Set(s.aux.map(a => a.id));
+    createV4Extras().forEach(item => {
+      if (!existingIds.has(item.id)) s.aux.push(item);
+    });
+    s.v4ExtrasAdded = true;
+    s.schemaVersion = 4;
+  }
   s.unassignedGuests = Array.isArray(s.unassignedGuests) ? s.unassignedGuests : [];
   s.measurements = Array.isArray(s.measurements) ? s.measurements : [];
-  return s;
+  return sanitizeForFirebase(s);
 }
 
 const INITIAL = buildInitial();
@@ -996,29 +1107,32 @@ function setSyncUI(mode, text) {
   pill.className = 'stat' + (mode === 'live' ? ' live' : (mode === 'err' ? ' warn' : ''));
 }
 
-function persistState() {
+function persistState(immediate = false) {
   state.updatedAt = new Date().toISOString();
   state.updatedBy = currentUser ? currentUser.email : 'local';
   state.lastClientId = clientId;
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  const payload = sanitizeForFirebase(state);
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (e) {}
 
   if (fbLive && fbDb && currentUser) {
     setSyncUI('saving', 'Guardando…');
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => {
+    const doWrite = () => {
       suppressNextRemote = true;
-      fbDb.ref(FB_NODE).set(state)
+      fbDb.ref(FB_NODE).set(payload)
         .then(() => {
           setSyncUI('live', 'En vivo · ' + shortUser(currentUser.email, currentUser.displayName));
-          setTimeout(() => { suppressNextRemote = false; }, 350);
+          setTimeout(() => { suppressNextRemote = false; }, 400);
         })
         .catch(err => {
           suppressNextRemote = false;
           const m = String(err && err.message || err);
           setSyncUI('err', m.toLowerCase().includes('permission') ? 'Sin permiso' : 'Error nube');
-          toast('Error guardando en Firebase: ' + m, 4500);
+          toast('Error guardando en Firebase: ' + m, 5000);
         });
-    }, 220);
+    };
+    if (immediate) doWrite();
+    else saveTimer = setTimeout(doWrite, 220);
   }
 }
 
@@ -1068,7 +1182,7 @@ function attachFirebaseListeners(user) {
     fbLive = true;
     setSyncUI('live', 'En vivo · ' + shortUser(user.email, user.displayName));
     if (!val) {
-      fbDb.ref(FB_NODE).set(state).catch(() => {});
+      fbDb.ref(FB_NODE).set(sanitizeForFirebase(state)).catch(() => {});
       return;
     }
     if (suppressNextRemote && val.lastClientId === clientId) return;
@@ -1180,9 +1294,9 @@ async function syncFromDrive() {
       if (hit) {
         const g = hit.g;
         matchedIds.add(g.id);
-        g.name = String(ig.name || g.name).trim();
-        g.group = String(ig.group || g.group || 'Mixto').trim();
-        g.family = String(ig.family || g.family || '').trim();
+        if (!g.nameManual) g.name = String(ig.name || g.name).trim();
+        if (!g.groupManual) g.group = String(ig.group || g.group || 'Mixto').trim();
+        if (!g.familyManual) g.family = String(ig.family || g.family || '').trim();
         g.invite = String(ig.invite || g.invite || g.name).trim();
         g.driveDiet = driveDiet;
         if (!g.dietManual) g.diet = driveDiet;
@@ -1296,8 +1410,11 @@ async function syncFromDrive() {
 document.getElementById('syncDriveBtn').onclick = syncFromDrive;
 
 /* ==================== GEOMETRY, SEATS (CON SILLAS NIÑO EXTRA) & SAT OVERLAP ==================== */
-function cap(t) {
+function basePiecesCap(t) {
   return t.pieces.reduce((a, p) => a + SHAPES[p.type].cap, 0) - Math.max(0, t.pieces.length - 1) * 2;
+}
+function cap(t) {
+  return Math.max(1, basePiecesCap(t) + (Number(t.extraAdultSeats) || 0));
 }
 function totalCap(t) {
   return cap(t) + Math.max(0, Number(t.extraChildSeats) || 0);
@@ -1332,41 +1449,62 @@ function tableLocalDims(t) {
 
 function tableLocalSeats(t) {
   const pts = [];
+  const adultCap = cap(t);
+  const extraAdults = Number(t.extraAdultSeats) || 0;
   const extras = Math.max(0, Number(t.extraChildSeats) || 0);
 
   if (t.pieces[0].type === 'round10') {
-    for (let i = 0; i < 10; i++) {
-      const a = Math.PI / 2 - i * Math.PI * 2 / 10;
-      pts.push({lx: Math.cos(a) * 1.22, ly: Math.sin(a) * 1.22, isChildExtra: false});
+    const rAdult = adultCap > 10 ? 1.22 + Math.min(0.22, (adultCap - 10) * 0.045) : 1.22;
+    for (let i = 0; i < adultCap; i++) {
+      const a = Math.PI / 2 - i * Math.PI * 2 / adultCap;
+      pts.push({lx: Math.cos(a) * rAdult, ly: Math.sin(a) * rAdult, isChildExtra: false});
     }
     for (let c = 0; c < extras; c++) {
-      const a = Math.PI / 2 - (c + 0.5) * Math.PI * 2 / 10;
-      pts.push({lx: Math.cos(a) * 1.15, ly: Math.sin(a) * 1.15, isChildExtra: true});
+      const a = Math.PI / 2 - (c + 0.5) * Math.PI * 2 / Math.max(1, adultCap);
+      pts.push({lx: Math.cos(a) * (rAdult - 0.07), ly: Math.sin(a) * (rAdult - 0.07), isChildExtra: true});
     }
     return pts;
   }
 
   const dims = tableLocalDims(t);
-  let yCur = -dims.h / 2;
-  const segs = [];
-  for (const p of t.pieces) {
-    const sh = SHAPES[p.type];
-    segs.push({y0: yCur, h: sh.len, side: sh.side});
-    yCur += sh.len;
-  }
-  const leftSide = [], rightSide = [];
-  for (const seg of segs) {
-    for (let j = 0; j < seg.side; j++) {
-      const f = (j + 0.5) / seg.side;
-      const ly = seg.y0 + f * seg.h;
-      leftSide.push({lx: -0.74, ly, isChildExtra: false});
-      rightSide.push({lx: 0.74, ly, isChildExtra: false});
+  if (extraAdults === 0) {
+    let yCur = -dims.h / 2;
+    const segs = [];
+    for (const p of t.pieces) {
+      const sh = SHAPES[p.type];
+      segs.push({y0: yCur, h: sh.len, side: sh.side});
+      yCur += sh.len;
     }
+    const leftSide = [], rightSide = [];
+    for (const seg of segs) {
+      for (let j = 0; j < seg.side; j++) {
+        const f = (j + 0.5) / seg.side;
+        const ly = seg.y0 + f * seg.h;
+        leftSide.push({lx: -0.74, ly, isChildExtra: false});
+        rightSide.push({lx: 0.74, ly, isChildExtra: false});
+      }
+    }
+    pts.push(...leftSide);
+    pts.push({lx: 0, ly: dims.h / 2 + 0.40, isChildExtra: false});
+    pts.push(...rightSide.reverse());
+    pts.push({lx: 0, ly: -dims.h / 2 - 0.40, isChildExtra: false});
+  } else {
+    // Distribución flexible cuando el usuario suma o resta sillas de adultos (+1/-1)
+    const hasHeads = adultCap >= 4;
+    const sideTotal = hasHeads ? (adultCap - 2) : adultCap;
+    const leftN = Math.ceil(sideTotal / 2);
+    const rightN = Math.floor(sideTotal / 2);
+    for (let i = 0; i < leftN; i++) {
+      const ly = -dims.h / 2 + ((i + 0.5) / leftN) * dims.h;
+      pts.push({lx: -0.74, ly, isChildExtra: false});
+    }
+    if (hasHeads) pts.push({lx: 0, ly: dims.h / 2 + 0.40, isChildExtra: false});
+    for (let i = rightN - 1; i >= 0; i--) {
+      const ly = -dims.h / 2 + ((i + 0.5) / rightN) * dims.h;
+      pts.push({lx: 0.74, ly, isChildExtra: false});
+    }
+    if (hasHeads) pts.push({lx: 0, ly: -dims.h / 2 - 0.40, isChildExtra: false});
   }
-  pts.push(...leftSide);
-  pts.push({lx: 0, ly: dims.h / 2 + 0.40, isChildExtra: false});
-  pts.push(...rightSide.reverse());
-  pts.push({lx: 0, ly: -dims.h / 2 - 0.40, isChildExtra: false});
 
   // Sillas extra de niño en las esquinas de la mesa rectangular
   const corners = [
@@ -1460,6 +1598,11 @@ function setViewPreset(preset) {
     cam.cx = (t ? t.x : 7) * S;
     cam.cy = -(t ? t.y : 15) * S;
     cam.zoom = 3.6;
+  } else if (preset === 'ceremony') {
+    const c = state.aux.find(a => a.kind === 'ceremony');
+    cam.cx = (c ? c.x : -2) * S;
+    cam.cy = -(c ? c.y : 40.5) * S;
+    cam.zoom = 2.6;
   } else if (preset === 'camping') {
     const c = findAux('camping');
     cam.cx = (c ? c.x : 39) * S;
@@ -1559,10 +1702,11 @@ function renderBackground(layer) {
     }
   }
 
-  // Pine trees (forest + exact 2.5m trunks along parking + real rows inside camping!)
+  // Pine trees (forest + exact 2.5m trunks along ALL parking rows + clear ceremony & firepits + camping rows!)
   if (ui.trees) {
     const gTrees = makeEl('g', {style: 'pointer-events:none'}, layer);
-    const parking = findAux('parking');
+    const parkings = state.aux.filter(a => a.kind === 'parking');
+    const clearZones = state.aux.filter(a => a.kind === 'ceremony' || a.kind === 'firepit');
     const camping = findAux('camping');
     const drawTree = (wx, wy, r = 0.95, trunk = false) => {
       makeEl('circle', {cx: wx * S, cy: -wy * S, r: r * S, fill: '#22452b', stroke: '#142e1b', 'stroke-width': 3, opacity: 0.86}, gTrees);
@@ -1584,24 +1728,29 @@ function renderBackground(layer) {
         if (wy < -13.5 && wx < 27) continue;
         if (wy >= -14.5 && wy <= 1.5 && wx >= -18 && wx <= 22.5) continue;
         if (wx >= -1.2 && wx <= 16.2 && wy >= -1.2 && wy <= 36.2) continue;
-        if (inBox(wx, wy, parking, 1.3)) continue;
+        if (parkings.some(pk => inBox(wx, wy, pk, 1.3))) continue;
+        if (clearZones.some(cz => inBox(wx, wy, cz, 1.0))) continue;
         if (inBox(wx, wy, camping, 1.2)) continue;
         if (wy < -14 && wy > -20.5) continue;
         drawTree(wx + ((Math.round(wy * 10) % 2) ? 0.3 : -0.2), wy, 0.95 + ((Math.abs(wx * 7 + wy * 3) % 3) * 0.12), false);
       }
     }
 
-    // Parking pine trunks every 2.5 m
-    if (parking) {
-      const halfW = parking.w / 2 + 0.35;
-      const halfH = parking.h / 2;
+    // Parking pine trunks every 2.5 m along EVERY parking corridor (deduplicated if two lanes share a row)
+    const drawnTrunks = [];
+    const addTrunk = (pt) => {
+      if (drawnTrunks.some(t => Math.hypot(t.x - pt.x, t.y - pt.y) < 0.9)) return;
+      drawnTrunks.push(pt);
+      drawTree(pt.x, pt.y, 0.72, true);
+    };
+    parkings.forEach(pk => {
+      const halfW = pk.w / 2 + 0.35;
+      const halfH = pk.h / 2;
       for (let ly = -halfH + 1.25; ly <= halfH - 0.5; ly += 2.5) {
-        const pL = localToWorld(parking.x, parking.y, parking.angle, -halfW, ly);
-        const pR = localToWorld(parking.x, parking.y, parking.angle,  halfW, ly);
-        drawTree(pL.x, pL.y, 0.72, true);
-        drawTree(pR.x, pR.y, 0.72, true);
+        addTrunk(localToWorld(pk.x, pk.y, pk.angle, -halfW, ly));
+        addTrunk(localToWorld(pk.x, pk.y, pk.angle,  halfW, ly));
       }
-    }
+    });
 
     // Camping pine rows (clear alleys between rows for tents!)
     if (camping) {
@@ -1717,6 +1866,152 @@ function drawZone(a, parent, campPines) {
     const t2 = makeEl('text', {x: 0, y: 205, 'font-size': 46, class: 'zone-sub'}, g);
     t2.textContent = `Pared sur ${(a.w + (a.bumpW || 3)).toFixed(1)} m → Camino · ${a.w}×${a.h} m + ${a.bumpW || 3}×${a.bumpH || 4.5} m`;
     appendHandles(g, totalW / 2, hh, 'aux', a.id, a.locked, false);
+    return;
+  }
+
+  /* RITO: SEMICÍRCULO SOMBREADO (BASE EN LÍMITE TERRENO) + ARCO CENTRAL */
+  if (a.kind === 'ceremony') {
+    const semiD = `M ${-hw} ${-hh} L ${hw} ${-hh} A ${hw} ${h} 0 0 1 ${-hw} ${-hh} Z`;
+    const ringD = `M ${-hw - 16} ${-hh - 16} L ${hw + 16} ${-hh - 16} A ${hw + 16} ${h + 32} 0 0 1 ${-hw - 16} ${-hh - 16} Z`;
+    makeEl('path', {d: ringD, class: 'hover-ring'}, g);
+
+    // Sombrilla / semicírculo sombreado translúcido
+    makeEl('path', {
+      d: semiD,
+      fill: a.color || '#d8ceb3',
+      'fill-opacity': 0.34,
+      stroke: '#e8d8ad',
+      'stroke-width': 8
+    }, g);
+
+    // Radios de sombrilla (toldo radial desde el arco)
+    for (let deg = 22.5; deg < 180; deg += 22.5) {
+      const rad = deg * Math.PI / 180;
+      makeEl('line', {
+        x1: 0, y1: -hh,
+        x2: Math.cos(rad) * hw,
+        y2: -hh + Math.sin(rad) * h,
+        stroke: 'rgba(255,244,214,0.28)',
+        'stroke-width': 3.5,
+        'stroke-dasharray': '18 12',
+        style: 'pointer-events:none'
+      }, g);
+    }
+
+    // Filas concéntricas de público (100-130 personas mirando al arco) con pasillo central
+    const rows = 5;
+    for (let r = 1; r <= rows; r++) {
+      const frac = 0.28 + (r / rows) * 0.64;
+      const rx = hw * frac;
+      const ry = h * frac;
+      // Arco izquierdo y derecho dejando pasillo central de 1.4 m
+      const gapAng = Math.min(0.32, 70 / Math.max(80, rx));
+      const a1L = Math.PI - 0.10, a2L = Math.PI / 2 + gapAng;
+      const a1R = Math.PI / 2 - gapAng, a2R = 0.10;
+      const pL1 = {x: Math.cos(a1L) * rx, y: -hh + Math.sin(a1L) * ry};
+      const pL2 = {x: Math.cos(a2L) * rx, y: -hh + Math.sin(a2L) * ry};
+      const pR1 = {x: Math.cos(a1R) * rx, y: -hh + Math.sin(a1R) * ry};
+      const pR2 = {x: Math.cos(a2R) * rx, y: -hh + Math.sin(a2R) * ry};
+      makeEl('path', {
+        d: `M ${pL1.x} ${pL1.y} A ${rx} ${ry} 0 0 0 ${pL2.x} ${pL2.y}`,
+        fill: 'none', stroke: 'rgba(255,252,240,0.62)', 'stroke-width': 12, 'stroke-dasharray': '22 14', 'stroke-linecap': 'round', style: 'pointer-events:none'
+      }, g);
+      makeEl('path', {
+        d: `M ${pR1.x} ${pR1.y} A ${rx} ${ry} 0 0 0 ${pR2.x} ${pR2.y}`,
+        fill: 'none', stroke: 'rgba(255,252,240,0.62)', 'stroke-width': 12, 'stroke-dasharray': '22 14', 'stroke-linecap': 'round', style: 'pointer-events:none'
+      }, g);
+    }
+
+    // Pasillo central hacia el arco
+    makeEl('rect', {x: -65, y: -hh + 95, width: 130, height: h - 130, rx: 14, fill: 'rgba(245,230,190,0.16)', stroke: 'rgba(245,230,190,0.35)', 'stroke-width': 3, style: 'pointer-events:none'}, g);
+
+    // Base recta resaltada (borde del terreno)
+    makeEl('line', {x1: -hw, y1: -hh, x2: hw, y2: -hh, stroke: '#f0ca7d', 'stroke-width': 14}, g);
+
+    // ARCO DEL RITO centrado sobre la base recta
+    const archW = Math.min(260, hw * 0.34);
+    makeEl('path', {
+      d: `M ${-archW / 2} ${-hh + 24} Q 0 ${-hh + 110} ${archW / 2} ${-hh + 24}`,
+      fill: 'none', stroke: '#f5b841', 'stroke-width': 18, 'stroke-linecap': 'round'
+    }, g);
+    makeEl('circle', {cx: -archW / 2, cy: -hh + 24, r: 22, fill: '#66b87c', stroke: '#fff2cc', 'stroke-width': 4}, g);
+    makeEl('circle', {cx:  archW / 2, cy: -hh + 24, r: 22, fill: '#66b87c', stroke: '#fff2cc', 'stroke-width': 4}, g);
+    const arcTxt = makeEl('text', {x: 0, y: -hh + 98, 'font-size': 42, class: 'zone-label'}, g);
+    arcTxt.textContent = '💍 ARCO RITO';
+
+    const estArea = 0.5 * Math.PI * (a.w / 2) * a.h;
+    const estCap = Math.round(estArea / 0.98);
+    const lblG = makeEl('g', {transform: `rotate(${-(a.angle || 0)})`, style: 'pointer-events:none'}, g);
+    const t1 = makeEl('text', {x: 0, y: 15, 'font-size': 62, class: 'zone-label'}, lblG);
+    t1.textContent = a.name + (a.locked ? ' 🔒' : '');
+    const t2 = makeEl('text', {x: 0, y: 82, 'font-size': 42, class: 'zone-sub'}, lblG);
+    t2.textContent = `Base ${a.w.toFixed(1)} m × Radio ${a.h.toFixed(1)} m · ~${estCap} pers.`;
+
+    appendHandles(g, hw, hh, 'aux', a.id, a.locked, true);
+    return;
+  }
+
+  /* FOGÓN + FARDOS DE PAJA PARA SENTARSE */
+  if (a.kind === 'firepit') {
+    const rad = Math.min(hw, hh);
+    makeEl('circle', {cx: 0, cy: 0, r: rad + 16, class: 'hover-ring'}, g);
+    // Zona despejada / gravilla de seguridad alrededor del fogón
+    makeEl('circle', {
+      cx: 0, cy: 0, r: rad,
+      fill: 'rgba(224,130,56,0.16)',
+      stroke: '#e8a55a',
+      'stroke-width': 6,
+      'stroke-dasharray': '16 10'
+    }, g);
+
+    // Fardos de paja dispuestos en círculo alrededor del fuego
+    const nBales = Math.max(3, Math.min(12, Math.round(Number(a.bales) || 6)));
+    const baleDist = rad * 0.70;
+    const baleLen = Math.min(115, (2 * Math.PI * baleDist / nBales) * 0.62);
+    const baleDepth = 52;
+    for (let i = 0; i < nBales; i++) {
+      const angDeg = (i * 360) / nBales;
+      const bg = makeEl('g', {transform: `rotate(${angDeg}) translate(0 ${-baleDist})`}, g);
+      makeEl('rect', {
+        x: -baleLen / 2, y: -baleDepth / 2, width: baleLen, height: baleDepth, rx: 9,
+        fill: '#d9b563', stroke: '#7a5d22', 'stroke-width': 4
+      }, bg);
+      // Amarras del fardo
+      makeEl('line', {x1: -baleLen * 0.24, y1: -baleDepth / 2, x2: -baleLen * 0.24, y2: baleDepth / 2, stroke: '#8c6925', 'stroke-width': 3}, bg);
+      makeEl('line', {x1:  baleLen * 0.24, y1: -baleDepth / 2, x2:  baleLen * 0.24, y2: baleDepth / 2, stroke: '#8c6925', 'stroke-width': 3}, bg);
+    }
+
+    // Fogón central (anillo de piedras + brasas)
+    const pitR = Math.max(46, rad * 0.24);
+    makeEl('circle', {cx: 0, cy: 0, r: pitR, fill: '#4f4a45', stroke: '#b8b0a4', 'stroke-width': 10}, g);
+    makeEl('circle', {cx: 0, cy: 0, r: pitR * 0.68, fill: '#e85d22', stroke: '#ffd166', 'stroke-width': 5}, g);
+    makeEl('circle', {cx: 0, cy: 0, r: pitR * 0.34, fill: '#ffe89e'}, g);
+
+    const lblG = makeEl('g', {transform: `rotate(${-(a.angle || 0)})`, style: 'pointer-events:none'}, g);
+    const t1 = makeEl('text', {x: 0, y: rad + 52, 'font-size': 46, class: 'zone-label'}, lblG);
+    t1.textContent = '🔥 ' + a.name + (a.locked ? ' 🔒' : '');
+    const t2 = makeEl('text', {x: 0, y: rad + 96, 'font-size': 34, class: 'zone-sub'}, lblG);
+    t2.textContent = `${nBales} fardos (~${nBales * 2}–${nBales * 3} pers.) · Ø ${a.w.toFixed(1)} m`;
+
+    appendHandles(g, hw, hh, 'aux', a.id, a.locked, true);
+    return;
+  }
+
+  /* MESA SONIDISTA / FOH */
+  if (a.kind === 'foh') {
+    makeEl('rect', {x: -hw - 12, y: -hh - 12, width: w + 24, height: h + 24, rx: 8, class: 'hover-ring'}, g);
+    makeEl('rect', {x: -hw, y: -hh, width: w, height: h, rx: 8, fill: a.color || '#4a6fa5', 'fill-opacity': 0.72, stroke: '#9cd0ff', 'stroke-width': 5}, g);
+    // Consola de mezcla esquemática arriba + espacio operador abajo
+    makeEl('rect', {x: -hw + 16, y: -hh + 14, width: w - 32, height: Math.max(36, h * 0.36), rx: 5, fill: '#1a2536', stroke: '#6cb4f5', 'stroke-width': 3}, g);
+    for (let f = -3; f <= 3; f++) {
+      makeEl('line', {x1: f * (w * 0.1), y1: -hh + 22, x2: f * (w * 0.1), y2: -hh + Math.max(36, h * 0.36) + 6, stroke: '#93dcff', 'stroke-width': 2.5}, g);
+    }
+    const lblG = makeEl('g', {transform: `rotate(${-(a.angle || 0)})`, style: 'pointer-events:none'}, g);
+    const t1 = makeEl('text', {x: 0, y: 18, 'font-size': Math.max(24, Math.min(46, Math.min(w, h) * 0.2)), class: 'zone-label'}, lblG);
+    t1.textContent = '🎛️ ' + a.name;
+    const t2 = makeEl('text', {x: 0, y: 54, 'font-size': Math.max(18, Math.min(32, Math.min(w, h) * 0.14)), class: 'zone-sub'}, lblG);
+    t2.textContent = `${a.w.toFixed(1)}×${a.h.toFixed(1)} m`;
+    appendHandles(g, hw, hh, 'aux', a.id, a.locked, true);
     return;
   }
 
@@ -2027,7 +2322,10 @@ function updateQuickbar() {
   if (!obj) { qb.classList.remove('show'); return; }
   qb.classList.add('show');
   document.getElementById('qbTitle').textContent = selected.type === 'table' ? `Mesa ${obj.number} · ${obj.name}` : obj.name;
-  document.getElementById('qbChild').style.display = selected.type === 'table' ? 'inline-block' : 'none';
+  const isTbl = selected.type === 'table';
+  document.getElementById('qbSeatAdd').style.display = isTbl ? 'inline-block' : 'none';
+  document.getElementById('qbSeatRem').style.display = isTbl ? 'inline-block' : 'none';
+  document.getElementById('qbChild').style.display = isTbl ? 'inline-block' : 'none';
   document.getElementById('qbLock').textContent = obj.locked ? '🔒 Bloqueado' : '🔓 Libre';
 }
 
@@ -2081,6 +2379,12 @@ function addInputField(parent, label, val, type, onChange, opts = {}) {
     if (opts.step !== undefined) el.step = opts.step;
     if (opts.min !== undefined) el.min = opts.min;
     if (opts.max !== undefined) el.max = opts.max;
+  }
+  if (type === 'text' || type === 'number' || type === 'color') {
+    el.addEventListener('input', () => {
+      onChange(el.value);
+      render(true);
+    });
   }
   el.addEventListener('change', () => { pushHistory(); onChange(el.value); persistState(); render(); });
   return el;
@@ -2285,6 +2589,12 @@ function renderAuxInspector(a) {
     addInputField(g2, 'Pasillo entre hileras (m)', round2(a.alleyW || 4.0), 'number', v => a.alleyW = Math.max(2.6, Number(v) || 4.0), {step: 0.25, min: 2.6});
     addInputField(g2, 'Paso troncos pino (m)', round2(a.trunkStep || 2.5), 'number', v => a.trunkStep = Math.max(1.8, Number(v) || 2.5), {step: 0.25, min: 1.8});
   }
+  if (a.kind === 'firepit') {
+    addInputField(g2, 'Cantidad de fardos', Number(a.bales) || 6, 'number', v => {
+      a.bales = Math.max(3, Math.min(12, parseInt(v, 10) || 6));
+      a.sub = `${a.bales} fardos (~${a.bales * 2}–${a.bales * 3} pers.)`;
+    }, {step: 1, min: 3, max: 12});
+  }
 
   const rotActs = makeHtml('div', {class: 'actions'}, ins);
   [[-45,'↺ -45°'],[-15,'↺ -15°'],[15,'↻ +15°'],[45,'↻ +45°'],[90,'↻ 90°']].forEach(([d, lbl]) => {
@@ -2294,11 +2604,48 @@ function renderAuxInspector(a) {
 
   if (a.kind === 'parking') {
     const carsFit = Math.max(0, Math.floor((a.h - 2) / 5.8));
-    makeHtml('div', {class: 'note', text: `Corredor de ${a.w.toFixed(1)} m × ${a.h.toFixed(1)} m entre líneas de pinos (c/ 2,5 m). En fila cómoda caben aprox. ${carsFit} autos.`}, ins);
+    const totalPark = state.aux.filter(x => x.kind === 'parking').reduce((acc, pk) => acc + Math.max(0, Math.floor((pk.h - 2) / 5.8)), 0);
+    makeHtml('div', {class: 'note', text: `Esta corrida (${a.w.toFixed(1)} × ${a.h.toFixed(1)} m) da para ~${carsFit} autos en fila cómoda. Total entre todas las corridas: ~${totalPark} autos.`}, ins);
+  } else if (a.kind === 'ceremony') {
+    const estArea = 0.5 * Math.PI * (a.w / 2) * a.h;
+    const estCap = Math.round(estArea / 0.98);
+    makeHtml('div', {class: 'note', text: `Semicírculo sombreado de ${estArea.toFixed(0)} m² (base recta ${a.w.toFixed(1)} m × radio ${a.h.toFixed(1)} m). Capacidad estimada: ~${estCap} personas mirando al arco. Gíralo con el puntito verde para apoyar la base dorada contra el límite real del terreno.`}, ins);
+  } else if (a.kind === 'firepit') {
+    const nb = Number(a.bales) || 6;
+    makeHtml('div', {class: 'note', text: `Fogón central + ${nb} fardos de paja en círculo (~${nb * 2} a ${nb * 3} personas sentadas). Mantén al menos 4 m libres de troncos secos y lona de carpa.`}, ins);
+  } else if (a.kind === 'foh') {
+    makeHtml('div', {class: 'note', text: `Sonidista / FOH (${a.w.toFixed(1)} × ${a.h.toFixed(1)} m). Ideal al costado de la pista con vista al escenario. Si mezclan con iPad puedes achicarlo a 1,2 × 0,8 m; si va a la intemperie con consola física, contempla toldo 3 × 3 m.`}, ins);
   } else if (a.kind === 'camping') {
     const addT = makeHtml('button', {text: '＋ Agregar carpa entre pinos', style: 'width:100%;background:#264631;border:1px solid var(--accent);border-radius:7px;padding:7px;font-size:11px;font-weight:600;color:#d6fae0'}, ins);
     addT.onclick = () => addQuickCampTent();
   }
+}
+
+function adjustAdultSeats(t, delta) {
+  if (!t) return;
+  const oldBase = cap(t);
+  const nextBase = oldBase + delta;
+  if (nextBase < 2) return toast('Una mesa necesita al menos 2 sillas.');
+  if (delta < 0) {
+    const occ = t.guests.find(g => g.seatIndex === oldBase - 1);
+    if (occ && !confirm(`${occ.name} está sentado en la silla #${oldBase}. ¿Quitar la silla y pasarlo a "Por asignar"?`)) return;
+  }
+  pushHistory();
+  if (delta < 0) {
+    const occ = t.guests.find(g => g.seatIndex === oldBase - 1);
+    if (occ) {
+      t.guests = t.guests.filter(g => g.id !== occ.id);
+      state.unassignedGuests.push(occ);
+    }
+  }
+  // Desplazar los índices de sillas extra de niño para que sigan quedando después de las de adultos
+  t.guests.forEach(g => {
+    if (g.seatIndex >= oldBase) g.seatIndex += delta;
+  });
+  t.extraAdultSeats = (Number(t.extraAdultSeats) || 0) + delta;
+  persistState();
+  render();
+  toast(delta > 0 ? `＋1 silla adulto en Mesa ${t.number} (ahora ${cap(t)} adultos)` : `－1 silla adulto en Mesa ${t.number} (ahora ${cap(t)} adultos)`);
 }
 
 function addChildSeatToTable(t) {
@@ -2344,6 +2691,19 @@ function renderTableInspector(t) {
   const status = makeHtml('div', {class: 'status-box' + (isOver ? ' over' : '')}, ins);
   makeHtml('strong', {text: `${adultCount}/${baseCap} adultos` + (ex ? ` · ${childCount}/${ex} niño` : '')}, status);
   makeHtml('span', {text: isOver ? `${t.guests.length - totCap} sobrecupo` : `${totCap - t.guests.length} libre(s)`}, status);
+
+  // Caja Sillas adulto (+1 / -1 silla para cuadrar mesas!)
+  const aBox = makeHtml('div', {class: 'child-box', style: 'background:#1b291e;border-color:#3a6b48'}, ins);
+  const aHdr = makeHtml('div', {class: 'child-box-hdr', style: 'color:#9de2b0'}, aBox);
+  makeHtml('span', {text: '🪑 Sillas adulto (ajustar cupo)'}, aHdr);
+  const exAd = Number(t.extraAdultSeats) || 0;
+  makeHtml('span', {text: `${baseCap}` + (exAd ? ` (${exAd > 0 ? '+' : ''}${exAd})` : '')}, aHdr);
+  const aActs = makeHtml('div', {class: 'actions', style: 'margin:0'}, aBox);
+  const addABtn = makeHtml('button', {text: '＋1 silla adulto', style: 'flex:1;background:#264631;border-color:#58b873;color:#d6fae0;font-weight:600'}, aActs);
+  addABtn.onclick = () => adjustAdultSeats(t, 1);
+  const remABtn = makeHtml('button', {text: '－1 silla'}, aActs);
+  remABtn.disabled = baseCap <= 2;
+  remABtn.onclick = () => adjustAdultSeats(t, -1);
 
   // Caja Silla extra de niño (sin sobrecupo!)
   const cBox = makeHtml('div', {class: 'child-box'}, ins);
@@ -2506,9 +2866,51 @@ function renderTableInspector(t) {
       render();
     };
 
-    // Inline editor: Menú + Restricciones/Comentarios libres
+    // Inline editor: Datos completos (Nombre, Grupo, Familia) + Menú + Restricciones/Comentarios libres
     if (isEditing) {
       const ed = makeHtml('div', {class: 'g-editor'}, card);
+
+      const lNm = makeHtml('label', {}, ed);
+      lNm.innerHTML = `<span>👤 Nombre invitado</span><span>${g.nameManual ? 'Editado' : 'Drive'}</span>`;
+      const nmIn = makeHtml('input', {type: 'text', value: g.name || ''}, ed);
+      nmIn.oninput = () => { g.name = nmIn.value; render(true); };
+      nmIn.onchange = () => {
+        const v = nmIn.value.trim();
+        if (!v) return;
+        pushHistory();
+        g.name = v;
+        g.nameManual = true;
+        persistState();
+        render();
+      };
+
+      const gfGrid = makeHtml('div', {class: 'grid', style: 'margin-bottom:0'}, ed);
+      const grpWrap = makeHtml('div', {class: 'field'}, gfGrid);
+      makeHtml('label', {text: 'Grupo'}, grpWrap);
+      const grpSel = makeHtml('select', {}, grpWrap);
+      [...GROUPS, 'Mixto'].forEach(gr => {
+        const o = makeHtml('option', {text: gr === 'Mixto' ? 'Mixto' : 'Grupo ' + gr}, grpSel);
+        o.value = gr; o.selected = String(g.group) === gr;
+      });
+      grpSel.onchange = () => {
+        pushHistory();
+        g.group = grpSel.value;
+        g.groupManual = true;
+        persistState();
+        render();
+      };
+
+      const famWrap = makeHtml('div', {class: 'field'}, gfGrid);
+      makeHtml('label', {text: 'Familia / Nota corta'}, famWrap);
+      const famIn = makeHtml('input', {type: 'text', value: g.family || ''}, famWrap);
+      famIn.onchange = () => {
+        pushHistory();
+        g.family = famIn.value.trim();
+        g.familyManual = true;
+        persistState();
+        render();
+      };
+
       const l1 = makeHtml('label', {}, ed);
       l1.innerHTML = `<span>🍽️ Preferencia de comida</span><span>${g.dietManual ? 'Editado manual' : 'Desde Drive'}</span>`;
       const dSel = makeHtml('select', {}, ed);
@@ -2678,11 +3080,11 @@ function splitCluster(t) {
   const firstGuests = list.slice(0, cut).map((g, i) => ({...g, seatIndex: i}));
   const restGuests = list.slice(cut).map((g, i) => ({...g, seatIndex: i}));
   const id = nextTableId(), num = nextTableNumber();
-  t.pieces = [first]; t.guests = firstGuests; t.extraChildSeats = 0;
+  t.pieces = [first]; t.guests = firstGuests; t.extraAdultSeats = 0; t.extraChildSeats = 0;
   const offset = localToWorld(t.x, t.y, t.angle, 0, -3.2);
   state.tables.push({
     id, number: num, name: t.name + ' · B', group: t.group,
-    pieces: rest, extraChildSeats: 0, x: round2(offset.x), y: round2(offset.y), angle: t.angle, locked: false, guests: restGuests
+    pieces: rest, extraAdultSeats: 0, extraChildSeats: 0, x: round2(offset.x), y: round2(offset.y), angle: t.angle, locked: false, guests: restGuests
   });
   selected = {type: 'table', id};
   selectedTableIds = new Set([t.id, id]);
@@ -2703,6 +3105,7 @@ function mergeSelectedTables() {
     base.guests.push(...t.guests);
     extraSum += (t.extraChildSeats || 0);
   });
+  base.extraAdultSeats = arr.reduce((acc, t) => acc + (Number(t.extraAdultSeats) || 0), 0);
   base.extraChildSeats = extraSum;
   base.guests.forEach((g, i) => g.seatIndex = i);
   base.group = arr.every(t => t.group === base.group) ? base.group : 'Mixto';
@@ -2817,6 +3220,7 @@ function duplicateSelected() {
       name: 'Mesa nueva',
       group: 'Mixto',
       pieces: structuredClone(t.pieces),
+      extraAdultSeats: Number(t.extraAdultSeats) || 0,
       extraChildSeats: 0,
       x: round2(t.x + 2.0),
       y: round2(t.y),
@@ -3277,9 +3681,9 @@ PRESETS.forEach(p => {
 });
 function toggleModalFields() {
   const cat = document.getElementById('neCategory').value;
-  const isBox = cat === 'zone' || cat === 'campTent';
+  const isTable = ['rect10', 'rect8', 'round10'].includes(cat);
   ['neShapeWrap','neWWrap','neHWrap','neColorWrap','neSubWrap'].forEach(id => {
-    document.getElementById(id).style.display = isBox ? 'flex' : 'none';
+    document.getElementById(id).style.display = isTable ? 'none' : 'flex';
   });
 }
 document.getElementById('neCategory').onchange = toggleModalFields;
@@ -3289,34 +3693,42 @@ document.getElementById('cancelNewModal').onclick = () => newModal.classList.rem
 document.getElementById('confirmNewModal').onclick = () => {
   const name = document.getElementById('neName').value.trim() || 'Elemento';
   const cat = document.getElementById('neCategory').value;
+  const isTable = ['rect10', 'rect8', 'round10'].includes(cat);
   const cx = round2(cam.cx / S);
   const cy = round2(-cam.cy / S);
   pushHistory();
-  if (cat === 'zone' || cat === 'campTent') {
-    const id = (cat === 'campTent' ? 'camp_' : 'z_') + Date.now();
+  if (!isTable) {
     const isCamp = cat === 'campTent';
+    const id = (isCamp ? 'camp_' : cat + '_') + Date.now();
     let px = cx, py = cy;
     if (isCamp) {
       const campZone = findAux('camping');
       const free = getCampingAlleySlots(campZone).find(s => !state.aux.some(a => a.kind === 'campTent' && Math.hypot(a.x - s.x, a.y - s.y) < 2.2));
       if (free) { px = free.x; py = free.y; }
     }
-    state.aux.push({
-      id, name,
-      fullName: isCamp ? name : '',
+    const newObj = {
+      id,
+      name,
       sub: document.getElementById('neSub').value.trim() || (isCamp ? '2 pers.' : ''),
-      people: isCamp ? (parseInt(document.getElementById('neSub').value, 10) || 2) : undefined,
-      peopleManual: isCamp ? true : undefined,
-      kind: isCamp ? 'campTent' : 'custom',
-      shape: isCamp ? 'rect' : document.getElementById('neShape').value,
+      kind: cat === 'zone' ? 'custom' : cat,
+      shape: cat === 'firepit' ? 'circle' : (isCamp ? 'rect' : document.getElementById('neShape').value),
       x: px, y: py,
-      w: Math.max(0.3, Number(document.getElementById('neW').value) || 2.6),
+      w: Math.max(0.3, Number(document.getElementById('neW').value) || 3.0),
       h: Math.max(0.3, Number(document.getElementById('neH').value) || 3.0),
       angle: 0,
       color: document.getElementById('neColor').value,
       locked: false,
-      zOrder: 4
-    });
+      zOrder: cat === 'parking' ? 1 : (cat === 'ceremony' ? 2 : (cat === 'firepit' ? 3 : 4))
+    };
+    if (isCamp) {
+      newObj.fullName = name;
+      newObj.people = parseInt(document.getElementById('neSub').value, 10) || 2;
+      newObj.peopleManual = true;
+    }
+    if (cat === 'firepit') {
+      newObj.bales = 6;
+    }
+    state.aux.push(newObj);
     selected = {type: 'aux', id};
     selectedTableIds.clear();
     if (isCamp) { cam.cx = px * S; cam.cy = -py * S; updateViewBox(); }
@@ -3324,7 +3736,7 @@ document.getElementById('confirmNewModal').onclick = () => {
     const id = nextTableId();
     state.tables.push({
       id, number: nextTableNumber(), name, group: 'Mixto',
-      pieces: [{type: cat}], extraChildSeats: 0, x: cx, y: cy, angle: 0, locked: false, guests: []
+      pieces: [{type: cat}], extraAdultSeats: 0, extraChildSeats: 0, x: cx, y: cy, angle: 0, locked: false, guests: []
     });
     selected = {type: 'table', id};
     selectedTableIds = new Set([id]);
@@ -3391,6 +3803,8 @@ function rotateSelectedBy(delta) {
   persistState();
   render();
 }
+document.getElementById('qbSeatAdd').onclick = () => { if (selected.type === 'table') adjustAdultSeats(findTable(selected.id), 1); };
+document.getElementById('qbSeatRem').onclick = () => { if (selected.type === 'table') adjustAdultSeats(findTable(selected.id), -1); };
 document.getElementById('qbChild').onclick = () => { if (selected.type === 'table') addChildSeatToTable(findTable(selected.id)); };
 document.getElementById('qbRotL').onclick = () => rotateSelectedBy(-15);
 document.getElementById('qbRotR').onclick = () => rotateSelectedBy(15);
@@ -3415,6 +3829,7 @@ document.getElementById('chkCars').onchange = e => { ui.cars = e.target.checked;
 document.getElementById('viewAllBtn').onclick = () => setViewPreset('all');
 document.getElementById('viewClearingBtn').onclick = () => setViewPreset('clearing');
 document.getElementById('viewTentBtn').onclick = () => setViewPreset('tent');
+document.getElementById('viewCeremonyBtn').onclick = () => setViewPreset('ceremony');
 document.getElementById('viewCampBtn').onclick = () => setViewPreset('camping');
 document.getElementById('zoomInBtn').onclick = () => { cam.zoom = Math.min(9, cam.zoom * 1.25); updateViewBox(); };
 document.getElementById('zoomOutBtn').onclick = () => { cam.zoom = Math.max(0.32, cam.zoom / 1.25); updateViewBox(); };
@@ -3474,8 +3889,8 @@ bindSat('satY', 'y', 'satYVal', v => v + ' m', 1);
 
 /* Save / Export / Import / Print / Reset */
 function saveLocal() {
-  persistState();
-  toast(fbLive ? 'Plano guardado en la nube y navegador.' : 'Plano guardado en tu navegador.');
+  persistState(true);
+  toast(fbLive ? '☁️ Plano sincronizado a la nube (Cata y Romi lo verán al instante).' : 'Plano guardado en tu navegador (inicia sesión con Google para subir a la nube).');
 }
 document.getElementById('saveBtn').onclick = saveLocal;
 document.getElementById('exportBtn').onclick = () => {
