@@ -65,6 +65,18 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .toolbar button.purple:hover{background:#493666}
 .toolbar button.blue{background:#1d354d;border-color:#4ea3f0;color:#cde8ff;font-weight:600}
 .toolbar button.blue:hover{background:#274766}
+.toolbar button.amber{background:#3d2f15;border-color:#d49b35;color:#fde6b8;font-weight:600}
+.toolbar button.amber:hover{background:#4f3d1b}
+.head-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.head-box{background:#18211b;border:1px solid #344537;border-radius:7px;padding:6px 7px}
+.head-box label{display:block;font-size:9.5px;color:#9de2b0;font-weight:700;margin-bottom:4px}
+.head-box select{width:100%;background:#111612;border:1px solid #3a4a3d;border-radius:5px;padding:4px 5px;font-size:10.5px;color:#eef5ef}
+.allergy-item{display:grid;grid-template-columns:170px 110px 1fr auto;gap:8px;align-items:center;padding:8px 10px;background:#1a211b;border:1px solid #354237;border-radius:8px;margin-bottom:7px}
+.allergy-item input,.allergy-item select{width:100%;background:#111612;border:1px solid #3a473c;border-radius:6px;padding:5px 7px;font-size:11.5px;color:#eef5ef}
+.allergy-item input:focus,.allergy-item select:focus{outline:none;border-color:var(--accent)}
+.allergy-name{font-weight:700;font-size:12px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.allergy-sub{font-size:10px;color:var(--muted)}
+@media(max-width:720px){.allergy-item{grid-template-columns:1fr}}
 .toolbar button.danger{color:#ffada6;border-color:#633531}
 .toolbar button.danger:hover{background:#472421}
 .toolbar button:disabled{opacity:.45;cursor:not-allowed}
@@ -99,6 +111,23 @@ svg#floor.measuring{cursor:crosshair}
 .quickbar button{background:#29342b;border:1px solid #415244;border-radius:6px;padding:4px 8px;font-size:11px;color:#edf3ee}
 .quickbar button:hover{background:#37493a;border-color:var(--accent)}
 .quickbar button.sky{background:#183447;border-color:#38bdf8;color:#bae6fd}
+.quickbar button.rose{background:#3d1d31;border-color:#f472b6;color:#fbcfe8}
+.quickbar button.rose:hover{background:#522542}
+.actions button.rose{background:#3d1d31;border-color:#f472b6;color:#fbcfe8;font-weight:600}
+.actions button.rose:hover{background:#522542}
+.baby-box{background:#291824;border:1px solid #8a3f6b;border-radius:8px;padding:8px 9px;margin:7px 0;font-size:11px}
+.baby-box-hdr{display:flex;justify-content:space-between;align-items:center;color:#f9a8d4;font-weight:700;margin-bottom:5px}
+.baby-row{background:#1b1118;border:1px solid #592b46;border-radius:6px;padding:6px 7px;margin-top:5px;display:flex;flex-direction:column;gap:5px}
+.baby-row-top{display:flex;gap:5px;align-items:center}
+.baby-row input,.baby-row select{background:#120b10;border:1px solid #63314e;border-radius:5px;padding:4px 6px;font-size:10.5px;color:#fdf2f8}
+.baby-row input:focus,.baby-row select:focus{outline:none;border-color:#f472b6}
+.baby-chair-g{cursor:pointer}
+.baby-chair-g:hover{filter:brightness(1.15)}
+.kids-menu-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#262116;border:1px solid #6b5424;border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.kids-menu-bar label{font-size:11px;font-weight:700;color:#fcd34d;white-space:nowrap}
+.kids-menu-bar input{flex:1;min-width:200px;background:#14120c;border:1px solid #7d6229;border-radius:6px;padding:5px 8px;font-size:12px;color:#fff7e0}
+.kids-menu-bar input:focus{outline:none;border-color:#fbbf24}
+
 .quickbar button.danger{color:#ffa8a0;border-color:#6e3632}
 
 /* Satellite overlay drawer */
@@ -190,7 +219,7 @@ svg#floor.measuring{cursor:crosshair}
 .modal-foot{padding:10px 15px;background:#191f1a;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:7px}
 
 /* Kitchen Table */
-.k-stats{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:12px}
+.k-stats{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:12px}
 .k-box{background:#19201a;border:1px solid #334235;border-radius:8px;padding:7px;text-align:center}
 .k-box b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
 .k-box span{font-size:10px;color:var(--muted);text-transform:uppercase}
@@ -309,6 +338,7 @@ table.k-tbl td.num,table.k-tbl th.num{text-align:center;font-variant-numeric:tab
     <button class="primary" id="newElemBtn">＋ Nuevo elemento</button>
     <button class="blue" id="syncDriveBtn" title="Actualizar invitados, menús, alergias y carpas desde Google Sheets">🔄 Sincronizar Drive</button>
     <button class="purple" id="kitchenBtn" title="Resumen mesa por mesa de platos, alergias y sillas niño">🍽️ Cocina</button>
+    <button class="amber" id="allergyBtn" title="Editar o quitar alergias/notas persona por persona sin afectar a toda la familia">⚠️ Alergias</button>
     <span class="sep"></span>
     <button id="measureBtn" title="Medir distancias en metros (Tecla M)">📏 Medir</button>
     <button id="clearMeasureBtn" title="Borrar mediciones">Limpiar medidas</button>
@@ -316,7 +346,7 @@ table.k-tbl td.num,table.k-tbl th.num{text-align:center;font-variant-numeric:tab
     <button id="undoBtn" title="Deshacer (Ctrl+Z)">↶</button>
     <button id="redoBtn" title="Rehacer (Ctrl+Y)">↷</button>
     <span class="sep"></span>
-    <button id="joinBtn" title="Selecciona 2+ mesas rectangulares con Ctrl+clic">Unir mesas</button>
+    <button id="joinBtn" title="Selecciona 1 mesa y pincha aquí para elegir otra mesa/conjunto con clic, o usa Ctrl+clic">🔗 Unir mesas</button>
     <button id="splitBtn" title="Separar conjunto de mesas unidas">Separar</button>
     <span class="sep"></span>
     <button id="satToggleBtn">🛰 Foto sat.</button>
@@ -348,6 +378,7 @@ table.k-tbl td.num,table.k-tbl th.num{text-align:center;font-variant-numeric:tab
           <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#f59e0b"></span>Niños</span>
           <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#c084fc"></span>Esp.</span>
           <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#38bdf8;border-style:dashed"></span>Niño extra</span>
+          <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#f472b6;border-style:dashed"></span>Bebé (sin plato)</span>
           <span style="color:#ff9e96;font-weight:700">! Nota/Alergia</span>
         </div>
       </div>
@@ -391,7 +422,9 @@ table.k-tbl td.num,table.k-tbl th.num{text-align:center;font-variant-numeric:tab
         <span class="qb-title" id="qbTitle">Elemento</span>
         <button id="qbSeatAdd" style="display:none;background:#24422c;border-color:#58b873;color:#d6fae0" title="Sumar 1 silla adulto a esta mesa">＋🪑 Silla</button>
         <button id="qbSeatRem" style="display:none" title="Quitar 1 silla adulto de esta mesa">－🪑</button>
-        <button id="qbChild" class="sky" style="display:none" title="Agregar 1 silla extra de niño sin sobrecupo">＋👶 Niño</button>
+        <button id="qbChild" class="sky" style="display:none" title="Agregar 1 silla extra de niño en esquina sin sobrecupo">＋👶 Niño</button>
+        <button id="qbBaby" class="rose" style="display:none" title="Agregar 1 silla de bebé en esquina al lado de los padres (sin plato)">＋🍼 Bebé</button>
+        <button id="qbJoin" style="display:none;background:#2b2740;border-color:#8a61bd;color:#e7d9fa" title="Unir esta mesa o conjunto con otra mesa del plano">🔗 Unir con…</button>
         <button id="qbRotL" title="Rotar -15°">↺ -15°</button>
         <button id="qbRotR" title="Rotar +15°">↻ +15°</button>
         <button id="qbRot90" title="Rotar 90°">↻ 90°</button>
@@ -509,6 +542,38 @@ table.k-tbl td.num,table.k-tbl th.num{text-align:center;font-variant-numeric:tab
   </div>
 </div>
 
+
+<!-- Modal: Gestor Individual de Alergias y Notas -->
+<div class="modal-backdrop" id="allergyModal">
+  <div class="modal wide">
+    <div class="modal-head">
+      <h3>⚠️ Gestión Individual de Alergias y Notas (persona por persona)</h3>
+      <button id="closeAllergyModal" style="background:none;border:0;color:#aaa;font-size:16px">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="note" style="margin-top:0">
+        Aquí puedes <b>quitar o corregir la alergia solo a una persona</b> cuando en Drive vino repetida para toda su familia. Los cambios quedan protegidos para que Drive no los vuelva a pisar.
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin-bottom:12px;align-items:end;background:#19201a;border:1px solid #334235;border-radius:8px;padding:9px">
+        <div class="field">
+          <label>Agregar nota/alergia a otro invitado</label>
+          <select id="alAddGuestSel"></select>
+        </div>
+        <div class="field">
+          <label>Texto de alergia o petición</label>
+          <input id="alAddTxt" type="text" placeholder="Ej: Alérgica a mariscos, sin queso, silla guagua…">
+        </div>
+        <button class="hud-btn" id="alAddBtn" style="background:var(--accent-strong);border-color:var(--accent);color:#fff;font-weight:700;height:30px">＋ Agregar</button>
+      </div>
+      <div id="allergyListBody"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="hud-btn" id="allergyToKitchenBtn" style="background:#35274a;border-color:#8a61bd;color:#e9d8ff">🍽️ Ir a Resumen Cocina</button>
+      <button class="hud-btn" id="doneAllergyModal" style="background:var(--accent-strong);border-color:var(--accent);color:#fff;font-weight:700">✓ Listo</button>
+    </div>
+  </div>
+</div>
+
 <!-- Modal: Configuración Drive / Firebase -->
 <div class="modal-backdrop" id="cfgModal">
   <div class="modal">
@@ -586,6 +651,8 @@ const GROUPS = ['1','2','3','4','5','6','7','8','9','10','11'];
 const SHAPES = {
   rect10: {label:'Rectangular 2,40 × 0,80 m · 10 puestos', short:'Rect. 10', cap:10, len:2.4, wide:0.8, side:4},
   rect8:  {label:'Rectangular 1,80 × 0,80 m · 8 puestos',  short:'Rect. 8',  cap:8,  len:1.8, wide:0.8, side:3},
+  ext4:   {label:'Extensión 1,20 × 0,80 m · +4 puestos',   short:'Ext. 1,2m',cap:6,  len:1.2, wide:0.8, side:2},
+  ext2:   {label:'Extensión 0,70 × 0,80 m · +2 puestos',   short:'Ext. 0,7m',cap:4,  len:0.7, wide:0.8, side:1},
   round10:{label:'Redonda Ø 1,80 m · 10 puestos',          short:'Redonda',  cap:10, len:1.8, wide:1.8, side:0}
 };
 const CONFLICTS = [
@@ -853,7 +920,7 @@ function buildInitial() {
     '7':  {pieces:['round10'],         x:3.7,  y:23.5, angle:0, extraChildSeats:0},
     '8':  {pieces:['rect10','rect8'],  x:10.0, y:8.0,  angle:0, extraChildSeats:0},
     '9':  {pieces:['rect10','rect8'],  x:10.0, y:13.7, angle:0, extraChildSeats:0},
-    '10': {pieces:['rect10'],          x:4.0,  y:7.2,  angle:0, extraChildSeats:1}, // 10 adultos + 1 silla niño extra (Elisa)
+    '10': {pieces:['rect10'],          x:4.0,  y:7.2,  angle:0, extraAdultSeats:1, extraChildSeats:0}, // 11 sillas normales (Elisa en silla grande)
     '11': {pieces:['rect10'],          x:7.0,  y:7.2,  angle:0, extraChildSeats:0}
   };
   const tables = [];
@@ -889,8 +956,11 @@ function buildInitial() {
       name: 'Grupo ' + g,
       group: g,
       pieces: sp.pieces.map(type => ({type})),
-      extraAdultSeats: 0,
+      headTop: 'adult',
+      headBottom: 'adult',
+      extraAdultSeats: sp.extraAdultSeats || 0,
       extraChildSeats: sp.extraChildSeats || 0,
+      babyChairs: [],
       x: sp.x,
       y: sp.y,
       angle: sp.angle,
@@ -958,8 +1028,9 @@ function buildInitial() {
   });
 
   return {
-    schemaVersion: 4,
+    schemaVersion: 5,
     v4ExtrasAdded: true,
+    kidsMenuDesc: 'Fideos con salsa',
     updatedAt: new Date().toISOString(),
     lastDriveSync: null,
     tables,
@@ -992,13 +1063,23 @@ function normalizeState(raw) {
     ...t,
     angle: t.angle !== undefined ? t.angle : (t.orientation === 'h' ? 90 : 0),
     locked: !!t.locked,
+    pieces: Array.isArray(t.pieces) && t.pieces.length ? t.pieces.map(p => ({type: SHAPES[p.type] ? p.type : 'rect10'})) : [{type: 'rect10'}],
+    headTop: ['adult', 'kids2', 'none'].includes(t.headTop) ? t.headTop : 'adult',
+    headBottom: ['adult', 'kids2', 'none'].includes(t.headBottom) ? t.headBottom : 'adult',
     extraAdultSeats: Number(t.extraAdultSeats) || 0,
     extraChildSeats: Math.max(0, Number(t.extraChildSeats) || 0),
+    babyChairs: Array.isArray(t.babyChairs) ? t.babyChairs.map(bc => ({
+      id: bc.id || ('baby_' + Math.random().toString(36).slice(2, 8)),
+      corner: String(bc.corner || 'tr'),
+      label: String(bc.label || 'Bebé'),
+      note: String(bc.note !== undefined ? bc.note : 'Silla de bebé · sin plato')
+    })) : [],
     guests: Array.isArray(t.guests) ? t.guests.map(g => ({
       ...g,
       diet: g.diet || 'Normal',
       driveDiet: g.driveDiet || g.diet || 'Normal',
       dietManual: !!g.dietManual,
+      dishDetail: String(g.dishDetail || ''),
       allergy: g.allergy || '',
       driveAllergy: g.driveAllergy !== undefined ? g.driveAllergy : (g.allergy || ''),
       allergyManual: !!g.allergyManual,
@@ -1017,6 +1098,7 @@ function normalizeState(raw) {
     s.v4ExtrasAdded = true;
     s.schemaVersion = 4;
   }
+  s.kidsMenuDesc = typeof s.kidsMenuDesc === 'string' && s.kidsMenuDesc.trim() ? s.kidsMenuDesc : 'Fideos con salsa';
   s.unassignedGuests = Array.isArray(s.unassignedGuests) ? s.unassignedGuests : [];
   s.measurements = Array.isArray(s.measurements) ? s.measurements : [];
   return sanitizeForFirebase(s);
@@ -1038,6 +1120,7 @@ const ui = {
   measureHover: null,
   search: '',
   editingGuestId: null,
+  mergeSourceId: null,
   sat: {src: '', opacity: 0.45, rot: -36, scale: 145, x: 10, y: 10}
 };
 
@@ -1409,16 +1492,87 @@ async function syncFromDrive() {
 }
 document.getElementById('syncDriveBtn').onclick = syncFromDrive;
 
-/* ==================== GEOMETRY, SEATS (CON SILLAS NIÑO EXTRA) & SAT OVERLAP ==================== */
-function basePiecesCap(t) {
-  return t.pieces.reduce((a, p) => a + SHAPES[p.type].cap, 0) - Math.max(0, t.pieces.length - 1) * 2;
+/* ==================== GEOMETRY, SEATS (ADULTOS, CABECERAS 2 NIÑOS, EXTENSIONES) & SAT OVERLAP ==================== */
+function isRoundTable(t) {
+  return t.pieces && t.pieces[0] && t.pieces[0].type === 'round10';
+}
+function getHeadMode(t, which) {
+  if (isRoundTable(t)) return 'adult';
+  const v = which === 'top' ? t.headTop : t.headBottom;
+  return ['adult', 'kids2', 'none'].includes(v) ? v : 'adult';
+}
+function baseSideSeats(t) {
+  if (isRoundTable(t)) return 10;
+  return t.pieces.reduce((a, p) => a + ((SHAPES[p.type] || SHAPES.rect10).side || 0) * 2, 0);
 }
 function cap(t) {
-  return Math.max(1, basePiecesCap(t) + (Number(t.extraAdultSeats) || 0));
+  // Cantidad de sillas NORMALES (adulto / niño grande)
+  if (isRoundTable(t)) return Math.max(2, 10 + (Number(t.extraAdultSeats) || 0));
+  const sides = Math.max(0, baseSideSeats(t) + (Number(t.extraAdultSeats) || 0));
+  const hTop = getHeadMode(t, 'top') === 'adult' ? 1 : 0;
+  const hBot = getHeadMode(t, 'bottom') === 'adult' ? 1 : 0;
+  return Math.max(1, sides + hTop + hBot);
+}
+function childCap(t) {
+  // Cantidad total de sillas de NIÑO (cabeceras dobles + esquinas extra)
+  const hTop = (!isRoundTable(t) && getHeadMode(t, 'top') === 'kids2') ? 2 : 0;
+  const hBot = (!isRoundTable(t) && getHeadMode(t, 'bottom') === 'kids2') ? 2 : 0;
+  return hTop + hBot + Math.max(0, Number(t.extraChildSeats) || 0);
 }
 function totalCap(t) {
-  return cap(t) + Math.max(0, Number(t.extraChildSeats) || 0);
+  return cap(t) + childCap(t);
 }
+function totalBabyChairs() {
+  return state.tables.reduce((acc, t) => acc + (Array.isArray(t.babyChairs) ? t.babyChairs.length : 0), 0);
+}
+const BABY_CORNERS_RECT = [
+  { key: 'tl', label: '↖ Esquina Sup-Izq (Punta A)' },
+  { key: 'tr', label: '↗ Esquina Sup-Der (Punta A)' },
+  { key: 'bl', label: '↙ Esquina Inf-Izq (Punta B)' },
+  { key: 'br', label: '↘ Esquina Inf-Der (Punta B)' }
+];
+const BABY_ANGLES_ROUND = [
+  { key: '45',  label: '↗ 45° (Sup-Der)' },
+  { key: '135', label: '↘ 135° (Inf-Der)' },
+  { key: '225', label: '↙ 225° (Inf-Izq)' },
+  { key: '315', label: '↖ 315° (Sup-Izq)' },
+  { key: '0',   label: '↑ 0° (Arriba)' },
+  { key: '90',  label: '→ 90° (Derecha)' },
+  { key: '180', label: '↓ 180° (Abajo)' },
+  { key: '270', label: '← 270° (Izquierda)' }
+];
+function babyCornerLabel(t, cornerKey) {
+  const list = isRoundTable(t) ? BABY_ANGLES_ROUND : BABY_CORNERS_RECT;
+  const hit = list.find(x => x.key === String(cornerKey));
+  return hit ? hit.label : String(cornerKey || 'Esquina');
+}
+function babyChairLocalPos(t, bc, idxInSameCorner = 0) {
+  const dims = tableLocalDims(t);
+  if (dims.isRound) {
+    const deg = Number(bc.corner);
+    const angDeg = Number.isFinite(deg) ? deg : (45 + idxInSameCorner * 90);
+    const rad = (90 - angDeg) * Math.PI / 180;
+    const r = 1.32 + idxInSameCorner * 0.25;
+    return { lx: Math.cos(rad) * r, ly: Math.sin(rad) * r };
+  }
+  const shift = idxInSameCorner * 0.28;
+  const xOut = 0.68 + shift * 0.6;
+  const yOut = dims.h / 2 + 0.34 + shift * 0.5;
+  switch (bc.corner) {
+    case 'tl': return { lx: -xOut, ly:  yOut };
+    case 'bl': return { lx: -xOut, ly: -yOut };
+    case 'br': return { lx:  xOut, ly: -yOut };
+    case 'tr':
+    default:   return { lx:  xOut, ly:  yOut };
+  }
+}
+function guestDishText(g) {
+  if (!g) return '';
+  if (g.dishDetail && g.dishDetail.trim()) return g.dishDetail.trim();
+  if (g.diet === 'Menú Niños') return (state.kidsMenuDesc || 'Fideos con salsa').trim();
+  return '';
+}
+
 function physicalCount() { return state.tables.reduce((a, t) => a + t.pieces.length, 0); }
 function guestsCount() {
   return state.tables.reduce((a, t) => a + t.guests.length, 0) + (state.unassignedGuests ? state.unassignedGuests.length : 0);
@@ -1442,84 +1596,147 @@ function nextTableNumber() { return String(Math.max(0, ...state.tables.map(t => 
 function nextTableId() { return 'M' + String(Math.max(0, ...state.tables.map(t => Number(t.id.slice(1)) || 0)) + 1).padStart(2, '0'); }
 
 function tableLocalDims(t) {
-  if (t.pieces[0].type === 'round10') return {w: 1.8, h: 1.8, isRound: true};
-  const h = t.pieces.reduce((a, p) => a + SHAPES[p.type].len, 0);
+  if (isRoundTable(t)) return {w: 1.8, h: 1.8, isRound: true};
+  const h = t.pieces.reduce((a, p) => a + (SHAPES[p.type] || SHAPES.rect10).len, 0);
   return {w: 0.8, h, isRound: false};
 }
 
 function tableLocalSeats(t) {
   const pts = [];
-  const adultCap = cap(t);
-  const extraAdults = Number(t.extraAdultSeats) || 0;
   const extras = Math.max(0, Number(t.extraChildSeats) || 0);
 
-  if (t.pieces[0].type === 'round10') {
+  if (isRoundTable(t)) {
+    const adultCap = cap(t);
     const rAdult = adultCap > 10 ? 1.22 + Math.min(0.22, (adultCap - 10) * 0.045) : 1.22;
     for (let i = 0; i < adultCap; i++) {
       const a = Math.PI / 2 - i * Math.PI * 2 / adultCap;
-      pts.push({lx: Math.cos(a) * rAdult, ly: Math.sin(a) * rAdult, isChildExtra: false});
+      pts.push({lx: Math.cos(a) * rAdult, ly: Math.sin(a) * rAdult, isChildExtra: false, zone: 'round', pos: i});
     }
     for (let c = 0; c < extras; c++) {
       const a = Math.PI / 2 - (c + 0.5) * Math.PI * 2 / Math.max(1, adultCap);
-      pts.push({lx: Math.cos(a) * (rAdult - 0.07), ly: Math.sin(a) * (rAdult - 0.07), isChildExtra: true});
+      pts.push({lx: Math.cos(a) * (rAdult - 0.07), ly: Math.sin(a) * (rAdult - 0.07), isChildExtra: true, zone: 'corner', pos: c});
     }
     return pts;
   }
 
   const dims = tableLocalDims(t);
+  const extraAdults = Number(t.extraAdultSeats) || 0;
+  const hTop = getHeadMode(t, 'top');
+  const hBot = getHeadMode(t, 'bottom');
+
+  const leftSide = [], rightSide = [];
   if (extraAdults === 0) {
     let yCur = -dims.h / 2;
     const segs = [];
     for (const p of t.pieces) {
-      const sh = SHAPES[p.type];
+      const sh = SHAPES[p.type] || SHAPES.rect10;
       segs.push({y0: yCur, h: sh.len, side: sh.side});
       yCur += sh.len;
     }
-    const leftSide = [], rightSide = [];
+    let li = 0, ri = 0;
     for (const seg of segs) {
       for (let j = 0; j < seg.side; j++) {
         const f = (j + 0.5) / seg.side;
         const ly = seg.y0 + f * seg.h;
-        leftSide.push({lx: -0.74, ly, isChildExtra: false});
-        rightSide.push({lx: 0.74, ly, isChildExtra: false});
+        leftSide.push({lx: -0.74, ly, isChildExtra: false, zone: 'left', pos: li++});
+        rightSide.push({lx: 0.74, ly, isChildExtra: false, zone: 'right', pos: ri++});
       }
     }
-    pts.push(...leftSide);
-    pts.push({lx: 0, ly: dims.h / 2 + 0.40, isChildExtra: false});
-    pts.push(...rightSide.reverse());
-    pts.push({lx: 0, ly: -dims.h / 2 - 0.40, isChildExtra: false});
+    rightSide.reverse();
+    rightSide.forEach((s, idx) => s.pos = idx);
   } else {
-    // Distribución flexible cuando el usuario suma o resta sillas de adultos (+1/-1)
-    const hasHeads = adultCap >= 4;
-    const sideTotal = hasHeads ? (adultCap - 2) : adultCap;
+    const sideTotal = Math.max(0, baseSideSeats(t) + extraAdults);
     const leftN = Math.ceil(sideTotal / 2);
     const rightN = Math.floor(sideTotal / 2);
     for (let i = 0; i < leftN; i++) {
       const ly = -dims.h / 2 + ((i + 0.5) / leftN) * dims.h;
-      pts.push({lx: -0.74, ly, isChildExtra: false});
+      leftSide.push({lx: -0.74, ly, isChildExtra: false, zone: 'left', pos: i});
     }
-    if (hasHeads) pts.push({lx: 0, ly: dims.h / 2 + 0.40, isChildExtra: false});
-    for (let i = rightN - 1; i >= 0; i--) {
-      const ly = -dims.h / 2 + ((i + 0.5) / rightN) * dims.h;
-      pts.push({lx: 0.74, ly, isChildExtra: false});
+    for (let i = 0; i < rightN; i++) {
+      const ly = dims.h / 2 - ((i + 0.5) / rightN) * dims.h;
+      rightSide.push({lx: 0.74, ly, isChildExtra: false, zone: 'right', pos: i});
     }
-    if (hasHeads) pts.push({lx: 0, ly: -dims.h / 2 - 0.40, isChildExtra: false});
   }
 
-  // Sillas extra de niño en las esquinas de la mesa rectangular
+  // 1. Costado izquierdo (abajo -> arriba)
+  pts.push(...leftSide);
+
+  // 2. Cabecera Superior / Punta A
+  if (hTop === 'adult') {
+    pts.push({lx: 0, ly: dims.h / 2 + 0.40, isChildExtra: false, zone: 'top', pos: 0});
+  } else if (hTop === 'kids2') {
+    pts.push({lx: -0.24, ly: dims.h / 2 + 0.37, isChildExtra: true, isHeadKid: true, zone: 'top', pos: 0});
+    pts.push({lx:  0.24, ly: dims.h / 2 + 0.37, isChildExtra: true, isHeadKid: true, zone: 'top', pos: 1});
+  }
+
+  // 3. Costado derecho (arriba -> abajo)
+  pts.push(...rightSide);
+
+  // 4. Cabecera Inferior / Punta B
+  if (hBot === 'adult') {
+    pts.push({lx: 0, ly: -dims.h / 2 - 0.40, isChildExtra: false, zone: 'bottom', pos: 0});
+  } else if (hBot === 'kids2') {
+    pts.push({lx:  0.24, ly: -dims.h / 2 - 0.37, isChildExtra: true, isHeadKid: true, zone: 'bottom', pos: 0});
+    pts.push({lx: -0.24, ly: -dims.h / 2 - 0.37, isChildExtra: true, isHeadKid: true, zone: 'bottom', pos: 1});
+  }
+
+  // 5. Sillas extra de niño en esquinas
   const corners = [
-    {lx:  0.66, ly:  dims.h / 2 + 0.30},
-    {lx: -0.66, ly:  dims.h / 2 + 0.30},
-    {lx:  0.66, ly: -dims.h / 2 - 0.30},
-    {lx: -0.66, ly: -dims.h / 2 - 0.30},
+    {lx:  0.68, ly:  dims.h / 2 + 0.32},
+    {lx: -0.68, ly:  dims.h / 2 + 0.32},
+    {lx:  0.68, ly: -dims.h / 2 - 0.32},
+    {lx: -0.68, ly: -dims.h / 2 - 0.32},
     {lx:  0.74, ly:  0},
     {lx: -0.74, ly:  0}
   ];
   for (let c = 0; c < extras; c++) {
     const pt = corners[c % corners.length];
-    pts.push({lx: pt.lx, ly: pt.ly + Math.floor(c / corners.length) * 0.35, isChildExtra: true});
+    pts.push({lx: pt.lx, ly: pt.ly + Math.floor(c / corners.length) * 0.35, isChildExtra: true, isCornerChild: true, zone: 'corner', pos: c});
   }
   return pts;
+}
+
+/* Remapeo seguro de seatIndex al cambiar cabeceras, módulos o sillas para no desordenar invitados */
+function remapSeatsAfterChange(t, mutatorFn) {
+  const oldSeats = tableLocalSeats(t);
+  const guestSnapshots = t.guests.map(g => ({
+    g,
+    oldSeat: oldSeats[g.seatIndex] || null
+  }));
+  mutatorFn();
+  const newSeats = tableLocalSeats(t);
+  const used = new Set();
+  const unmatched = [];
+
+  // 1ra pasada: calce exacto por (zone, pos)
+  guestSnapshots.forEach(({g, oldSeat}) => {
+    if (oldSeat) {
+      const exactIdx = newSeats.findIndex((ns, idx) => !used.has(idx) && ns.zone === oldSeat.zone && ns.pos === oldSeat.pos);
+      if (exactIdx >= 0) {
+        g.seatIndex = exactIdx;
+        used.add(exactIdx);
+        return;
+      }
+    }
+    unmatched.push({g, oldSeat});
+  });
+
+  // 2da pasada: asignar al asiento libre más cercano físicamente (o sin silla si ya no cabe)
+  unmatched.forEach(({g, oldSeat}) => {
+    let bestIdx = -1, bestDist = Infinity;
+    newSeats.forEach((ns, idx) => {
+      if (used.has(idx)) return;
+      const d = oldSeat ? Math.hypot(ns.lx - oldSeat.lx, ns.ly - oldSeat.ly) : idx;
+      if (d < bestDist) { bestDist = d; bestIdx = idx; }
+    });
+    if (bestIdx >= 0) {
+      g.seatIndex = bestIdx;
+      used.add(bestIdx);
+    } else {
+      t.guests = t.guests.filter(x => x.id !== g.id);
+      state.unassignedGuests.push(g);
+    }
+  });
 }
 
 function tableFootprintPoly(t) {
@@ -2182,24 +2399,38 @@ function drawTable(t, parent, overlapSet) {
     });
   }
 
+  const localSeats = tableLocalSeats(t);
   const baseCap = cap(t);
-  const extraN = Math.max(0, Number(t.extraChildSeats) || 0);
-  const adultCount = t.guests.filter(x => x.seatIndex < baseCap).length;
-  const childCount = t.guests.filter(x => x.seatIndex >= baseCap).length;
+  const totalKidCap = childCap(t);
+  const adultCount = t.guests.filter(x => !(localSeats[x.seatIndex] && localSeats[x.seatIndex].isChildExtra)).length;
+  const childCount = t.guests.filter(x => !!(localSeats[x.seatIndex] && localSeats[x.seatIndex].isChildExtra)).length;
   const allergyCount = t.guests.filter(x => x.allergy && x.allergy.trim()).length;
+
+  // Resaltar mesa origen si estamos en Modo Unir
+  if (ui.mergeSourceId === t.id) {
+    makeEl('rect', {x: -hw - 72, y: -hh - 72, width: dims.w * S + 144, height: dims.h * S + 144, rx: 16, fill: 'none', stroke: '#a982e3', 'stroke-width': 6, 'stroke-dasharray': '14 8', style: 'pointer-events:none'}, g);
+  }
+
+  // Marcadores sutiles Punta A / Punta B cuando la mesa rectangular está seleccionada
+  if (isSel && !dims.isRound) {
+    const pA = makeEl('text', {x: 0, y: -hh + 13, 'font-size': 10, 'font-weight': 800, fill: '#4e3f24', 'text-anchor': 'middle', style: 'pointer-events:none'}, g);
+    pA.textContent = '▲ A';
+    const pB = makeEl('text', {x: 0, y: hh - 5, 'font-size': 10, 'font-weight': 800, fill: '#4e3f24', 'text-anchor': 'middle', style: 'pointer-events:none'}, g);
+    pB.textContent = '▼ B';
+  }
 
   const lblGrp = makeEl('g', {transform: `rotate(${-(t.angle || 0)})`, style: 'pointer-events:none'}, g);
   const num = makeEl('text', {x: 0, y: -9, class: 'table-num'}, lblGrp);
   num.textContent = 'M' + t.number + (t.locked ? '🔒' : '');
+  const babyCount = Array.isArray(t.babyChairs) ? t.babyChairs.length : 0;
   const sub = makeEl('text', {x: 0, y: 10, class: 'table-sub'}, lblGrp);
-  sub.textContent = extraN > 0 ? `${adultCount}/${baseCap} +${childCount}👶` : `${t.guests.length}/${baseCap}`;
+  sub.textContent = (totalKidCap > 0 ? `${adultCount}/${baseCap} +${childCount}/${totalKidCap}👶` : `${t.guests.length}/${baseCap}`) + (babyCount > 0 ? ` +${babyCount}🍼` : '');
   if (allergyCount > 0) {
     const al = makeEl('text', {x: 0, y: 24, 'font-size': 9.5, 'font-weight': 800, fill: '#b8241a', 'text-anchor': 'middle'}, lblGrp);
     al.textContent = `⚠ ${allergyCount}`;
   }
 
-  // Seats (adultos + sillas extra niño) con color de menú y badge de alergia/nota
-  const localSeats = tableLocalSeats(t);
+  // Seats (adultos + cabeceras niños + esquinas niño) con color de menú y badge de alergia/nota
   const term = ui.search.trim().toLowerCase();
   localSeats.forEach((pt, idx) => {
     const guest = t.guests.find(x => x.seatIndex === idx) || null;
@@ -2216,7 +2447,7 @@ function drawTable(t, parent, overlapSet) {
       transform: `translate(${pt.lx * S} ${-pt.ly * S})`
     }, g);
 
-    const r = pt.isChildExtra ? 14 : 18;
+    const r = pt.isHeadKid ? 15 : (pt.isChildExtra ? 14 : 18);
     const cAttrs = {cx: 0, cy: 0, r, class: 'seat-circle'};
     if (guest && guest.diet && guest.diet !== 'Normal') {
       cAttrs.stroke = dietColor(guest.diet);
@@ -2244,6 +2475,34 @@ function drawTable(t, parent, overlapSet) {
       tx.textContent = '👶';
     }
   });
+
+
+  // Sillas de bebé en esquinas (no consumen cupo de platos; al lado de los padres)
+  if (Array.isArray(t.babyChairs) && t.babyChairs.length) {
+    const cornerUsedCount = {};
+    const rotUpright = `rotate(${-(t.angle || 0)})`;
+    t.babyChairs.forEach(bc => {
+      const ck = String(bc.corner || 'tr');
+      const dupIdx = cornerUsedCount[ck] || 0;
+      cornerUsedCount[ck] = dupIdx + 1;
+      const bp = babyChairLocalPos(t, bc, dupIdx);
+      const bg = makeEl('g', {
+        class: 'baby-chair-g',
+        'data-table-id': t.id,
+        'data-baby-id': bc.id,
+        transform: `translate(${bp.lx * S} ${-bp.ly * S})`
+      }, g);
+      makeEl('rect', {
+        x: -16, y: -16, width: 32, height: 32, rx: 9,
+        fill: '#fce7f3', stroke: '#f472b6', 'stroke-width': 3.4, 'stroke-dasharray': '5 3'
+      }, bg);
+      const bt = makeEl('text', {
+        x: 0, y: 1, 'font-size': 15, 'text-anchor': 'middle', 'dominant-baseline': 'central',
+        transform: rotUpright, style: 'pointer-events:none'
+      }, bg);
+      bt.textContent = '🍼';
+    });
+  }
 
   // Solo avisar sobrecupo si supera adultos + sillas extra de niño
   if (t.guests.length > totalCap(t)) {
@@ -2306,7 +2565,8 @@ function updateStats(overlapPairs) {
   const unN = (state.unassignedGuests || []).length;
   const free = state.tables.reduce((s, t) => s + Math.max(0, totalCap(t) - t.guests.length), 0);
   const over = state.tables.reduce((s, t) => s + Math.max(0, t.guests.length - totalCap(t)), 0);
-  document.getElementById('sGuests').textContent = `${totalG} invitados` + (unN ? ` (${unN} sin silla)` : '');
+  const babiesN = totalBabyChairs();
+  document.getElementById('sGuests').textContent = `${totalG} invitados` + (babiesN ? ` · ${babiesN} 🍼` : '') + (unN ? ` (${unN} sin silla)` : '');
   document.getElementById('sGuests').className = 'stat ' + (unN ? 'warn' : 'ok');
   document.getElementById('sTables').textContent = `${physicalCount()} mesas físicas`;
   document.getElementById('sFree').textContent = over ? `${over} sobrecupo` : `${free} libres`;
@@ -2314,6 +2574,10 @@ function updateStats(overlapPairs) {
   const ovEl = document.getElementById('sOverlap');
   ovEl.textContent = `${overlapPairs} cruces`;
   ovEl.className = 'stat ' + (overlapPairs ? 'warn' : 'ok');
+  const allG = [...state.tables.flatMap(t => t.guests), ...(state.unassignedGuests || [])];
+  const alTotal = allG.filter(g => g.allergy && g.allergy.trim()).length;
+  const alBtn = document.getElementById('allergyBtn');
+  if (alBtn) alBtn.textContent = `⚠️ Alergias (${alTotal})`;
 }
 
 function updateQuickbar() {
@@ -2326,6 +2590,8 @@ function updateQuickbar() {
   document.getElementById('qbSeatAdd').style.display = isTbl ? 'inline-block' : 'none';
   document.getElementById('qbSeatRem').style.display = isTbl ? 'inline-block' : 'none';
   document.getElementById('qbChild').style.display = isTbl ? 'inline-block' : 'none';
+  document.getElementById('qbBaby').style.display = isTbl ? 'inline-block' : 'none';
+  document.getElementById('qbJoin').style.display = (isTbl && !isRoundTable(obj)) ? 'inline-block' : 'none';
   document.getElementById('qbLock').textContent = obj.locked ? '🔒 Bloqueado' : '🔓 Libre';
 }
 
@@ -2350,9 +2616,9 @@ function renderInspector() {
     const t = findTable(selected.id);
     if (t) {
       desBtn.style.display = 'inline-block';
-      const ex = Number(t.extraChildSeats) || 0;
+      const kc = childCap(t);
       title.textContent = `Mesa ${t.number} · ${t.name}`;
-      sub.textContent = `Grupo ${t.group} · ${t.guests.length}/${cap(t)}${ex ? ` (+${ex}👶)` : ''} · ${normAngle(t.angle)}°`;
+      sub.textContent = `Grupo ${t.group} · ${t.guests.length}/${cap(t)}${kc ? ` (+${kc}👶)` : ''} · ${normAngle(t.angle)}°`;
       renderTableInspector(t);
       return;
     }
@@ -2419,16 +2685,34 @@ function renderOverviewInspector() {
   const dCnt = {Normal:0, Vegetariana:0, Vegana:0, 'Menú Niños':0, Especial:0};
   let alCnt = 0;
   allG.forEach(g => { dCnt[dCnt.hasOwnProperty(g.diet) ? g.diet : 'Normal']++; if (g.allergy && g.allergy.trim()) alCnt++; });
-  const mBox = makeHtml('div', {class: 'note', style: 'display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:space-between'}, ins);
+  const babiesTot = totalBabyChairs();
+  const mBox = makeHtml('div', {class: 'note', style: 'display:flex;flex-direction:column;gap:6px'}, ins);
   mBox.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:5px">` +
     `<span class="pill">Norm: ${dCnt.Normal}</span>` +
     `<span class="pill" style="background:#1c3d25;color:#86efac">Veg: ${dCnt.Vegetariana}</span>` +
     `<span class="pill" style="background:#153b37;color:#5eead4">Vgn: ${dCnt.Vegana}</span>` +
     `<span class="pill amber">Niños: ${dCnt['Menú Niños']}</span>` +
     (dCnt.Especial ? `<span class="pill purple">Esp: ${dCnt.Especial}</span>` : '') +
+    `<span class="pill" style="background:#3d1d31;color:#f9a8d4">🍼 Bebés: ${babiesTot}</span>` +
     `<span class="pill red">⚠ Notas: ${alCnt}</span>` +
     `</div>`;
-  const kBtn = makeHtml('button', {text: '🍽️ Ver tabla cocina', style: 'width:100%;margin-top:4px;background:#35274a;border:1px solid #8a61bd;border-radius:6px;padding:5px;font-size:10.5px;color:#e9d8ff;font-weight:600'}, mBox);
+  const kmWrap = makeHtml('div', {class: 'field', style: 'margin-top:2px'}, mBox);
+  makeHtml('label', {text: '🍝 Plato Menú Niños (editable)'}, kmWrap);
+  const kmIn = makeHtml('input', {type: 'text', value: state.kidsMenuDesc || 'Fideos con salsa', placeholder: 'Ej: Fideos con salsa / pollo…'}, kmWrap);
+  let kmTm = null;
+  kmIn.oninput = () => {
+    state.kidsMenuDesc = kmIn.value;
+    clearTimeout(kmTm);
+    kmTm = setTimeout(() => persistState(), 350);
+  };
+  kmIn.onchange = () => {
+    clearTimeout(kmTm);
+    pushHistory();
+    state.kidsMenuDesc = kmIn.value.trim() || 'Fideos con salsa';
+    persistState(true);
+    toast('Plato de niños actualizado.');
+  };
+  const kBtn = makeHtml('button', {text: '🍽️ Ver tabla cocina', style: 'width:100%;background:#35274a;border:1px solid #8a61bd;border-radius:6px;padding:5px;font-size:10.5px;color:#e9d8ff;font-weight:600'}, mBox);
   kBtn.onclick = openKitchenModal;
 
   makeHtml('div', {class: 'section', text: 'Grupos de invitados (11)'}, ins);
@@ -2623,53 +2907,94 @@ function renderAuxInspector(a) {
 
 function adjustAdultSeats(t, delta) {
   if (!t) return;
-  const oldBase = cap(t);
-  const nextBase = oldBase + delta;
-  if (nextBase < 2) return toast('Una mesa necesita al menos 2 sillas.');
-  if (delta < 0) {
-    const occ = t.guests.find(g => g.seatIndex === oldBase - 1);
-    if (occ && !confirm(`${occ.name} está sentado en la silla #${oldBase}. ¿Quitar la silla y pasarlo a "Por asignar"?`)) return;
+  const nextSides = isRoundTable(t) ? (10 + (Number(t.extraAdultSeats) || 0) + delta) : (baseSideSeats(t) + (Number(t.extraAdultSeats) || 0) + delta);
+  if (nextSides < (isRoundTable(t) ? 2 : 0)) return toast('No se pueden quitar más sillas.');
+  if (delta < 0 && totalCap(t) - 1 < t.guests.length) {
+    if (!confirm(`Al quitar una silla un invitado de Mesa ${t.number} pasará a "Por asignar". ¿Continuar?`)) return;
   }
   pushHistory();
-  if (delta < 0) {
-    const occ = t.guests.find(g => g.seatIndex === oldBase - 1);
-    if (occ) {
-      t.guests = t.guests.filter(g => g.id !== occ.id);
-      state.unassignedGuests.push(occ);
-    }
-  }
-  // Desplazar los índices de sillas extra de niño para que sigan quedando después de las de adultos
-  t.guests.forEach(g => {
-    if (g.seatIndex >= oldBase) g.seatIndex += delta;
+  remapSeatsAfterChange(t, () => {
+    t.extraAdultSeats = (Number(t.extraAdultSeats) || 0) + delta;
   });
-  t.extraAdultSeats = (Number(t.extraAdultSeats) || 0) + delta;
   persistState();
   render();
-  toast(delta > 0 ? `＋1 silla adulto en Mesa ${t.number} (ahora ${cap(t)} adultos)` : `－1 silla adulto en Mesa ${t.number} (ahora ${cap(t)} adultos)`);
+  toast(delta > 0 ? `＋1 silla normal en Mesa ${t.number} (ahora ${cap(t)} normales)` : `－1 silla normal en Mesa ${t.number} (ahora ${cap(t)} normales)`);
+}
+
+function setTableHead(t, which, mode) {
+  if (!t || isRoundTable(t)) return;
+  const cur = getHeadMode(t, which);
+  if (cur === mode) return;
+  const deltaSeats = (mode === 'kids2' ? 2 : (mode === 'adult' ? 1 : 0)) - (cur === 'kids2' ? 2 : (cur === 'adult' ? 1 : 0));
+  if (deltaSeats < 0 && totalCap(t) + deltaSeats < t.guests.length) {
+    if (!confirm(`Este cambio reduce puestos en Mesa ${t.number} y algún invitado puede pasar a "Por asignar". ¿Continuar?`)) return;
+  }
+  pushHistory();
+  remapSeatsAfterChange(t, () => {
+    if (which === 'top') t.headTop = mode;
+    else t.headBottom = mode;
+  });
+  persistState();
+  render();
+  const lbl = mode === 'kids2' ? '2 niños en cabecera 👶👶' : (mode === 'adult' ? '1 adulto normal' : 'sin sillas');
+  toast(`Mesa ${t.number} · Punta ${which === 'top' ? 'A' : 'B'}: ${lbl}`);
 }
 
 function addChildSeatToTable(t) {
   if (!t) return;
   pushHistory();
-  t.extraChildSeats = (Number(t.extraChildSeats) || 0) + 1;
+  remapSeatsAfterChange(t, () => {
+    t.extraChildSeats = (Number(t.extraChildSeats) || 0) + 1;
+  });
   persistState();
   render();
-  toast(`＋1 silla extra de niño agregada a Mesa ${t.number}`);
+  toast(`＋1 silla niño en esquina agregada a Mesa ${t.number}`);
 }
 
 function removeChildSeatFromTable(t) {
   if (!t || (Number(t.extraChildSeats) || 0) <= 0) return;
-  const lastIdx = cap(t) + t.extraChildSeats - 1;
-  const occ = t.guests.find(g => g.seatIndex === lastIdx);
-  if (occ && !confirm(`${occ.name} está sentado en esa silla de niño. ¿Quitarla y dejarlo sin silla?`)) return;
+  const oldSeats = tableLocalSeats(t);
+  const lastCornerIdx = oldSeats.length - 1;
+  const occ = t.guests.find(g => g.seatIndex === lastCornerIdx);
+  if (occ && !confirm(`${occ.name} está sentado en esa silla de niño. ¿Quitarla y pasarlo a "Por asignar"?`)) return;
   pushHistory();
   if (occ) {
     t.guests = t.guests.filter(g => g.id !== occ.id);
     state.unassignedGuests.push(occ);
   }
-  t.extraChildSeats--;
+  remapSeatsAfterChange(t, () => {
+    t.extraChildSeats = Math.max(0, (Number(t.extraChildSeats) || 0) - 1);
+  });
   persistState();
   render();
+}
+
+function addBabyChairToTable(t) {
+  if (!t) return;
+  if (!Array.isArray(t.babyChairs)) t.babyChairs = [];
+  const options = isRoundTable(t) ? BABY_ANGLES_ROUND : BABY_CORNERS_RECT;
+  const used = new Set(t.babyChairs.map(b => String(b.corner)));
+  const freeCorner = (options.find(o => !used.has(o.key)) || options[0]).key;
+  const num = totalBabyChairs() + 1;
+  pushHistory();
+  t.babyChairs.push({
+    id: 'baby_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    corner: freeCorner,
+    label: `Bebé ${num}`,
+    note: 'Silla de bebé · sin plato'
+  });
+  persistState(true);
+  render();
+  toast(`🍼 Silla de bebé agregada en ${babyCornerLabel(t, freeCorner)} de Mesa ${t.number}`);
+}
+
+function removeBabyChairFromTable(t, babyId) {
+  if (!t || !Array.isArray(t.babyChairs)) return;
+  pushHistory();
+  t.babyChairs = t.babyChairs.filter(b => b.id !== babyId);
+  persistState(true);
+  render();
+  toast('Silla de bebé quitada.');
 }
 
 function renderTableInspector(t) {
@@ -2681,41 +3006,114 @@ function renderTableInspector(t) {
   const delBtn = makeHtml('button', {class: 'danger', text: '🗑 Eliminar'}, actsTop);
   delBtn.onclick = () => deleteSelected();
 
+  const localSeats = tableLocalSeats(t);
   const baseCap = cap(t);
-  const ex = Math.max(0, Number(t.extraChildSeats) || 0);
-  const totCap = baseCap + ex;
-  const adultCount = t.guests.filter(g => g.seatIndex < baseCap).length;
-  const childCount = t.guests.filter(g => g.seatIndex >= baseCap).length;
+  const totalKidCap = childCap(t);
+  const cornerExtras = Math.max(0, Number(t.extraChildSeats) || 0);
+  const totCap = baseCap + totalKidCap;
+  const adultCount = t.guests.filter(g => !(localSeats[g.seatIndex] && localSeats[g.seatIndex].isChildExtra)).length;
+  const childCount = t.guests.filter(g => !!(localSeats[g.seatIndex] && localSeats[g.seatIndex].isChildExtra)).length;
   const isOver = t.guests.length > totCap;
 
   const status = makeHtml('div', {class: 'status-box' + (isOver ? ' over' : '')}, ins);
-  makeHtml('strong', {text: `${adultCount}/${baseCap} adultos` + (ex ? ` · ${childCount}/${ex} niño` : '')}, status);
+  makeHtml('strong', {text: `${adultCount}/${baseCap} normales` + (totalKidCap ? ` · ${childCount}/${totalKidCap} niño` : '')}, status);
   makeHtml('span', {text: isOver ? `${t.guests.length - totCap} sobrecupo` : `${totCap - t.guests.length} libre(s)`}, status);
 
-  // Caja Sillas adulto (+1 / -1 silla para cuadrar mesas!)
+  // Caja Sillas normales (+1 / -1 para adultos o niños grandes como Elisa)
   const aBox = makeHtml('div', {class: 'child-box', style: 'background:#1b291e;border-color:#3a6b48'}, ins);
   const aHdr = makeHtml('div', {class: 'child-box-hdr', style: 'color:#9de2b0'}, aBox);
-  makeHtml('span', {text: '🪑 Sillas adulto (ajustar cupo)'}, aHdr);
+  makeHtml('span', {text: '🪑 Sillas normales (adulto / niño grande)'}, aHdr);
   const exAd = Number(t.extraAdultSeats) || 0;
   makeHtml('span', {text: `${baseCap}` + (exAd ? ` (${exAd > 0 ? '+' : ''}${exAd})` : '')}, aHdr);
   const aActs = makeHtml('div', {class: 'actions', style: 'margin:0'}, aBox);
-  const addABtn = makeHtml('button', {text: '＋1 silla adulto', style: 'flex:1;background:#264631;border-color:#58b873;color:#d6fae0;font-weight:600'}, aActs);
+  const addABtn = makeHtml('button', {text: '＋1 silla normal', style: 'flex:1;background:#264631;border-color:#58b873;color:#d6fae0;font-weight:600'}, aActs);
   addABtn.onclick = () => adjustAdultSeats(t, 1);
   const remABtn = makeHtml('button', {text: '－1 silla'}, aActs);
   remABtn.disabled = baseCap <= 2;
   remABtn.onclick = () => adjustAdultSeats(t, -1);
 
-  // Caja Silla extra de niño (sin sobrecupo!)
-  const cBox = makeHtml('div', {class: 'child-box'}, ins);
-  const cHdr = makeHtml('div', {class: 'child-box-hdr'}, cBox);
-  makeHtml('span', {text: '👶 Sillas extra de niño (sin sobrecupo)'}, cHdr);
-  makeHtml('span', {text: `${childCount}/${ex}`}, cHdr);
-  const cActs = makeHtml('div', {class: 'actions', style: 'margin:0'}, cBox);
-  const addCBtn = makeHtml('button', {class: 'sky', text: '＋ Silla niño (extra)', style: 'flex:1'}, cActs);
-  addCBtn.onclick = () => addChildSeatToTable(t);
-  const remCBtn = makeHtml('button', {text: '－ Quitar'}, cActs);
-  remCBtn.disabled = ex <= 0;
-  remCBtn.onclick = () => removeChildSeatFromTable(t);
+  // Caja Cabeceras / Puntas (solo rectangulares: 1 adulto, 2 niños lado a lado, o sin silla)
+  if (!isRoundTable(t)) {
+    const hBox = makeHtml('div', {class: 'child-box'}, ins);
+    const hHdr = makeHtml('div', {class: 'child-box-hdr'}, hBox);
+    makeHtml('span', {text: '👶 Puntas / Cabeceras (ej: 2 niños + papás al lado)'}, hHdr);
+    const hGrid = makeHtml('div', {class: 'head-grid'}, hBox);
+    [
+      {key: 'top', label: '▲ Punta A (superior)', val: getHeadMode(t, 'top')},
+      {key: 'bottom', label: '▼ Punta B (inferior)', val: getHeadMode(t, 'bottom')}
+    ].forEach(cfg => {
+      const box = makeHtml('div', {class: 'head-box'}, hGrid);
+      makeHtml('label', {text: cfg.label}, box);
+      const sel = makeHtml('select', {}, box);
+      [
+        {v: 'adult', l: '1 adulto (normal)'},
+        {v: 'kids2', l: '2 niños 👶👶'},
+        {v: 'none',  l: 'Sin sillas (libre)'}
+      ].forEach(o => {
+        const op = makeHtml('option', {text: o.l}, sel);
+        op.value = o.v; op.selected = o.v === cfg.val;
+      });
+      sel.onchange = () => setTableHead(t, cfg.key, sel.value);
+    });
+    const cActs = makeHtml('div', {class: 'actions', style: 'margin:6px 0 0'}, hBox);
+    const addCBtn = makeHtml('button', {class: 'sky', text: '＋ Silla niño esquina', style: 'flex:1'}, cActs);
+    addCBtn.onclick = () => addChildSeatToTable(t);
+    const remCBtn = makeHtml('button', {text: `－ Esquina (${cornerExtras})`}, cActs);
+    remCBtn.disabled = cornerExtras <= 0;
+    remCBtn.onclick = () => removeChildSeatFromTable(t);
+  } else {
+    const cBox = makeHtml('div', {class: 'child-box'}, ins);
+    const cHdr = makeHtml('div', {class: 'child-box-hdr'}, cBox);
+    makeHtml('span', {text: '👶 Sillas extra de niño'}, cHdr);
+    makeHtml('span', {text: `${childCount}/${cornerExtras}`}, cHdr);
+    const cActs = makeHtml('div', {class: 'actions', style: 'margin:0'}, cBox);
+    const addCBtn = makeHtml('button', {class: 'sky', text: '＋ Silla niño (extra)', style: 'flex:1'}, cActs);
+    addCBtn.onclick = () => addChildSeatToTable(t);
+    const remCBtn = makeHtml('button', {text: '－ Quitar'}, cActs);
+    remCBtn.disabled = cornerExtras <= 0;
+    remCBtn.onclick = () => removeChildSeatFromTable(t);
+  }
+
+  // Caja Sillas de Bebé en esquina (sin plato / no cuentan en los 136 cupos)
+  const bList = Array.isArray(t.babyChairs) ? t.babyChairs : [];
+  const bBox = makeHtml('div', {class: 'baby-box'}, ins);
+  const bHdr = makeHtml('div', {class: 'baby-box-hdr'}, bBox);
+  makeHtml('span', {text: '🍼 Sillas de bebé en esquina (sin plato)'}, bHdr);
+  makeHtml('span', {text: `${bList.length} aquí · ${totalBabyChairs()} total`}, bHdr);
+  const bActs = makeHtml('div', {class: 'actions', style: 'margin:0'}, bBox);
+  const addBBtn = makeHtml('button', {class: 'rose', text: '＋🍼 Agregar silla bebé en esquina', style: 'flex:1'}, bActs);
+  addBBtn.onclick = () => addBabyChairToTable(t);
+
+  const cornerOpts = isRoundTable(t) ? BABY_ANGLES_ROUND : BABY_CORNERS_RECT;
+  bList.forEach(bc => {
+    const brow = makeHtml('div', {class: 'baby-row'}, bBox);
+    const topR = makeHtml('div', {class: 'baby-row-top'}, brow);
+    const lblIn = makeHtml('input', {type: 'text', value: bc.label || 'Bebé', placeholder: 'Ej: Bebé de Tania y Jon', style: 'flex:1;min-width:0'}, topR);
+    let btm = null;
+    lblIn.oninput = () => { bc.label = lblIn.value; clearTimeout(btm); btm = setTimeout(() => { persistState(); render(true); }, 300); };
+    lblIn.onchange = () => { clearTimeout(btm); pushHistory(); bc.label = lblIn.value.trim() || 'Bebé'; persistState(true); render(); };
+
+    const rmB = makeHtml('button', {text: '✕', title: 'Quitar silla de bebé', style: 'background:#472421;border:1px solid #8a3b34;border-radius:5px;padding:3px 7px;font-size:10px;color:#ffb4ad'}, topR);
+    rmB.onclick = () => removeBabyChairFromTable(t, bc.id);
+
+    const botR = makeHtml('div', {class: 'baby-row-top'}, brow);
+    const cSel = makeHtml('select', {style: 'flex:1'}, botR);
+    cornerOpts.forEach(o => {
+      const op = makeHtml('option', {text: o.label}, cSel);
+      op.value = o.key; op.selected = String(bc.corner) === o.key;
+    });
+    cSel.onchange = () => {
+      pushHistory();
+      bc.corner = cSel.value;
+      persistState(true);
+      render();
+    };
+
+    const noteIn = makeHtml('input', {type: 'text', value: bc.note || '', placeholder: 'Nota (ej: silla alta / coche · sin plato)', style: 'width:100%'}, brow);
+    let ntm = null;
+    noteIn.oninput = () => { bc.note = noteIn.value; clearTimeout(ntm); ntm = setTimeout(() => persistState(), 350); };
+    noteIn.onchange = () => { clearTimeout(ntm); pushHistory(); bc.note = noteIn.value.trim(); persistState(true); };
+  });
 
   makeHtml('div', {class: 'section', text: 'Mesa y posición CAD'}, ins);
   const g1 = makeHtml('div', {class: 'grid'}, ins);
@@ -2740,8 +3138,8 @@ function renderTableInspector(t) {
     };
   });
 
-  makeHtml('div', {class: 'section', text: 'Módulos físicos (' + t.pieces.length + ')'}, ins);
-  t.pieces.forEach(p => {
+  makeHtml('div', {class: 'section', text: `Módulos físicos (${t.pieces.length}) · Largo ${tableLocalDims(t).h.toFixed(1)} m`}, ins);
+  t.pieces.forEach((p, pIdx) => {
     const row = makeHtml('div', {style: 'display:flex;gap:5px;margin-bottom:5px;align-items:center'}, ins);
     const sel = makeHtml('select', {style: 'flex:1;background:#181e19;border:1px solid #39463b;border-radius:6px;padding:5px;font-size:10.5px'}, row);
     Object.entries(SHAPES).forEach(([k, v]) => {
@@ -2753,32 +3151,64 @@ function renderTableInspector(t) {
         sel.value = p.type;
         return toast('Las redondas son independientes (separa primero).');
       }
-      const oldBase = cap(t);
       pushHistory();
-      p.type = sel.value;
-      const newBase = cap(t);
-      if (oldBase !== newBase) {
-        t.guests.forEach(g => { if (g.seatIndex >= oldBase) g.seatIndex = newBase + (g.seatIndex - oldBase); });
-      }
+      remapSeatsAfterChange(t, () => { p.type = sel.value; });
       persistState();
       render();
     };
+    if (t.pieces.length > 1) {
+      const rmP = makeHtml('button', {text: '✕', title: 'Quitar solo este módulo', style: 'background:#331c1a;border:1px solid #6e3632;border-radius:5px;padding:4px 7px;font-size:10px;color:#ffada6'}, row);
+      rmP.onclick = () => {
+        pushHistory();
+        remapSeatsAfterChange(t, () => { t.pieces.splice(pIdx, 1); });
+        persistState();
+        render();
+        toast('Módulo quitado de la mesa.');
+      };
+    }
   });
   const modActs = makeHtml('div', {class: 'actions'}, ins);
-  const addP = makeHtml('button', {text: '＋ Unir otra mesa física'}, modActs);
-  addP.onclick = () => {
-    if (t.pieces.some(p => p.type === 'round10')) return toast('No se unen mesas redondas.');
-    const oldBase = cap(t);
-    pushHistory();
-    t.pieces.push({type: t.pieces[t.pieces.length - 1].type});
-    const newBase = cap(t);
-    t.guests.forEach(g => { if (g.seatIndex >= oldBase) g.seatIndex = newBase + (g.seatIndex - oldBase); });
-    persistState();
-    render();
-  };
+  if (!isRoundTable(t)) {
+    const addExt = makeHtml('button', {text: '＋ Extender (+0,7m / +2)', style: 'background:#24422c;border-color:#58b873;color:#d6fae0'}, modActs);
+    addExt.onclick = () => {
+      pushHistory();
+      remapSeatsAfterChange(t, () => { t.pieces.push({type: 'ext2'}); });
+      persistState();
+      render();
+      toast(`Mesa ${t.number} extendida (+0,70 m · +2 puestos normales).`);
+    };
+    const addP = makeHtml('button', {text: '＋ Agregar módulo'}, modActs);
+    addP.onclick = () => {
+      pushHistory();
+      remapSeatsAfterChange(t, () => { t.pieces.push({type: t.pieces[t.pieces.length - 1].type}); });
+      persistState();
+      render();
+    };
+  }
   if (t.pieces.length > 1) {
-    const spBtn = makeHtml('button', {text: 'Separar conjunto'}, modActs);
+    const spBtn = makeHtml('button', {text: '✂️ Separar conjunto'}, modActs);
     spBtn.onclick = () => splitCluster(t);
+  }
+
+  // Unir esta mesa/conjunto con otra mesa o conjunto ya existente (ej. unir 2 mesas con otras 2!)
+  if (!isRoundTable(t)) {
+    const otherRects = state.tables.filter(x => x.id !== t.id && !isRoundTable(x));
+    if (otherRects.length) {
+      const mRow = makeHtml('div', {style: 'display:flex;gap:5px;margin:4px 0 8px;align-items:center'}, ins);
+      const mSel = makeHtml('select', {style: 'flex:1;background:#181e19;border:1px solid #594478;border-radius:6px;padding:5px;font-size:10.5px'}, mRow);
+      const ph = makeHtml('option', {text: '🔗 Unir esta mesa/par con…'}, mSel);
+      ph.value = '';
+      otherRects.forEach(o => {
+        const op = makeHtml('option', {text: `M${o.number} · ${o.name} (${o.pieces.length} mód · ${o.guests.length} inv.)`}, mSel);
+        op.value = o.id;
+      });
+      const mBtn = makeHtml('button', {text: 'Unir', style: 'background:#382a4d;border:1px solid #8a61bd;border-radius:6px;padding:5px 9px;font-size:10.5px;color:#e7d9fa;font-weight:600'}, mRow);
+      mBtn.onclick = () => {
+        if (!mSel.value) return toast('Elige en la lista con qué mesa o par quieres unirla.');
+        const target = findTable(mSel.value);
+        if (target) mergeTableList([t, target]);
+      };
+    }
   }
 
   // Conflicts check
@@ -2821,7 +3251,7 @@ function renderTableInspector(t) {
 
   const list = makeHtml('div', {class: 'guest-list'}, ins);
   [...t.guests].sort((a, b) => a.seatIndex - b.seatIndex).forEach(g => {
-    const isChild = g.seatIndex >= baseCap;
+    const isChild = !!(localSeats[g.seatIndex] && localSeats[g.seatIndex].isChildExtra);
     const isEditing = ui.editingGuestId === g.id;
     const card = makeHtml('div', {class: 'guest-card' + (isEditing ? ' editing' : '') + (isChild ? ' child-seat' : '')}, list);
     const row = makeHtml('div', {class: 'guest-row', draggable: 'true'}, card);
@@ -2840,9 +3270,11 @@ function renderTableInspector(t) {
     const nmEl = makeHtml('div', {class: 'g-name'}, info);
     nmEl.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis">${esc(g.name)}</span>` + (isChild ? '<span class="pill sky" style="padding:1px 4px;font-size:8.5px">👶</span>' : '');
     const metaEl = makeHtml('div', {class: 'g-meta'}, info);
+    const gDish = guestDishText(g);
     metaEl.innerHTML = `<span>#${g.seatIndex + 1}</span>` +
       `<span style="color:${g.diet === 'Normal' ? '#9aa89b' : dietColor(g.diet)};font-weight:${g.diet === 'Normal' ? 500 : 700}">${esc(g.diet || 'Normal')}</span>` +
-      (g.allergy ? `<span style="color:#ff9d95" title="${esc(g.allergy)}">⚠ ${esc(g.allergy.length > 18 ? g.allergy.slice(0, 17) + '…' : g.allergy)}</span>` : '');
+      (gDish ? `<span style="color:#fcd34d" title="${esc(gDish)}">🍝 ${esc(gDish.length > 18 ? gDish.slice(0, 17) + '…' : gDish)}</span>` : '') +
+      (g.allergy ? `<span style="color:#ff9d95" title="${esc(g.allergy)}">⚠ ${esc(g.allergy.length > 16 ? g.allergy.slice(0, 15) + '…' : g.allergy)}</span>` : '');
 
     const edBtn = makeHtml('button', {text: isEditing ? '▲' : '✎', title: 'Editar menú y restricciones'}, row);
     edBtn.onclick = () => { ui.editingGuestId = isEditing ? null : g.id; renderInspector(); };
@@ -2922,19 +3354,74 @@ function renderTableInspector(t) {
         pushHistory();
         g.diet = dSel.value;
         g.dietManual = true;
-        persistState();
+        persistState(true);
         render();
       };
 
-      const l2 = makeHtml('label', {}, ed);
-      l2.innerHTML = `<span>⚠️ Comentario / Restricciones / Peticiones</span><span>${g.allergyManual ? 'Editado' : ''}</span>`;
-      const ta = makeHtml('textarea', {placeholder: 'Ej: Menú niños, silla guagua, alergia frutos secos, sin queso...'}, ed);
+      // Plato específico (especialmente para Menú Niños: por defecto usa el plato general de niños, editable aquí!)
+      if (g.diet === 'Menú Niños' || g.diet === 'Especial' || (g.dishDetail && g.dishDetail.trim())) {
+        const lDish = makeHtml('label', {}, ed);
+        lDish.innerHTML = `<span>🍝 Plato específico ${g.diet === 'Menú Niños' ? '(vacío = plato niños general)' : '(opcional)'}</span>`;
+        const dishIn = makeHtml('input', {
+          type: 'text',
+          value: g.dishDetail || '',
+          placeholder: g.diet === 'Menú Niños' ? `Por defecto: ${state.kidsMenuDesc || 'Fideos con salsa'}` : 'Ej: Plato sin gluten / detalle…'
+        }, ed);
+        let dTm = null;
+        dishIn.oninput = () => {
+          g.dishDetail = dishIn.value;
+          clearTimeout(dTm);
+          dTm = setTimeout(() => { persistState(); render(true); }, 350);
+        };
+        dishIn.onchange = () => {
+          clearTimeout(dTm);
+          pushHistory();
+          g.dishDetail = dishIn.value.trim();
+          persistState(true);
+          render();
+        };
+        if (g.diet === 'Menú Niños') {
+          const kChips = makeHtml('div', {class: 'qchips'}, ed);
+          ['Fideos con salsa', 'Fideos con mantequilla', 'Fideos con pollo', 'Nuggets con papas'].forEach(pTxt => {
+            const pc = makeHtml('span', {class: 'qchip', text: '🍝 ' + pTxt}, kChips);
+            pc.onclick = () => {
+              pushHistory();
+              g.dishDetail = pTxt;
+              persistState(true);
+              render();
+            };
+          });
+        }
+      }
+
+      const l2 = makeHtml('label', {style: 'align-items:center'}, ed);
+      l2.innerHTML = `<span>⚠️ Alergia / Nota (solo esta persona)</span>`;
+      if (g.allergy && g.allergy.trim()) {
+        const clrBtn = makeHtml('button', {text: '✕ Quitar alergia', style: 'background:#472421;border:1px solid #8a3b34;border-radius:5px;padding:2px 6px;font-size:9.5px;color:#ffb4ad;font-weight:700'}, l2);
+        clrBtn.onclick = () => {
+          pushHistory();
+          g.allergy = '';
+          g.allergyManual = true;
+          persistState(true);
+          render();
+          toast(`Alergia quitada solo a ${g.name}.`);
+        };
+      }
+      const ta = makeHtml('textarea', {placeholder: 'Ej: Alérgica a mariscos, sin queso, silla guagua…'}, ed);
       ta.value = g.allergy || '';
+      let taTimer = null;
+      ta.oninput = () => {
+        g.allergy = ta.value.trim();
+        g.allergyManual = true;
+        clearTimeout(taTimer);
+        taTimer = setTimeout(() => { persistState(); render(true); }, 350);
+      };
       ta.onchange = () => {
+        clearTimeout(taTimer);
         pushHistory();
         g.allergy = ta.value.trim();
         g.allergyManual = true;
-        persistState();
+        persistState(true);
         render();
       };
 
@@ -2973,84 +3460,239 @@ function renderTableInspector(t) {
 
 /* ==================== RESUMEN DE COCINA Y BANQUETERÍA ==================== */
 function buildKitchenData() {
-  const totals = { seated: 0, childSeats: 0, Normal: 0, Vegetariana: 0, Vegana: 0, 'Menú Niños': 0, Especial: 0, allergies: 0 };
+  const totals = { seated: 0, childSeats: 0, babyChairs: 0, Normal: 0, Vegetariana: 0, Vegana: 0, 'Menú Niños': 0, Especial: 0, allergies: 0 };
   const rows = state.tables.map(t => {
-    const baseCap = cap(t);
+    const localSeats = tableLocalSeats(t);
+    const bList = Array.isArray(t.babyChairs) ? t.babyChairs : [];
     const r = {
       title: `Mesa ${t.number} (${t.name})`,
-      seated: 0, childSeated: 0,
+      seated: 0, childSeated: 0, babyCount: bList.length,
       Normal: 0, Vegetariana: 0, Vegana: 0, 'Menú Niños': 0, Especial: 0,
-      notes: []
+      notes: [],
+      babies: bList.map(bc => ({
+        label: bc.label || 'Bebé',
+        corner: babyCornerLabel(t, bc.corner),
+        note: bc.note || 'Sin plato'
+      }))
     };
+    totals.babyChairs += bList.length;
     [...t.guests].sort((a, b) => a.seatIndex - b.seatIndex).forEach(g => {
-      const isC = g.seatIndex >= baseCap;
+      const isC = !!(localSeats[g.seatIndex] && localSeats[g.seatIndex].isChildExtra);
       const d = DIET_OPTIONS.includes(g.diet) ? g.diet : 'Normal';
+      const dish = guestDishText(g);
       r.seated++; totals.seated++;
       if (isC) { r.childSeated++; totals.childSeats++; }
       r[d]++; totals[d]++;
       const hasNote = !!(g.allergy && g.allergy.trim());
       if (hasNote) totals.allergies++;
-      if (hasNote || isC || d !== 'Normal') {
-        r.notes.push({ seat: g.seatIndex + 1, name: g.name, diet: d, allergy: g.allergy || '', isChild: isC });
+      if (hasNote || isC || d !== 'Normal' || dish) {
+        r.notes.push({ id: g.id, seat: g.seatIndex + 1, name: g.name, diet: d, dish, allergy: g.allergy || '', isChild: isC });
       }
     });
     return r;
   });
-  return { totals, rows, unassigned: state.unassignedGuests || [] };
+  return { totals, rows, kidsMenuDesc: state.kidsMenuDesc || 'Fideos con salsa', unassigned: state.unassignedGuests || [] };
 }
 
 function openKitchenModal() {
-  const { totals, rows, unassigned } = buildKitchenData();
+  const { totals, rows, kidsMenuDesc, unassigned } = buildKitchenData();
   const body = document.getElementById('kitchenBody');
   body.innerHTML =
     `<div class="k-stats">` +
-      `<div class="k-box"><b>${totals.seated}</b><span>Sentados</span></div>` +
+      `<div class="k-box"><b>${totals.seated}</b><span>Platos tot.</span></div>` +
       `<div class="k-box"><b style="color:#dbe7dc">${totals.Normal}</b><span>Normal</span></div>` +
       `<div class="k-box"><b style="color:#4ade80">${totals.Vegetariana}</b><span>Vegetar.</span></div>` +
       `<div class="k-box"><b style="color:#2dd4bf">${totals.Vegana}</b><span>Vegana</span></div>` +
       `<div class="k-box"><b style="color:#fbbf24">${totals['Menú Niños']}</b><span>Niños</span></div>` +
+      `<div class="k-box"><b style="color:#f9a8d4">${totals.babyChairs}</b><span>Sillas bebé</span></div>` +
       `<div class="k-box"><b style="color:#ff9d95">${totals.allergies}</b><span>Notas/Alerg.</span></div>` +
+    `</div>` +
+    `<div class="kids-menu-bar">` +
+      `<label for="kKidsMenuInput">🍝 Plato Menú Niños:</label>` +
+      `<input id="kKidsMenuInput" type="text" value="${esc(kidsMenuDesc)}" placeholder="Ej: Fideos con salsa bolognesa / mantequilla / pollo…" />` +
+      `<button class="hud-btn" id="kKidsMenuSave" style="background:#3d2f15;border-color:#d49b35;color:#fde6b8;font-weight:700">Guardar plato</button>` +
     `</div>` +
     (unassigned.length ? `<div class="alert">⚠ Hay <b>${unassigned.length}</b> invitado(s) confirmados sin silla asignada todavía.</div>` : '') +
     `<table class="k-tbl"><thead><tr>` +
-      `<th>Mesa</th><th class="num">Tot</th><th class="num">Norm</th><th class="num">Veg</th><th class="num">Vgn</th><th class="num">Niños</th><th class="num">Esp</th><th>Detalle Platos Especiales / Alergias / Sillas Niño</th>` +
+      `<th>Mesa</th><th class="num">Tot</th><th class="num">Norm</th><th class="num">Veg</th><th class="num">Vgn</th><th class="num">Niños</th><th class="num">Esp</th><th>Detalle Platos Especiales / Alergias / Sillas Niño &amp; Bebé</th>` +
     `</tr></thead><tbody>` +
     rows.map(r =>
       `<tr>` +
-        `<td><b>${esc(r.title)}</b>${r.childSeated ? `<br><span style="font-size:10px;color:#7dd3fc">+${r.childSeated} silla niño extra</span>` : ''}</td>` +
+        `<td><b>${esc(r.title)}</b>` +
+          (r.childSeated ? `<br><span style="font-size:10px;color:#7dd3fc">+${r.childSeated} silla niño</span>` : '') +
+          (r.babyCount ? `<br><span style="font-size:10px;color:#f9a8d4">+${r.babyCount} silla bebé 🍼 (sin plato)</span>` : '') +
+        `</td>` +
         `<td class="num"><b>${r.seated}</b></td>` +
         `<td class="num">${r.Normal}</td>` +
         `<td class="num">${r.Vegetariana || '-'}</td>` +
         `<td class="num">${r.Vegana || '-'}</td>` +
         `<td class="num">${r['Menú Niños'] || '-'}</td>` +
         `<td class="num">${r.Especial || '-'}</td>` +
-        `<td>${r.notes.length ? r.notes.map(n =>
-          `<div style="margin-bottom:3px"><b>#${n.seat} ${esc(n.name)}</b>: <span style="color:${n.diet === 'Normal' ? '#c9d9cb' : dietColor(n.diet)};font-weight:700">${esc(n.diet)}</span>` +
-          (n.isChild ? ' <i style="color:#7dd3fc">(silla niño extra)</i>' : '') +
-          (n.allergy ? ` — <b style="color:#ffb0a8">${esc(n.allergy)}</b>` : '') + `</div>`
-        ).join('') : '<span style="color:#7c8c7e">Todos menú Normal sin restricciones</span>'}</td>` +
+        `<td>` +
+          (r.notes.map(n =>
+            `<div style="margin-bottom:3px"><b>#${n.seat} ${esc(n.name)}</b>: <span style="color:${n.diet === 'Normal' ? '#c9d9cb' : dietColor(n.diet)};font-weight:700">${esc(n.diet)}</span>` +
+            (n.dish ? ` <span style="color:#fcd34d">(${esc(n.dish)})</span>` : '') +
+            (n.isChild ? ' <i style="color:#7dd3fc">(silla niño)</i>' : '') +
+            (n.allergy ? ` — <b style="color:#ffb0a8">${esc(n.allergy)}</b> <button data-kclear="${esc(n.id)}" title="Quitar alergia solo a esta persona" style="background:#472421;border:1px solid #8a3b34;border-radius:4px;padding:0 5px;font-size:9.5px;color:#ffb4ad;margin-left:3px">✕</button>` : '') + `</div>`
+          ).join('')) +
+          (r.babies.map(b =>
+            `<div style="margin-bottom:3px;color:#fbcfe8"><b>🍼 Silla de bebé (${esc(b.corner)})</b>: ${esc(b.label)} <i style="color:#f9a8d4">(${esc(b.note)})</i></div>`
+          ).join('')) +
+          (!r.notes.length && !r.babies.length ? '<span style="color:#7c8c7e">Todos menú Normal sin restricciones</span>' : '') +
+        `</td>` +
       `</tr>`
     ).join('') +
     `</tbody></table>`;
 
+  const saveKidsDish = () => {
+    const val = document.getElementById('kKidsMenuInput').value.trim() || 'Fideos con salsa';
+    pushHistory();
+    state.kidsMenuDesc = val;
+    persistState(true);
+    render();
+    openKitchenModal();
+    toast(`🍝 Plato de niños guardado: ${val}`);
+  };
+  document.getElementById('kKidsMenuSave').onclick = saveKidsDish;
+  document.getElementById('kKidsMenuInput').onkeydown = e => { if (e.key === 'Enter') saveKidsDish(); };
+
+  body.querySelectorAll('[data-kclear]').forEach(btn => {
+    btn.onclick = () => {
+      const f = findGuest(btn.getAttribute('data-kclear'));
+      if (!f) return;
+      pushHistory();
+      f.guest.allergy = '';
+      f.guest.allergyManual = true;
+      persistState(true);
+      render();
+      openKitchenModal();
+      toast(`Alergia quitada solo a ${f.guest.name}.`);
+    };
+  });
+
   document.getElementById('kitchenModal').classList.add('show');
 }
+
+/* ==================== GESTOR INDIVIDUAL DE ALERGIAS Y NOTAS ==================== */
+function openAllergyModal() {
+  const allEntries = [];
+  state.tables.forEach(t => {
+    t.guests.forEach(g => allEntries.push({g, loc: `Mesa ${t.number} · #${g.seatIndex + 1}`}));
+  });
+  (state.unassignedGuests || []).forEach(g => allEntries.push({g, loc: 'Por asignar'}));
+  allEntries.sort((a, b) => a.g.name.localeCompare(b.g.name, 'es'));
+
+  const addSel = document.getElementById('alAddGuestSel');
+  addSel.innerHTML = allEntries.map(({g, loc}) =>
+    `<option value="${esc(g.id)}">${esc(g.name)} (${esc(loc)})</option>`
+  ).join('');
+
+  const withNotes = allEntries.filter(({g}) => g.allergy && g.allergy.trim());
+  const listEl = document.getElementById('allergyListBody');
+  listEl.innerHTML = '';
+
+  if (!withNotes.length) {
+    listEl.innerHTML = '<div class="note" style="text-align:center">No hay ninguna alergia o nota registrada actualmente.</div>';
+  } else {
+    withNotes.forEach(({g, loc}) => {
+      const row = makeHtml('div', {class: 'allergy-item'}, listEl);
+
+      const nameCol = makeHtml('div', {style: 'min-width:0'}, row);
+      makeHtml('div', {class: 'allergy-name', text: g.name}, nameCol);
+      makeHtml('div', {class: 'allergy-sub', text: `${loc} · Grupo ${g.group}`}, nameCol);
+
+      const dSel = makeHtml('select', {}, row);
+      DIET_OPTIONS.forEach(opt => {
+        const o = makeHtml('option', {text: opt}, dSel);
+        o.value = opt; o.selected = (g.diet || 'Normal') === opt;
+      });
+      dSel.onchange = () => {
+        pushHistory();
+        g.diet = dSel.value;
+        g.dietManual = true;
+        persistState(true);
+        render();
+      };
+
+      const inp = makeHtml('input', {type: 'text', value: g.allergy || ''}, row);
+      let tm = null;
+      inp.oninput = () => {
+        g.allergy = inp.value.trim();
+        g.allergyManual = true;
+        clearTimeout(tm);
+        tm = setTimeout(() => { persistState(); render(); }, 350);
+      };
+      inp.onchange = () => {
+        clearTimeout(tm);
+        pushHistory();
+        g.allergy = inp.value.trim();
+        g.allergyManual = true;
+        persistState(true);
+        render();
+      };
+
+      const rmBtn = makeHtml('button', {
+        text: '✕ Quitar',
+        title: `Quitar alergia/nota solo a ${g.name}`,
+        style: 'background:#472421;border:1px solid #8a3b34;border-radius:6px;padding:5px 9px;font-size:11px;color:#ffb4ad;font-weight:700;white-space:nowrap'
+      }, row);
+      rmBtn.onclick = () => {
+        pushHistory();
+        g.allergy = '';
+        g.allergyManual = true;
+        persistState(true);
+        render();
+        openAllergyModal();
+        toast(`Alergia quitada solo a ${g.name}.`);
+      };
+    });
+  }
+
+  document.getElementById('allergyModal').classList.add('show');
+}
+
+document.getElementById('allergyBtn').onclick = openAllergyModal;
+document.getElementById('closeAllergyModal').onclick = () => document.getElementById('allergyModal').classList.remove('show');
+document.getElementById('doneAllergyModal').onclick = () => document.getElementById('allergyModal').classList.remove('show');
+document.getElementById('allergyToKitchenBtn').onclick = () => {
+  document.getElementById('allergyModal').classList.remove('show');
+  openKitchenModal();
+};
+document.getElementById('alAddBtn').onclick = () => {
+  const gId = document.getElementById('alAddGuestSel').value;
+  const txt = document.getElementById('alAddTxt').value.trim();
+  if (!gId || !txt) return toast('Elige un invitado y escribe la alergia o nota.');
+  const f = findGuest(gId);
+  if (!f) return;
+  pushHistory();
+  f.guest.allergy = txt;
+  f.guest.allergyManual = true;
+  document.getElementById('alAddTxt').value = '';
+  persistState(true);
+  render();
+  openAllergyModal();
+  toast(`Nota guardada solo para ${f.guest.name}.`);
+};
 
 document.getElementById('kitchenBtn').onclick = openKitchenModal;
 document.getElementById('closeKitchenModal').onclick = () => document.getElementById('kitchenModal').classList.remove('show');
 document.getElementById('copyKitchenBtn').onclick = () => {
-  const { totals, rows } = buildKitchenData();
+  const { totals, rows, kidsMenuDesc } = buildKitchenData();
   const L = [
     '*🍽️ RESUMEN COCINA Y MESAS — MATRIMONIO CATA & ERNESTO (CE27)*',
-    `Total sentados: ${totals.seated} (Normal: ${totals.Normal} | Vegetariana: ${totals.Vegetariana} | Vegana: ${totals.Vegana} | Niños: ${totals['Menú Niños']} | Especial: ${totals.Especial})`,
-    `Sillas niño extra: ${totals.childSeats} | Notas/Alergias: ${totals.allergies}`,
+    `Total platos: ${totals.seated} (Normal: ${totals.Normal} | Vegetariana: ${totals.Vegetariana} | Vegana: ${totals.Vegana} | Niños: ${totals['Menú Niños']} | Especial: ${totals.Especial})`,
+    `🍝 Plato Menú Niños: ${kidsMenuDesc}`,
+    `🍼 Sillas de bebé (sin plato): ${totals.babyChairs} | Sillas niño extra: ${totals.childSeats} | Notas/Alergias: ${totals.allergies}`,
     ''
   ];
   rows.forEach(r => {
-    if (!r.seated) return;
-    L.push(`*${r.title}* (${r.seated} pers.: ${r.Normal} Norm, ${r.Vegetariana} Veg, ${r.Vegana} Vgn, ${r['Menú Niños']} Niños${r.Especial ? `, ${r.Especial} Esp` : ''})`);
+    if (!r.seated && !r.babyCount) return;
+    L.push(`*${r.title}* (${r.seated} platos: ${r.Normal} Norm, ${r.Vegetariana} Veg, ${r.Vegana} Vgn, ${r['Menú Niños']} Niños${r.Especial ? `, ${r.Especial} Esp` : ''}${r.babyCount ? ` + ${r.babyCount} silla bebé 🍼` : ''})`);
     r.notes.forEach(n => {
-      L.push(`  • #${n.seat} ${n.name} [${n.diet}]${n.isChild ? ' (silla niño extra)' : ''}${n.allergy ? ' ⚠️ ' + n.allergy : ''}`);
+      L.push(`  • #${n.seat} ${n.name} [${n.diet}${n.dish ? ': ' + n.dish : ''}]${n.isChild ? ' (silla niño)' : ''}${n.allergy ? ' ⚠️ ' + n.allergy : ''}`);
+    });
+    r.babies.forEach(b => {
+      L.push(`  • 🍼 Silla de bebé (${b.corner}): ${b.label} (${b.note})`);
     });
   });
   navigator.clipboard.writeText(L.join('\n'))
@@ -3080,11 +3722,11 @@ function splitCluster(t) {
   const firstGuests = list.slice(0, cut).map((g, i) => ({...g, seatIndex: i}));
   const restGuests = list.slice(cut).map((g, i) => ({...g, seatIndex: i}));
   const id = nextTableId(), num = nextTableNumber();
-  t.pieces = [first]; t.guests = firstGuests; t.extraAdultSeats = 0; t.extraChildSeats = 0;
+  t.pieces = [first]; t.guests = firstGuests; t.headTop = 'adult'; t.headBottom = 'adult'; t.extraAdultSeats = 0; t.extraChildSeats = 0;
   const offset = localToWorld(t.x, t.y, t.angle, 0, -3.2);
   state.tables.push({
     id, number: num, name: t.name + ' · B', group: t.group,
-    pieces: rest, extraAdultSeats: 0, extraChildSeats: 0, x: round2(offset.x), y: round2(offset.y), angle: t.angle, locked: false, guests: restGuests
+    pieces: rest, headTop: 'adult', headBottom: 'adult', extraAdultSeats: 0, extraChildSeats: 0, babyChairs: [], x: round2(offset.x), y: round2(offset.y), angle: t.angle, locked: false, guests: restGuests
   });
   selected = {type: 'table', id};
   selectedTableIds = new Set([t.id, id]);
@@ -3093,30 +3735,73 @@ function splitCluster(t) {
   toast('Conjunto separado en dos mesas.');
 }
 
-function mergeSelectedTables() {
-  const arr = state.tables.filter(t => selectedTableIds.has(t.id));
-  if (arr.length < 2) return toast('Selecciona 2 o más mesas rectangulares usando Ctrl + clic.');
-  if (arr.some(t => t.pieces.some(p => p.type === 'round10'))) return toast('Las mesas redondas no se unen.');
+function mergeTableList(arr) {
+  if (!arr || arr.length < 2) return toast('Selecciona 2 o más mesas rectangulares.');
+  if (arr.some(t => isRoundTable(t))) return toast('Las mesas redondas no se pueden unir.');
   pushHistory();
   const base = arr[0];
-  let extraSum = base.extraChildSeats || 0;
+  const last = arr[arr.length - 1];
+  const orderedGuests = [];
+  arr.forEach(t => {
+    [...t.guests].sort((a, b) => a.seatIndex - b.seatIndex).forEach(g => orderedGuests.push(g));
+  });
   arr.slice(1).forEach(t => {
     base.pieces.push(...t.pieces);
-    base.guests.push(...t.guests);
-    extraSum += (t.extraChildSeats || 0);
   });
+  base.headTop = getHeadMode(base, 'top');
+  base.headBottom = getHeadMode(last, 'bottom');
   base.extraAdultSeats = arr.reduce((acc, t) => acc + (Number(t.extraAdultSeats) || 0), 0);
-  base.extraChildSeats = extraSum;
-  base.guests.forEach((g, i) => g.seatIndex = i);
-  base.group = arr.every(t => t.group === base.group) ? base.group : 'Mixto';
-  base.name = arr.length + ' mesas unidas';
-  state.tables = state.tables.filter(t => !arr.slice(1).includes(t));
+  base.extraChildSeats = arr.reduce((acc, t) => acc + (Number(t.extraChildSeats) || 0), 0);
+  base.babyChairs = arr.flatMap(t => Array.isArray(t.babyChairs) ? t.babyChairs : []);
+  base.guests = orderedGuests;
+  const maxSeats = tableLocalSeats(base).length;
+  base.guests.forEach((g, i) => { g.seatIndex = i; });
+  // Si por algún motivo excede los asientos disponibles, sumar sillas normales automáticamente para no perder a nadie
+  if (base.guests.length > maxSeats) {
+    base.extraAdultSeats += (base.guests.length - maxSeats);
+  }
+  const uniqGroups = [...new Set(arr.map(t => String(t.group)))];
+  base.group = uniqGroups.length === 1 ? uniqGroups[0] : 'Mixto';
+  base.name = uniqGroups.length > 1
+    ? `Grupos ${uniqGroups.join('+')} (${base.pieces.length} mód.)`
+    : `Grupo ${base.group} (${base.pieces.length} mód.)`;
+  const removeIds = new Set(arr.slice(1).map(t => t.id));
+  state.tables = state.tables.filter(t => !removeIds.has(t.id));
+  ui.mergeSourceId = null;
+  document.getElementById('joinBtn').classList.remove('active');
   selected = {type: 'table', id: base.id};
   selectedTableIds = new Set([base.id]);
-  persistState();
+  persistState(true);
   render();
-  toast('Mesas unidas.');
+  toast(`🔗 Unificación lista: ${base.pieces.length} módulos juntos (${base.guests.length}/${totalCap(base)} puestos).`, 3200);
 }
+
+function startOrExecuteMerge() {
+  const arr = state.tables.filter(t => selectedTableIds.has(t.id));
+  if (arr.length >= 2) {
+    mergeTableList(arr);
+    return;
+  }
+  if (ui.mergeSourceId) {
+    ui.mergeSourceId = null;
+    document.getElementById('joinBtn').classList.remove('active');
+    render();
+    toast('Modo Unir cancelado.');
+    return;
+  }
+  if (selected.type === 'table') {
+    const t = findTable(selected.id);
+    if (t && isRoundTable(t)) return toast('Las mesas redondas no se unen.');
+    ui.mergeSourceId = selected.id;
+    document.getElementById('joinBtn').classList.add('active');
+    render();
+    toast(`🔗 Haz clic en la otra mesa o par de mesas que quieres unir con Mesa ${t.number} (Esc para cancelar).`, 4200);
+    return;
+  }
+  toast('Primero selecciona una mesa rectangular (o varias con Ctrl+clic) y luego pincha Unir mesas.');
+}
+
+function mergeSelectedTables() { startOrExecuteMerge(); }
 
 function moveGuestToTable(guestId, targetTableId) {
   const from = findGuest(guestId), dest = findTable(targetTableId);
@@ -3222,6 +3907,7 @@ function duplicateSelected() {
       pieces: structuredClone(t.pieces),
       extraAdultSeats: Number(t.extraAdultSeats) || 0,
       extraChildSeats: 0,
+      babyChairs: [],
       x: round2(t.x + 2.0),
       y: round2(t.y),
       angle: t.angle,
@@ -3371,12 +4057,20 @@ svg.addEventListener('pointerdown', e => {
     return;
   }
 
-  // 4. Table drag / select
+  // 4. Table drag / select (or finish interactive Modo Unir!)
   const tblEl = e.target.closest('[data-table-id]');
   if (tblEl) {
     const id = tblEl.dataset.tableId;
     const t = findTable(id);
     if (!t) return;
+    if (ui.mergeSourceId && ui.mergeSourceId !== id) {
+      const src = findTable(ui.mergeSourceId);
+      if (src) {
+        mergeTableList([src, t]);
+        e.preventDefault();
+        return;
+      }
+    }
     if (e.ctrlKey || e.metaKey) {
       if (selectedTableIds.has(id)) selectedTableIds.delete(id); else selectedTableIds.add(id);
       selected = {type: 'table', id};
@@ -3551,19 +4245,36 @@ window.addEventListener('pointerup', e => {
 /* Rich Tooltip on chairs, handles and tents */
 svg.addEventListener('pointerover', e => {
   if (drag) return;
+  const babyEl = e.target.closest('[data-baby-id]');
+  if (babyEl) {
+    const t = findTable(babyEl.dataset.tableId);
+    const bc = t && Array.isArray(t.babyChairs) ? t.babyChairs.find(b => b.id === babyEl.dataset.babyId) : null;
+    if (bc) {
+      tip.innerHTML =
+        `<b style="color:#f9a8d4">🍼 ${esc(bc.label || 'Bebé')} (Silla de bebé)</b>` +
+        `Mesa ${esc(t.number)} · ${esc(babyCornerLabel(t, bc.corner))}<br>` +
+        `<span style="color:#fbcfe8">${esc(bc.note || 'Sin plato')}</span>` +
+        `<div style="color:#8d9e8f;font-size:9.5px;margin-top:4px">Clic en la mesa para cambiar esquina o nombre</div>`;
+      tip.style.display = 'block';
+      return;
+    }
+  }
   const seat = e.target.closest('[data-seat-index]');
   if (seat) {
     const t = findTable(seat.dataset.tableId);
     const sIdx = Number(seat.dataset.seatIndex);
-    const isChild = t && sIdx >= cap(t);
+    const seatMeta = t ? tableLocalSeats(t)[sIdx] : null;
+    const isChild = !!(seatMeta && seatMeta.isChildExtra);
     const found = findGuest(seat.dataset.guestId);
     if (found) {
       const g = found.guest;
       const dCol = dietColor(g.diet);
+      const dish = guestDishText(g);
       tip.innerHTML =
         `<b>${esc(g.name)}</b>` +
         `Grupo ${esc(g.group)} · Mesa ${esc(found.table.number)} · Silla #${sIdx + 1}${isChild ? ' <span style="color:#7dd3fc">(niño extra)</span>' : ''}<br>` +
         `<span style="display:inline-flex;align-items:center;gap:5px;margin-top:3px"><span class="diet-dot" style="background:${dCol}"></span><strong style="color:${g.diet === 'Normal' ? '#e9efe8' : dCol}">${esc(g.diet || 'Normal')}</strong>${g.dietManual ? ' <span style="color:#c9b0f5">(manual)</span>' : ''}</span>` +
+        (dish ? `<div style="margin-top:3px;color:#fcd34d">🍝 <b>Plato:</b> ${esc(dish)}</div>` : '') +
         (g.allergy ? `<div style="margin-top:4px;padding:3px 6px;border-radius:5px;background:#361c1a;color:#ffb4ad"><b>⚠ Nota/Alergia:</b> ${esc(g.allergy)}</div>` : '') +
         `<div style="color:#8d9e8f;font-size:9.5px;margin-top:4px">Clic: editar menú/nota · Arrastrar: cambiar silla</div>`;
     } else {
@@ -3594,7 +4305,7 @@ svg.addEventListener('pointerover', e => {
   }
 });
 svg.addEventListener('pointerout', e => {
-  if (!e.relatedTarget || !e.relatedTarget.closest?.('[data-seat-index],[data-rotate-id],[data-resize-id],[data-aux-id]')) {
+  if (!e.relatedTarget || !e.relatedTarget.closest?.('[data-seat-index],[data-baby-id],[data-rotate-id],[data-resize-id],[data-aux-id]')) {
     tip.style.display = 'none';
   }
 });
@@ -3633,7 +4344,10 @@ window.addEventListener('keydown', e => {
     ui.measureMode = false; ui.measureStart = null; ui.measureHover = null;
     document.getElementById('measureBtn').classList.remove('active');
     svg.classList.remove('measuring');
+    ui.mergeSourceId = null;
+    document.getElementById('joinBtn').classList.remove('active');
     document.getElementById('kitchenModal').classList.remove('show');
+    document.getElementById('allergyModal').classList.remove('show');
     document.getElementById('cfgModal').classList.remove('show');
     document.getElementById('newModal').classList.remove('show');
     selected = {type: null, id: null}; selectedTableIds.clear(); ui.editingGuestId = null;
@@ -3736,7 +4450,7 @@ document.getElementById('confirmNewModal').onclick = () => {
     const id = nextTableId();
     state.tables.push({
       id, number: nextTableNumber(), name, group: 'Mixto',
-      pieces: [{type: cat}], extraAdultSeats: 0, extraChildSeats: 0, x: cx, y: cy, angle: 0, locked: false, guests: []
+      pieces: [{type: cat}], headTop: 'adult', headBottom: 'adult', extraAdultSeats: 0, extraChildSeats: 0, babyChairs: [], x: cx, y: cy, angle: 0, locked: false, guests: []
     });
     selected = {type: 'table', id};
     selectedTableIds = new Set([id]);
@@ -3806,6 +4520,8 @@ function rotateSelectedBy(delta) {
 document.getElementById('qbSeatAdd').onclick = () => { if (selected.type === 'table') adjustAdultSeats(findTable(selected.id), 1); };
 document.getElementById('qbSeatRem').onclick = () => { if (selected.type === 'table') adjustAdultSeats(findTable(selected.id), -1); };
 document.getElementById('qbChild').onclick = () => { if (selected.type === 'table') addChildSeatToTable(findTable(selected.id)); };
+document.getElementById('qbBaby').onclick = () => { if (selected.type === 'table') addBabyChairToTable(findTable(selected.id)); };
+document.getElementById('qbJoin').onclick = () => startOrExecuteMerge();
 document.getElementById('qbRotL').onclick = () => rotateSelectedBy(-15);
 document.getElementById('qbRotR').onclick = () => rotateSelectedBy(15);
 document.getElementById('qbRot90').onclick = () => rotateSelectedBy(90);
