@@ -67,6 +67,27 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 .toolbar button.blue:hover{background:#274766}
 .toolbar button.amber{background:#3d2f15;border-color:#d49b35;color:#fde6b8;font-weight:600}
 .toolbar button.amber:hover{background:#4f3d1b}
+.toolbar button.unassigned-alert{background:#5c201b;border-color:#ff7066;color:#ffe4e1;font-weight:800;animation:pulseAlert 1.8s infinite}
+.toolbar button.unassigned-alert:hover{background:#752822}
+@keyframes pulseAlert{0%,100%{box-shadow:0 0 0 0 rgba(255,112,102,.55)}50%{box-shadow:0 0 0 6px rgba(255,112,102,0)}}
+.un-drawer{position:absolute;top:50px;left:10px;width:325px;max-width:92vw;max-height:calc(100% - 115px);background:rgba(22,28,23,.97);backdrop-filter:blur(10px);border:1.5px solid #e06358;border-radius:11px;box-shadow:0 14px 38px rgba(0,0,0,.58);z-index:26;display:none;flex-direction:column;overflow:hidden}
+.un-drawer.show{display:flex}
+.un-head{padding:10px 12px;background:#2e1918;border-bottom:1px solid #6b332e;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.un-head h3{margin:0;font-size:12.5px;color:#ffd0cb;display:flex;align-items:center;gap:6px}
+.un-sub{padding:7px 11px;background:#1c221d;border-bottom:1px solid var(--line);font-size:10.5px;color:#b8c7ba;display:flex;flex-direction:column;gap:6px}
+.un-body{padding:8px 10px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:6px}
+.un-card{background:#18201a;border:1px solid #3c4d3f;border-radius:8px;padding:7px 8px;display:flex;flex-direction:column;gap:5px;cursor:grab}
+.un-card:hover{border-color:var(--accent);background:#202b22}
+.un-card.match{border-color:#4ade80;background:#1b3323;box-shadow:0 0 0 1px #4ade80}
+.un-card.ghost{border-color:#e8b355;background:#292216}
+.un-top{display:flex;align-items:center;gap:7px}
+.un-actions{display:flex;gap:4px;align-items:center}
+.un-actions select{flex:1;min-width:0;background:#101511;border:1px solid #3c4e3f;border-radius:5px;padding:4px 5px;font-size:10.5px;color:#edf5ee}
+.un-actions button{background:#264631;border:1px solid #4d8a5e;border-radius:5px;padding:4px 8px;font-size:10.5px;color:#dffbe7;font-weight:700;white-space:nowrap}
+.un-actions button:hover{background:#346141}
+.un-banner-ins{background:#341c1a;border:1px solid #8a3b34;border-radius:8px;padding:7px 9px;margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:#ffc4be}
+.un-banner-ins button{background:#5c201b;border:1px solid #ff7066;border-radius:6px;padding:4px 8px;font-size:10.5px;color:#fff;font-weight:700;white-space:nowrap}
+
 .head-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
 .head-box{background:#18211b;border:1px solid #344537;border-radius:7px;padding:6px 7px}
 .head-box label{display:block;font-size:9.5px;color:#9de2b0;font-weight:700;margin-bottom:4px}
@@ -269,14 +290,20 @@ table.k-tbl td.num,table.k-tbl th.num{text-align:center;font-variant-numeric:tab
 .table-num{font-family:Inter,Arial,sans-serif;font-weight:800;font-size:17px;fill:#3b311e;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .table-sub{font-family:Inter,Arial,sans-serif;font-weight:700;font-size:10px;fill:#54462c;text-anchor:middle;pointer-events:none}
 .seat-group{cursor:grab}
-.seat-circle{fill:#dbeafe;stroke:#2563eb;stroke-width:3}
-.seat-group.empty .seat-circle{fill:rgba(255,255,255,.32);stroke:#8a9488;stroke-width:2.2;stroke-dasharray:4 3}
-.seat-group.child-extra .seat-circle{fill:#e0f4ff;stroke:#0284c7;stroke-width:2.8;stroke-dasharray:4 2}
-.seat-group.child-extra.empty .seat-circle{fill:rgba(56,189,248,.18);stroke:#38bdf8;stroke-dasharray:4 3}
+.seat-circle{stroke-width:3.4}
+.seat-group.empty .seat-circle{fill:rgba(255,255,255,.26);stroke:#8a9488;stroke-width:2.2;stroke-dasharray:4 3}
+.seat-group.child-extra.empty .seat-circle{fill:rgba(56,189,248,.18);stroke:#38bdf8;stroke-width:2.6;stroke-dasharray:4 3}
+.seat-group.diet-normal .seat-circle{fill:#93c5fd;stroke:#1d4ed8}
+.seat-group.diet-veg .seat-circle{fill:#4ade80;stroke:#15803d}
+.seat-group.diet-vegan .seat-circle{fill:#2dd4bf;stroke:#0f766e}
+.seat-group.diet-kids .seat-circle{fill:#fbbf24;stroke:#b45309}
+.seat-group.diet-special .seat-circle{fill:#c084fc;stroke:#7e22ce}
+.seat-group.diet-own .seat-circle{fill:#f472b6;stroke:#be185d;stroke-dasharray:5 2.5}
+.seat-group.child-extra:not(.empty) .seat-circle{stroke-width:3.2;stroke-dasharray:4 2}
 .seat-group.drop-hover .seat-circle{fill:#ffd470!important;stroke:#b86e00!important;stroke-width:4.5!important}
 .seat-group.drag-origin{opacity:.25}
 .seat-group.match .seat-circle{fill:#7aff9c!important;stroke:#125926!important;stroke-width:4.5!important}
-.seat-initials{font-family:Inter,Arial,sans-serif;font-weight:800;font-size:11px;fill:#17212b;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.seat-initials{font-family:Inter,Arial,sans-serif;font-weight:900;font-size:11px;fill:#0f172a;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .seat-group.child-extra .seat-initials{font-size:9.2px}
 
 /* Floating Quick-Edit Popover near cursor */
@@ -357,7 +384,7 @@ table.k-tbl td.num,table.k-tbl th.num{text-align:center;font-variant-numeric:tab
       </div>
     </div>
     <div class="stats">
-      <span class="stat ok" id="sGuests">136 invitados</span>
+      <span class="stat ok" id="sGuests" style="cursor:pointer" title="Haz clic para ver quién falta por sentar">136 invitados</span>
       <span class="stat" id="sTables">17 mesas físicas</span>
       <span class="stat" id="sFree">libres</span>
       <span class="stat ok" id="sOverlap">0 cruces</span>
@@ -372,6 +399,7 @@ table.k-tbl td.num,table.k-tbl th.num{text-align:center;font-variant-numeric:tab
     <button class="blue" id="syncDriveBtn" title="Actualizar invitados, menús, alergias y carpas desde Google Sheets">🔄 Sincronizar Drive</button>
     <button class="purple" id="kitchenBtn" title="Resumen mesa por mesa de platos, alergias y sillas niño">🍽️ Cocina</button>
     <button class="amber" id="allergyBtn" title="Editar o quitar alergias/notas persona por persona sin afectar a toda la familia">⚠️ Alergias</button>
+    <button id="unassignedBtn" title="Ver invitados sin asiento y arrastrarlos o sentarlos en una mesa">🪑 Sin silla (0)</button>
     <span class="sep"></span>
     <button id="measureBtn" title="Medir distancias en metros (Tecla M)">📏 Medir</button>
     <button id="clearMeasureBtn" title="Borrar mediciones">Limpiar medidas</button>
@@ -406,12 +434,12 @@ table.k-tbl td.num,table.k-tbl th.num{text-align:center;font-variant-numeric:tab
           <label><input type="checkbox" id="chkCars" checked> Autos ref.</label>
         </div>
         <div class="chip" style="gap:8px;font-size:10.5px">
-          <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#3b82f6"></span>Normal</span>
-          <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#22c55e"></span>Veg</span>
-          <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#14b8a6"></span>Vegana</span>
-          <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#f59e0b"></span>Niños</span>
-          <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#a855f7"></span>Esp.</span>
-          <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#ec4899;border-style:dashed"></span>Comida propia</span>
+          <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#93c5fd;border-color:#1d4ed8"></span>Normal</span>
+          <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#4ade80;border-color:#15803d"></span>Veg</span>
+          <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#2dd4bf;border-color:#0f766e"></span>Vegana</span>
+          <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#fbbf24;border-color:#b45309"></span>Niños</span>
+          <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#c084fc;border-color:#7e22ce"></span>Esp.</span>
+          <span style="display:inline-flex;align-items:center;gap:4px"><span class="diet-dot" style="background:#f472b6;border-color:#be185d;border-style:dashed"></span>Sin plato (propio)</span>
           <span style="color:#ff9e96;font-weight:700">! Alergia</span>
         </div>
       </div>
@@ -445,6 +473,23 @@ table.k-tbl td.num,table.k-tbl th.num{text-align:center;font-variant-numeric:tab
           <input type="range" id="satY" min="-80" max="80" step="0.5" value="10">
         </div>
         <div class="note" style="margin:4px 0 0;font-size:9.5px">Carga tu captura limpia de Google Maps/Earth y ajusta la escala calzando el techo de la casa en L.</div>
+      </div>
+
+
+      <!-- Floating Unassigned / Waiting Room Drawer (no tapa el plano para poder arrastrar directo a una silla!) -->
+      <div class="un-drawer" id="unassignedDrawer">
+        <div class="un-head">
+          <h3 id="unDrawerTitle">🪑 Invitados sin silla (0)</h3>
+          <button id="unCloseBtn" style="background:none;border:0;color:#ffb4ad;font-size:15px">✕</button>
+        </div>
+        <div class="un-sub">
+          <span>Arrastra cualquier tarjeta directo sobre una silla libre del plano, o elige una mesa abajo.</span>
+          <div style="display:flex;gap:5px">
+            <button class="hud-btn" id="unAutoSeatBtn" style="flex:1;background:#264631;border-color:var(--accent);color:#d7fae0;font-weight:700;padding:4px 7px">✨ Auto-sentar en su grupo</button>
+            <button class="hud-btn" id="unToOverviewBtn" style="padding:4px 7px" title="Ver resumen general">Resumen</button>
+          </div>
+        </div>
+        <div class="un-body" id="unDrawerBody"></div>
       </div>
 
       <!-- Merge Mode Banner -->
@@ -674,14 +719,26 @@ const FB_NODE = 'plano_cad_v2';
 const STORAGE_KEY = 'ce27CadLayoutV3';
 const CFG_KEY = 'ce27CadSettingsV3';
 
-const DIET_OPTIONS = ['Normal', 'Vegetariana', 'Vegana', 'Menú Niños', 'Especial'];
+const OWN_FOOD_DIET = 'Sin plato (propio)';
+const DIET_OPTIONS = ['Normal', 'Vegetariana', 'Vegana', 'Menú Niños', 'Especial', OWN_FOOD_DIET];
 const DIET_COLORS = {
-  'Normal': '#3b82f6',
-  'Vegetariana': '#22c55e',
-  'Vegana': '#14b8a6',
-  'Menú Niños': '#f59e0b',
-  'Especial': '#a855f7'
+  'Normal': '#60a5fa',
+  'Vegetariana': '#4ade80',
+  'Vegana': '#2dd4bf',
+  'Menú Niños': '#fbbf24',
+  'Especial': '#c084fc',
+  'Sin plato (propio)': '#f472b6'
 };
+const DIET_SVG_STYLE = {
+  'Normal':             { cls: 'diet-normal',  fill: '#93c5fd', stroke: '#1d4ed8' },
+  'Vegetariana':        { cls: 'diet-veg',     fill: '#4ade80', stroke: '#15803d' },
+  'Vegana':             { cls: 'diet-vegan',   fill: '#2dd4bf', stroke: '#0f766e' },
+  'Menú Niños':         { cls: 'diet-kids',    fill: '#fbbf24', stroke: '#b45309' },
+  'Especial':           { cls: 'diet-special', fill: '#c084fc', stroke: '#7e22ce' },
+  'Sin plato (propio)': { cls: 'diet-own',     fill: '#f472b6', stroke: '#be185d', dash: '5 2.5' }
+};
+function isOwnFoodGuest(g) { return !!(g && g.diet === OWN_FOOD_DIET); }
+function dietSvgInfo(diet) { return DIET_SVG_STYLE[diet] || DIET_SVG_STYLE['Normal']; }
 
 /* ==================== DATA INICIAL (136 CONFIRMADOS + MENÚS + ALERGIAS + 9 CARPAS) ==================== */
 const SOURCE_GUESTS = [{"id": "r2_0", "unitId": "r2", "group": "1", "family": "POLLORENGA", "invite": "CATALINA SALGADO", "name": "CATALINA SALGADO", "diet": "Vegetariana", "allergy": "alergia a los fachos"}, {"id": "r2_1", "unitId": "r2", "group": "1", "family": "POLLORENGA", "invite": "CATALINA SALGADO", "name": "ERNESTO GUAJARDO", "diet": "Normal", "allergy": "alergia a los fachos"}, {"id": "r2_2", "unitId": "r2", "group": "1", "family": "POLLORENGA", "invite": "CATALINA SALGADO", "name": "BENJITA PEREZ", "diet": "Normal", "allergy": "alergia a los fachos"}, {"id": "r3_0", "unitId": "r3", "group": "1", "family": "RUZ", "invite": "ROSITA RUZ", "name": "ROSITA RUZ", "diet": "Normal", "allergy": "Alérgico a los frutos secos la mamá"}, {"id": "r3_1", "unitId": "r3", "group": "1", "family": "RUZ", "invite": "ROSITA RUZ", "name": "FRANCISCO WONG LI", "diet": "Normal", "allergy": "Alérgico a los frutos secos la mamá"}, {"id": "r3_2", "unitId": "r3", "group": "1", "family": "RUZ", "invite": "ROSITA RUZ", "name": "LUCAS WONG LI", "diet": "Normal", "allergy": "Alérgico a los frutos secos la mamá"}, {"id": "r4_0", "unitId": "r4", "group": "1", "family": "RUZ", "invite": "CASANDRA WONG LI", "name": "CASANDRA WONG LI", "diet": "Normal", "allergy": ""}, {"id": "r4_1", "unitId": "r4", "group": "1", "family": "RUZ", "invite": "CASANDRA WONG LI", "name": "DANIEL BASTIAS", "diet": "Normal", "allergy": ""}, {"id": "r5_0", "unitId": "r5", "group": "1", "family": "RUZ", "invite": "CECILIA RUZ", "name": "CECILIA RUZ", "diet": "Normal", "allergy": ""}, {"id": "r5_1", "unitId": "r5", "group": "1", "family": "RUZ", "invite": "CECILIA RUZ", "name": "JOE CONTRERAS", "diet": "Normal", "allergy": ""}, {"id": "r6_0", "unitId": "r6", "group": "1", "family": "RUZ", "invite": "IGNACIO CONTRERAS", "name": "IGNACIO CONTRERAS", "diet": "Normal", "allergy": ""}, {"id": "r7_0", "unitId": "r7", "group": "1", "family": "RUZ", "invite": "FELIPE PEREZ", "name": "FELIPE PEREZ", "diet": "Normal", "allergy": ""}, {"id": "r8_0", "unitId": "r8", "group": "1", "family": "GUAJARDO MUÑOZ", "invite": "FLORENCIO GUAJARDO", "name": "FLORENCIO GUAJARDO", "diet": "Normal", "allergy": ""}, {"id": "r8_1", "unitId": "r8", "group": "1", "family": "GUAJARDO MUÑOZ", "invite": "FLORENCIO GUAJARDO", "name": "LEONOR MUÑOZ", "diet": "Normal", "allergy": ""}, {"id": "r9_0", "unitId": "r9", "group": "1", "family": "GUAJARDO MUÑOZ", "invite": "GABRIELA GUAJARDO", "name": "GABRIELA GUAJARDO", "diet": "Normal", "allergy": ""}, {"id": "r9_1", "unitId": "r9", "group": "1", "family": "GUAJARDO MUÑOZ", "invite": "GABRIELA GUAJARDO", "name": "SAMUEL JARAMILLO", "diet": "Normal", "allergy": ""}, {"id": "r10_0", "unitId": "r10", "group": "1", "family": "MUÑOZ BETANCUR", "invite": "IRIS MONICA MUÑOZ", "name": "IRIS MONICA MUÑOZ", "diet": "Normal", "allergy": ""}, {"id": "r11_0", "unitId": "r11", "group": "2", "family": "", "invite": "LUZMARIA ALFONSO", "name": "LUZMARIA ALFONSO", "diet": "Normal", "allergy": ""}, {"id": "r12_0", "unitId": "r12", "group": "2", "family": "", "invite": "DANIEL MILLAN", "name": "DANIEL MILLAN", "diet": "Normal", "allergy": ""}, {"id": "r13_0", "unitId": "r13", "group": "2", "family": "", "invite": "SOFIA GONZALEZ", "name": "SOFIA GONZALEZ", "diet": "Normal", "allergy": ""}, {"id": "r14_0", "unitId": "r14", "group": "2", "family": "", "invite": "HUMBERTO NEIRA", "name": "HUMBERTO NEIRA", "diet": "Normal", "allergy": ""}, {"id": "r15_0", "unitId": "r15", "group": "2", "family": "", "invite": "CRISTINA ALFARO", "name": "CRISTINA ALFARO", "diet": "Normal", "allergy": ""}, {"id": "r15_1", "unitId": "r15", "group": "2", "family": "", "invite": "CRISTINA ALFARO", "name": "BORYS VIAL", "diet": "Normal", "allergy": ""}, {"id": "r16_0", "unitId": "r16", "group": "2", "family": "", "invite": "NATACHA RODRIGUEZ", "name": "NATACHA RODRIGUEZ", "diet": "Normal", "allergy": ""}, {"id": "r17_0", "unitId": "r17", "group": "2", "family": "", "invite": "PANCHO T", "name": "PANCHO T", "diet": "Vegetariana", "allergy": ""}, {"id": "r18_0", "unitId": "r18", "group": "3", "family": "WONG LI", "invite": "SOFIA MALUENDA", "name": "SOFIA MALUENDA", "diet": "Normal", "allergy": ""}, {"id": "r18_1", "unitId": "r18", "group": "3", "family": "WONG LI", "invite": "SOFIA MALUENDA", "name": "SAMUEL WONG LI", "diet": "Normal", "allergy": ""}, {"id": "r19_0", "unitId": "r19", "group": "3", "family": "", "invite": "FELIPE OROS", "name": "FELIPE OROS", "diet": "Normal", "allergy": "No, nada. Y si tengo lo descubrimos esa noche!!"}, {"id": "r20_0", "unitId": "r20", "group": "3", "family": "", "invite": "CAROLINA ARAYA", "name": "CAROLINA ARAYA", "diet": "Normal", "allergy": ""}, {"id": "r20_1", "unitId": "r20", "group": "3", "family": "", "invite": "CAROLINA ARAYA", "name": "JAIME", "diet": "Normal", "allergy": ""}, {"id": "r21_0", "unitId": "r21", "group": "3", "family": "", "invite": "DIEGO GOMEZ", "name": "DIEGO GOMEZ", "diet": "Normal", "allergy": ""}, {"id": "r22_0", "unitId": "r22", "group": "3", "family": "", "invite": "VANNATO", "name": "VANNATO", "diet": "Normal", "allergy": ""}, {"id": "r22_1", "unitId": "r22", "group": "3", "family": "", "invite": "VANNATO", "name": "VENUS", "diet": "Normal", "allergy": ""}, {"id": "r23_0", "unitId": "r23", "group": "3", "family": "", "invite": "MAURO OSANDON", "name": "MAURO OSANDON", "diet": "Normal", "allergy": ""}, {"id": "r24_0", "unitId": "r24", "group": "3", "family": "", "invite": "JESSY CORREA", "name": "JESSY CORREA", "diet": "Normal", "allergy": ""}, {"id": "r24_1", "unitId": "r24", "group": "3", "family": "", "invite": "JESSY CORREA", "name": "KEVIN ARAYA", "diet": "Normal", "allergy": ""}, {"id": "r24_2", "unitId": "r24", "group": "3", "family": "", "invite": "JESSY CORREA", "name": "JESUS", "diet": "Normal", "allergy": ""}, {"id": "r24_3", "unitId": "r24", "group": "3", "family": "", "invite": "JESSY CORREA", "name": "MANUEL", "diet": "Normal", "allergy": ""}, {"id": "r25_0", "unitId": "r25", "group": "3", "family": "", "invite": "DJ ARLOZ", "name": "DJ ARLOZ", "diet": "Normal", "allergy": ""}, {"id": "r26_0", "unitId": "r26", "group": "4", "family": "", "invite": "MARIA JOSE CASTILLO VALDES", "name": "MARIA JOSE CASTILLO VALDES", "diet": "Normal", "allergy": ""}, {"id": "r26_1", "unitId": "r26", "group": "4", "family": "", "invite": "MARIA JOSE CASTILLO VALDES", "name": "IGNACIO CARRASCO", "diet": "Normal", "allergy": ""}, {"id": "r26_2", "unitId": "r26", "group": "4", "family": "", "invite": "MARIA JOSE CASTILLO VALDES", "name": "MAXIMILIANO SEPULVEDA", "diet": "Normal", "allergy": ""}, {"id": "r27_0", "unitId": "r27", "group": "4", "family": "", "invite": "LORENA ANTEZAN", "name": "LORENA ANTEZAN", "diet": "Normal", "allergy": "Todo menos queso. Afírmate! ❤️‍🔥"}, {"id": "r28_0", "unitId": "r28", "group": "4", "family": "", "invite": "CAROLINA SILVA", "name": "CAROLINA SILVA", "diet": "Normal", "allergy": ""}, {"id": "r29_0", "unitId": "r29", "group": "4", "family": "", "invite": "VERONICA NAVARRO", "name": "VERONICA NAVARRO", "diet": "Normal", "allergy": ""}, {"id": "r29_1", "unitId": "r29", "group": "4", "family": "", "invite": "VERONICA NAVARRO", "name": "ACOMPAÑANTE", "diet": "Normal", "allergy": ""}, {"id": "r30_0", "unitId": "r30", "group": "4", "family": "", "invite": "JAIME AEDO", "name": "JAIME AEDO", "diet": "Normal", "allergy": ""}, {"id": "r31_0", "unitId": "r31", "group": "5", "family": "PARRA", "invite": "ABUELITA", "name": "ABUELITA", "diet": "Normal", "allergy": ""}, {"id": "r31_1", "unitId": "r31", "group": "5", "family": "PARRA", "invite": "ABUELITA", "name": "TAMI", "diet": "Normal", "allergy": ""}, {"id": "r32_0", "unitId": "r32", "group": "5", "family": "RODRIGUEZ GUAJARDO", "invite": "NELLY GUAJARDO", "name": "NELLY GUAJARDO", "diet": "Normal", "allergy": ""}, {"id": "r32_1", "unitId": "r32", "group": "5", "family": "RODRIGUEZ GUAJARDO", "invite": "NELLY GUAJARDO", "name": "ALIRO RODRIGUEZ", "diet": "Normal", "allergy": ""}, {"id": "r33_0", "unitId": "r33", "group": "5", "family": "GUAJARDO GUTIERREZ/ORELLANA", "invite": "JACOB GUAJARDO PARRA", "name": "JACOB GUAJARDO PARRA", "diet": "Normal", "allergy": ""}, {"id": "r34_0", "unitId": "r34", "group": "5", "family": "GUAJARDO CANCINO", "invite": "JUANITA CANCINO", "name": "JUANITA CANCINO", "diet": "Normal", "allergy": ""}, {"id": "r34_1", "unitId": "r34", "group": "5", "family": "GUAJARDO CANCINO", "invite": "JUANITA CANCINO", "name": "JULIO GUAJARDO PARRA", "diet": "Normal", "allergy": ""}, {"id": "r35_0", "unitId": "r35", "group": "5", "family": "", "invite": "GASPAR RODRIGUEZ", "name": "GASPAR RODRIGUEZ", "diet": "Normal", "allergy": ""}, {"id": "r35_1", "unitId": "r35", "group": "5", "family": "", "invite": "GASPAR RODRIGUEZ", "name": "CAROLINA", "diet": "Normal", "allergy": ""}, {"id": "r35_2", "unitId": "r35", "group": "5", "family": "", "invite": "GASPAR RODRIGUEZ", "name": "FLORENCIA", "diet": "Normal", "allergy": ""}, {"id": "r35_3", "unitId": "r35", "group": "5", "family": "", "invite": "GASPAR RODRIGUEZ", "name": "FACUNDO", "diet": "Normal", "allergy": ""}, {"id": "r36_0", "unitId": "r36", "group": "5", "family": "", "invite": "KARINA RODRIGUEZ", "name": "KARINA RODRIGUEZ", "diet": "Normal", "allergy": ""}, {"id": "r36_1", "unitId": "r36", "group": "5", "family": "", "invite": "KARINA RODRIGUEZ", "name": "EDUARDO", "diet": "Normal", "allergy": ""}, {"id": "r37_0", "unitId": "r37", "group": "5", "family": "", "invite": "RIGO GUAJARDO", "name": "RIGO GUAJARDO", "diet": "Normal", "allergy": ""}, {"id": "r37_1", "unitId": "r37", "group": "5", "family": "", "invite": "RIGO GUAJARDO", "name": "MARIA CRISTINA VILLAREAL", "diet": "Normal", "allergy": ""}, {"id": "r38_0", "unitId": "r38", "group": "5", "family": "", "invite": "ALEJANDRO GUAJARDO", "name": "ALEJANDRO GUAJARDO", "diet": "Normal", "allergy": ""}, {"id": "r39_0", "unitId": "r39", "group": "6", "family": "", "invite": "KARLA AZURDUY", "name": "KARLA AZURDUY", "diet": "Normal", "allergy": ""}, {"id": "r39_1", "unitId": "r39", "group": "6", "family": "", "invite": "KARLA AZURDUY", "name": "JAIME FERNANDEZ", "diet": "Normal", "allergy": ""}, {"id": "r39_2", "unitId": "r39", "group": "6", "family": "", "invite": "KARLA AZURDUY", "name": "MONSERRAT", "diet": "Normal", "allergy": ""}, {"id": "r40_0", "unitId": "r40", "group": "6", "family": "", "invite": "DANIELA AZURDUY", "name": "DANIELA AZURDUY", "diet": "Normal", "allergy": ""}, {"id": "r40_1", "unitId": "r40", "group": "6", "family": "", "invite": "DANIELA AZURDUY", "name": "CHECHITO", "diet": "Normal", "allergy": ""}, {"id": "r40_2", "unitId": "r40", "group": "6", "family": "", "invite": "DANIELA AZURDUY", "name": "JAVIVI", "diet": "Normal", "allergy": ""}, {"id": "r40_3", "unitId": "r40", "group": "6", "family": "", "invite": "DANIELA AZURDUY", "name": "DAVID", "diet": "Normal", "allergy": ""}, {"id": "r41_0", "unitId": "r41", "group": "6", "family": "", "invite": "CARMEN ELIANA MUÑOZ", "name": "CARMEN ELIANA MUÑOZ", "diet": "Normal", "allergy": ""}, {"id": "r41_1", "unitId": "r41", "group": "6", "family": "", "invite": "CARMEN ELIANA MUÑOZ", "name": "DAVID BAHAMONDES", "diet": "Normal", "allergy": ""}, {"id": "r42_0", "unitId": "r42", "group": "5", "family": "", "invite": "RICHARD SAEZ", "name": "RICHARD SAEZ", "diet": "Normal", "allergy": "Soy alérgico a no comer XD"}, {"id": "r43_0", "unitId": "r43", "group": "6", "family": "", "invite": "MONICA MUNOZ", "name": "MONICA MUNOZ", "diet": "Normal", "allergy": ""}, {"id": "r43_1", "unitId": "r43", "group": "6", "family": "", "invite": "MONICA MUNOZ", "name": "LEONARDO SONGER", "diet": "Normal", "allergy": ""}, {"id": "r44_0", "unitId": "r44", "group": "6", "family": "MUÑOZ GUAJARDO", "invite": "ELIZABETH GUAJARDO", "name": "ELIZABETH GUAJARDO", "diet": "Normal", "allergy": ""}, {"id": "r45_0", "unitId": "r45", "group": "6", "family": "AZURDUY GUAJARDO", "invite": "MARIA ALICIA GUAJARDO", "name": "MARIA ALICIA GUAJARDO", "diet": "Normal", "allergy": ""}, {"id": "r46_0", "unitId": "r46", "group": "6", "family": "GUAJARDO CORNEJO", "invite": "SOLON GUAJARDO", "name": "SOLON GUAJARDO", "diet": "Normal", "allergy": ""}, {"id": "r46_1", "unitId": "r46", "group": "6", "family": "GUAJARDO CORNEJO", "invite": "SOLON GUAJARDO", "name": "ANGELINA", "diet": "Vegana", "allergy": ""}, {"id": "r47_0", "unitId": "r47", "group": "7", "family": "", "invite": "LORENA GUAJARDO", "name": "LORENA GUAJARDO", "diet": "Normal", "allergy": ""}, {"id": "r47_1", "unitId": "r47", "group": "7", "family": "", "invite": "LORENA GUAJARDO", "name": "FRANCISCO", "diet": "Normal", "allergy": ""}, {"id": "r48_0", "unitId": "r48", "group": "7", "family": "", "invite": "JACOB GUAJARDO GUTIERREZ", "name": "JACOB GUAJARDO GUTIERREZ", "diet": "Normal", "allergy": ""}, {"id": "r49_0", "unitId": "r49", "group": "7", "family": "", "invite": "MARIA DALILA GUAJARDO", "name": "MARIA DALILA GUAJARDO", "diet": "Normal", "allergy": ""}, {"id": "r49_1", "unitId": "r49", "group": "7", "family": "", "invite": "MARIA DALILA GUAJARDO", "name": "JUAN", "diet": "Normal", "allergy": ""}, {"id": "r50_0", "unitId": "r50", "group": "7", "family": "", "invite": "FRANCISCA GUAJARDO", "name": "FRANCISCA GUAJARDO", "diet": "Normal", "allergy": ""}, {"id": "r50_1", "unitId": "r50", "group": "7", "family": "", "invite": "FRANCISCA GUAJARDO", "name": "LEONARDO", "diet": "Normal", "allergy": ""}, {"id": "r51_0", "unitId": "r51", "group": "7", "family": "", "invite": "JULIO CESAR GUAJARDO", "name": "JULIO CESAR GUAJARDO", "diet": "Normal", "allergy": ""}, {"id": "r52_0", "unitId": "r52", "group": "8", "family": "", "invite": "CRISTOBAL OPAZO", "name": "CRISTOBAL OPAZO", "diet": "Normal", "allergy": ""}, {"id": "r53_0", "unitId": "r53", "group": "8", "family": "", "invite": "TANIA REYES", "name": "TANIA REYES", "diet": "Normal", "allergy": ""}, {"id": "r53_1", "unitId": "r53", "group": "8", "family": "", "invite": "TANIA REYES", "name": "JON ANTHONY", "diet": "Normal", "allergy": ""}, {"id": "r53_2", "unitId": "r53", "group": "8", "family": "", "invite": "TANIA REYES", "name": "CHARLIE", "diet": "Normal", "allergy": ""}, {"id": "r53_3", "unitId": "r53", "group": "8", "family": "", "invite": "TANIA REYES", "name": "REMI", "diet": "Normal", "allergy": ""}, {"id": "r54_0", "unitId": "r54", "group": "8", "family": "", "invite": "FELIPE JIMENEZ", "name": "FELIPE JIMENEZ", "diet": "Normal", "allergy": ""}, {"id": "r55_0", "unitId": "r55", "group": "8", "family": "", "invite": "FELIPE RAMIREZ", "name": "FELIPE RAMIREZ", "diet": "Vegetariana", "allergy": ""}, {"id": "r55_1", "unitId": "r55", "group": "8", "family": "", "invite": "FELIPE RAMIREZ", "name": "ANA RAMIREZ", "diet": "Normal", "allergy": ""}, {"id": "r56_0", "unitId": "r56", "group": "8", "family": "", "invite": "CLAUDIO JARA", "name": "CLAUDIO JARA", "diet": "Normal", "allergy": ""}, {"id": "r56_1", "unitId": "r56", "group": "8", "family": "", "invite": "CLAUDIO JARA", "name": "NICOLE REYES", "diet": "Normal", "allergy": ""}, {"id": "r57_0", "unitId": "r57", "group": "8", "family": "", "invite": "HANS GERLASH", "name": "HANS GERLASH", "diet": "Normal", "allergy": ""}, {"id": "r57_1", "unitId": "r57", "group": "8", "family": "", "invite": "HANS GERLASH", "name": "CLAUDIA FANTA", "diet": "Normal", "allergy": ""}, {"id": "r58_0", "unitId": "r58", "group": "8", "family": "", "invite": "PAUL FLOOR", "name": "PAUL FLOOR", "diet": "Normal", "allergy": "Alergia a las almendras."}, {"id": "r59_0", "unitId": "r59", "group": "9", "family": "CTA", "invite": "CAMILA BAQUEDANO", "name": "CAMILA BAQUEDANO", "diet": "Normal", "allergy": ""}, {"id": "r59_1", "unitId": "r59", "group": "9", "family": "CTA", "invite": "CAMILA BAQUEDANO", "name": "JORGE ROSAS", "diet": "Normal", "allergy": ""}, {"id": "r60_0", "unitId": "r60", "group": "9", "family": "", "invite": "ROCÍO ROJAS", "name": "ROCÍO ROJAS", "diet": "Normal", "allergy": ""}, {"id": "r61_0", "unitId": "r61", "group": "9", "family": "", "invite": "HECTOR BELLO", "name": "HECTOR BELLO", "diet": "Normal", "allergy": ""}, {"id": "r62_0", "unitId": "r62", "group": "9", "family": "", "invite": "NICOLAS VILLEGAS", "name": "NICOLAS VILLEGAS", "diet": "Normal", "allergy": ""}, {"id": "r62_1", "unitId": "r62", "group": "9", "family": "", "invite": "NICOLAS VILLEGAS", "name": "FRANCISCA TORRES", "diet": "Normal", "allergy": ""}, {"id": "r63_0", "unitId": "r63", "group": "9", "family": "", "invite": "JAVIERA GRIÑEN", "name": "JAVIERA GRIÑEN", "diet": "Normal", "allergy": ""}, {"id": "r63_1", "unitId": "r63", "group": "9", "family": "", "invite": "JAVIERA GRIÑEN", "name": "EMILIO MUNOZ (EMILIROUS)", "diet": "Normal", "allergy": ""}, {"id": "r64_0", "unitId": "r64", "group": "9", "family": "SCCF", "invite": "JAVIER OLIVERA", "name": "JAVIER OLIVERA", "diet": "Normal", "allergy": ""}, {"id": "r65_0", "unitId": "r65", "group": "9", "family": "", "invite": "BASTIAN MUÑOZ RISPOLI", "name": "BASTIAN MUÑOZ RISPOLI", "diet": "Normal", "allergy": ""}, {"id": "r65_1", "unitId": "r65", "group": "9", "family": "", "invite": "BASTIAN MUÑOZ RISPOLI", "name": "OMAYRA BARRAZA ESQUIVEL", "diet": "Normal", "allergy": ""}, {"id": "r66_0", "unitId": "r66", "group": "9", "family": "SCAR", "invite": "BENJAMIN HALTY", "name": "BENJAMIN HALTY", "diet": "Normal", "allergy": ""}, {"id": "r66_1", "unitId": "r66", "group": "9", "family": "SCAR", "invite": "BENJAMIN HALTY", "name": "ORIANA LUJAN", "diet": "Normal", "allergy": ""}, {"id": "r67_0", "unitId": "r67", "group": "9", "family": "", "invite": "CLAUDIA FLORES", "name": "CLAUDIA FLORES", "diet": "Vegetariana", "allergy": ""}, {"id": "r68_0", "unitId": "r68", "group": "9", "family": "", "invite": "JEAN PAUL MALTRAIN", "name": "JEAN PAUL MALTRAIN", "diet": "Normal", "allergy": ""}, {"id": "r68_1", "unitId": "r68", "group": "9", "family": "", "invite": "JEAN PAUL MALTRAIN", "name": "CONSTANZA GUTIERREZ ALEGRÍA", "diet": "Normal", "allergy": ""}, {"id": "r69_0", "unitId": "r69", "group": "10", "family": "", "invite": "HECTOR MUÑOZ", "name": "HECTOR MUÑOZ", "diet": "Normal", "allergy": ""}, {"id": "r70_0", "unitId": "r70", "group": "10", "family": "", "invite": "NATALIA DAROCH", "name": "NATALIA DAROCH", "diet": "Normal", "allergy": ""}, {"id": "r70_1", "unitId": "r70", "group": "10", "family": "", "invite": "NATALIA DAROCH", "name": "HERNAN HONORES", "diet": "Normal", "allergy": ""}, {"id": "r71_0", "unitId": "r71", "group": "10", "family": "CUARENTOONS", "invite": "DAVID PAVEZ", "name": "DAVID PAVEZ", "diet": "Normal", "allergy": ""}, {"id": "r71_1", "unitId": "r71", "group": "10", "family": "CUARENTOONS", "invite": "DAVID PAVEZ", "name": "PAULA ÑANCUPIL", "diet": "Normal", "allergy": ""}, {"id": "r72_0", "unitId": "r72", "group": "10", "family": "MEDIA", "invite": "NICOLAS ARCOS", "name": "NICOLAS ARCOS", "diet": "Vegetariana", "allergy": ""}, {"id": "r72_1", "unitId": "r72", "group": "10", "family": "MEDIA", "invite": "NICOLAS ARCOS", "name": "NATALIA ÑANCUPIL", "diet": "Vegetariana", "allergy": ""}, {"id": "r72_2", "unitId": "r72", "group": "10", "family": "MEDIA", "invite": "NICOLAS ARCOS", "name": "ELISA", "diet": "Vegetariana", "allergy": ""}, {"id": "r73_0", "unitId": "r73", "group": "10", "family": "", "invite": "VALESCA NAVARRETE", "name": "VALESCA NAVARRETE", "diet": "Normal", "allergy": "valeska alérgica a mariscos"}, {"id": "r73_1", "unitId": "r73", "group": "10", "family": "", "invite": "VALESCA NAVARRETE", "name": "CLAUDIO O SANTI", "diet": "Normal", "allergy": "valeska alérgica a mariscos"}, {"id": "r74_0", "unitId": "r74", "group": "10", "family": "", "invite": "MAURICIO ASTETE", "name": "MAURICIO ASTETE", "diet": "Normal", "allergy": ""}, {"id": "r75_0", "unitId": "r75", "group": "11", "family": "", "invite": "ROSA GAMBOA", "name": "ROSA GAMBOA", "diet": "Normal", "allergy": ""}, {"id": "r76_0", "unitId": "r76", "group": "11", "family": "ARICA", "invite": "CONNIE TAPIA", "name": "CONNIE TAPIA", "diet": "Normal", "allergy": ""}, {"id": "r76_1", "unitId": "r76", "group": "11", "family": "ARICA", "invite": "CONNIE TAPIA", "name": "RODRIGO CONTRERAS", "diet": "Normal", "allergy": ""}, {"id": "r77_0", "unitId": "r77", "group": "11", "family": "", "invite": "ANA MORGADO", "name": "ANA MORGADO", "diet": "Normal", "allergy": ""}, {"id": "r77_1", "unitId": "r77", "group": "11", "family": "", "invite": "ANA MORGADO", "name": "PEDRO QUEVEDO", "diet": "Normal", "allergy": ""}, {"id": "r78_0", "unitId": "r78", "group": "11", "family": "", "invite": "MARLENE APABLAZA", "name": "MARLENE APABLAZA", "diet": "Normal", "allergy": ""}, {"id": "r78_1", "unitId": "r78", "group": "11", "family": "", "invite": "MARLENE APABLAZA", "name": "MIGUEL ESPARZA", "diet": "Normal", "allergy": ""}, {"id": "r79_0", "unitId": "r79", "group": "11", "family": "", "invite": "MARISOL", "name": "MARISOL", "diet": "Normal", "allergy": ""}, {"id": "r79_1", "unitId": "r79", "group": "11", "family": "", "invite": "MARISOL", "name": "RAFITA", "diet": "Normal", "allergy": ""}];
@@ -750,6 +807,7 @@ function normTxt(s) {
 }
 function normDiet(raw) {
   const d = normTxt(raw);
+  if (d.includes('SIN PLATO') || d.includes('PROPIO') || d.includes('PROPIA') || d.includes('NO SERVIR')) return OWN_FOOD_DIET;
   if (d.includes('VEGAN')) return 'Vegana';
   if (d.includes('VEGETAR')) return 'Vegetariana';
   if (d.includes('NINO') || d.includes('INFANT')) return 'Menú Niños';
@@ -1071,7 +1129,7 @@ function buildInitial() {
   });
 
   return {
-    schemaVersion: 6,
+    schemaVersion: 8,
     v4ExtrasAdded: true,
     kidsMenuDesc: 'Fideos con salsa',
     updatedAt: new Date().toISOString(),
@@ -1173,6 +1231,7 @@ function normalizeState(raw) {
   s.kidsMenuDesc = typeof s.kidsMenuDesc === 'string' && s.kidsMenuDesc.trim() ? s.kidsMenuDesc : 'Fideos con salsa';
   s.unassignedGuests = Array.isArray(s.unassignedGuests) ? s.unassignedGuests : [];
   s.measurements = Array.isArray(s.measurements) ? s.measurements : [];
+  s.tables.forEach(t => repairTableSeatIndices(t));
   return sanitizeForFirebase(s);
 }
 
@@ -1350,6 +1409,10 @@ function attachFirebaseListeners(user) {
       state = remoteNorm;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       render();
+      if (!window._unAutoOpenedOnce && getUnseatedEntries().length > 0) {
+        window._unAutoOpenedOnce = true;
+        toggleUnassignedDrawer(true);
+      }
     }
   }, err => {
     fbLive = false;
@@ -1662,11 +1725,71 @@ function guestDishText(g) {
 }
 
 function physicalCount() { return state.tables.reduce((a, t) => a + t.pieces.length, 0); }
+function allGuestsFlat() {
+  return [...state.tables.flatMap(t => t.guests), ...(state.unassignedGuests || [])];
+}
+function ownFoodGuestsCount() {
+  return allGuestsFlat().filter(g => isOwnFoodGuest(g)).length;
+}
+function totalOwnFoodAll() {
+  return totalBabyChairs() + ownFoodGuestsCount();
+}
 function guestsCount() {
-  return state.tables.reduce((a, t) => a + t.guests.length, 0) + (state.unassignedGuests ? state.unassignedGuests.length : 0);
+  // Invitados considerados en el conteo de platos del evento (excluye quienes traen comida propia)
+  return allGuestsFlat().filter(g => !isOwnFoodGuest(g)).length;
 }
 function findTable(id) { return state.tables.find(t => t.id === id); }
 function findAux(id) { return state.aux.find(a => a.id === id); }
+
+function getUnseatedEntries() {
+  // 1) Invitados explícitamente sin mesa (state.unassignedGuests)
+  const list = (state.unassignedGuests || []).map(g => ({
+    guest: g,
+    table: null,
+    reason: 'Sin mesa asignada'
+  }));
+  // 2) Invitados "fantasma / sobrecupo" dentro de una mesa cuya silla no existe o está duplicada
+  state.tables.forEach(t => {
+    const maxSeats = tableLocalSeats(t).length;
+    const seen = new Set();
+    t.guests.forEach(g => {
+      const badIdx = (typeof g.seatIndex !== 'number' || g.seatIndex < 0 || g.seatIndex >= maxSeats || seen.has(g.seatIndex));
+      if (badIdx) {
+        list.push({
+          guest: g,
+          table: t,
+          reason: `Sobrecupo / sin silla física en Mesa ${t.number}`
+        });
+      } else {
+        seen.add(g.seatIndex);
+      }
+    });
+  });
+  return list;
+}
+
+function repairTableSeatIndices(t) {
+  // Si en una mesa hay invitados con seatIndex fuera de rango o repetido pero SÍ hay asientos libres en esa misma mesa, los calza ahí.
+  const maxSeats = tableLocalSeats(t).length;
+  const used = new Set();
+  const needSlot = [];
+  t.guests.forEach(g => {
+    if (typeof g.seatIndex === 'number' && g.seatIndex >= 0 && g.seatIndex < maxSeats && !used.has(g.seatIndex)) {
+      used.add(g.seatIndex);
+    } else {
+      needSlot.push(g);
+    }
+  });
+  let free = 0;
+  needSlot.forEach(g => {
+    while (free < maxSeats && used.has(free)) free++;
+    if (free < maxSeats) {
+      g.seatIndex = free;
+      used.add(free);
+    }
+  });
+}
+
 function findGuest(id) {
   for (const t of state.tables) {
     const g = t.guests.find(x => x.id === id);
@@ -2595,8 +2718,9 @@ function drawTable(t, parent, overlapSet) {
       (guest.diet || '').toLowerCase().includes(term) ||
       (guest.allergy || '').toLowerCase().includes(term)
     );
+    const dInfo = guest ? dietSvgInfo(guest.diet || 'Normal') : null;
     const sg = makeEl('g', {
-      class: 'seat-group' + (guest ? '' : ' empty') + (pt.isChildExtra ? ' child-extra' : '') + (isMatch ? ' match' : ''),
+      class: 'seat-group' + (guest ? (' ' + dInfo.cls) : ' empty') + (pt.isChildExtra ? ' child-extra' : '') + (isMatch ? ' match' : ''),
       'data-table-id': t.id,
       'data-seat-index': idx,
       'data-guest-id': guest ? guest.id : '',
@@ -2605,15 +2729,13 @@ function drawTable(t, parent, overlapSet) {
 
     const r = pt.isHeadKid ? 15 : (pt.isChildExtra ? 14.5 : 18);
     const cAttrs = {cx: 0, cy: 0, r, class: 'seat-circle'};
-    if (guest) {
-      const d = guest.diet || 'Normal';
-      cAttrs.stroke = dietColor(d);
-      cAttrs['stroke-width'] = pt.isChildExtra ? 3.5 : 4.0;
-      if (d === 'Vegetariana') cAttrs.fill = '#dcfce7';
-      else if (d === 'Vegana') cAttrs.fill = '#ccfbf1';
-      else if (d === 'Menú Niños') cAttrs.fill = '#fef3c7';
-      else if (d === 'Especial') cAttrs.fill = '#f3e8ff';
-      else cAttrs.fill = '#dbeafe'; // Normal -> azul claro bien distintivo!
+    if (guest && dInfo) {
+      const sw = pt.isChildExtra ? 3.4 : 4.0;
+      const dashCss = dInfo.dash ? `;stroke-dasharray:${dInfo.dash}` : (pt.isChildExtra ? ';stroke-dasharray:4 2' : '');
+      cAttrs.fill = dInfo.fill;
+      cAttrs.stroke = dInfo.stroke;
+      cAttrs['stroke-width'] = sw;
+      cAttrs.style = `fill:${dInfo.fill};stroke:${dInfo.stroke};stroke-width:${sw}${dashCss}`;
     }
     makeEl('circle', cAttrs, sg);
 
@@ -2627,6 +2749,13 @@ function drawTable(t, parent, overlapSet) {
         makeEl('circle', {cx: r * 0.72, cy: -r * 0.72, r: 7.5, fill: '#e04238', stroke: '#131814', 'stroke-width': 1.8}, bgG);
         const bt = makeEl('text', {x: r * 0.72, y: -r * 0.72 + 0.5, 'font-size': 10, 'font-weight': 900, fill: '#fff', 'text-anchor': 'middle', 'dominant-baseline': 'central'}, bgG);
         bt.textContent = '!';
+      }
+      // Mini badge 🍼 si trae comida propia (Sin plato)
+      if (isOwnFoodGuest(guest)) {
+        const owG = makeEl('g', {transform: rotUpright, style: 'pointer-events:none'}, sg);
+        makeEl('circle', {cx: -r * 0.72, cy: -r * 0.72, r: 7.2, fill: '#be185d', stroke: '#131814', 'stroke-width': 1.6}, owG);
+        const ot = makeEl('text', {x: -r * 0.72, y: -r * 0.72 + 0.5, 'font-size': 8.5, 'text-anchor': 'middle', 'dominant-baseline': 'central'}, owG);
+        ot.textContent = '🍼';
       }
     } else if (pt.isChildExtra) {
       const tx = makeEl('text', { x: 0, y: 0.5, 'font-size': 10, 'text-anchor': 'middle', 'dominant-baseline': 'central', transform: rotUpright, style: 'pointer-events:none' }, sg);
@@ -2652,9 +2781,9 @@ function drawTable(t, parent, overlapSet) {
       }, g);
       makeEl('rect', {
         x: -16, y: -16, width: 32, height: 32, rx: 10,
-        fill: isMatchB ? '#7aff9c' : '#fce7f3',
-        stroke: isMatchB ? '#125926' : '#ec4899',
-        'stroke-width': 3.6, 'stroke-dasharray': '5 3'
+        fill: isMatchB ? '#7aff9c' : '#f472b6',
+        stroke: isMatchB ? '#125926' : '#be185d',
+        'stroke-width': 3.6, 'stroke-dasharray': '5 2.5'
       }, bg);
       const lblG = makeEl('g', {transform: rotUpright, style: 'pointer-events:none'}, bg);
       const bt = makeEl('text', {
@@ -2727,11 +2856,12 @@ function render(skipInspector = false) {
 
 function updateStats(overlapPairs) {
   const totalG = guestsCount();
-  const unN = (state.unassignedGuests || []).length;
+  const unEntries = getUnseatedEntries();
+  const unN = unEntries.length;
   const free = state.tables.reduce((s, t) => s + Math.max(0, totalCap(t) - t.guests.length), 0);
   const over = state.tables.reduce((s, t) => s + Math.max(0, t.guests.length - totalCap(t)), 0);
-  const babiesN = totalBabyChairs();
-  document.getElementById('sGuests').textContent = `${totalG} invitados` + (babiesN ? ` · ${babiesN} 🍼` : '') + (unN ? ` (${unN} sin silla)` : '');
+  const ownN = totalOwnFoodAll();
+  document.getElementById('sGuests').textContent = `${totalG} platos` + (ownN ? ` · ${ownN} sin plato 🍼` : '') + (unN ? ` · ⚠ ${unN} sin silla` : '');
   document.getElementById('sGuests').className = 'stat ' + (unN ? 'warn' : 'ok');
   document.getElementById('sTables').textContent = `${physicalCount()} mesas físicas`;
   document.getElementById('sFree').textContent = over ? `${over} sobrecupo` : `${free} libres`;
@@ -2743,6 +2873,14 @@ function updateStats(overlapPairs) {
   const alTotal = allG.filter(g => g.allergy && g.allergy.trim()).length;
   const alBtn = document.getElementById('allergyBtn');
   if (alBtn) alBtn.textContent = `⚠️ Alergias (${alTotal})`;
+  const unBtn = document.getElementById('unassignedBtn');
+  if (unBtn) {
+    unBtn.textContent = unN ? `🚨 Sin silla (${unN})` : '🪑 Sin silla (0)';
+    unBtn.className = unN ? 'unassigned-alert' : '';
+  }
+  if (document.getElementById('unassignedDrawer')?.classList.contains('show')) {
+    renderUnassignedDrawer();
+  }
 }
 
 function updateQuickbar() {
@@ -2821,44 +2959,191 @@ function addInputField(parent, label, val, type, onChange, opts = {}) {
   return el;
 }
 
+
+/* ==================== CAJÓN FLOTANTE: INVITADOS SIN SILLA ==================== */
+function renderUnassignedDrawer() {
+  const entries = getUnseatedEntries();
+  const titleEl = document.getElementById('unDrawerTitle');
+  const bodyEl = document.getElementById('unDrawerBody');
+  const autoBtn = document.getElementById('unAutoSeatBtn');
+  titleEl.textContent = entries.length ? `🚨 Invitados sin silla (${entries.length})` : '✅ Todos tienen silla (0)';
+  if (autoBtn) autoBtn.disabled = entries.length === 0;
+  bodyEl.innerHTML = '';
+
+  if (!entries.length) {
+    makeHtml('div', {class: 'note', style: 'text-align:center;margin:8px 0', text: '¡Bacán! Todos los invitados tienen su silla asignada en el plano.'}, bodyEl);
+    return;
+  }
+
+  const term = ui.search.trim().toLowerCase();
+  const tablesSorted = [...state.tables].sort((a, b) => (Number(a.number) || 999) - (Number(b.number) || 999));
+
+  entries.forEach(({guest: g, table: fromTbl, reason}) => {
+    const isMatch = term && (
+      g.name.toLowerCase().includes(term) ||
+      (g.diet || '').toLowerCase().includes(term) ||
+      (g.allergy || '').toLowerCase().includes(term) ||
+      String(g.group || '').toLowerCase().includes(term)
+    );
+    const card = makeHtml('div', {
+      class: 'un-card' + (fromTbl ? ' ghost' : '') + (isMatch ? ' match' : ''),
+      draggable: 'true'
+    }, bodyEl);
+
+    card.addEventListener('dragstart', e => {
+      e.dataTransfer.setData('text/plain', g.id);
+      e.dataTransfer.effectAllowed = 'move';
+    });
+
+    const top = makeHtml('div', {class: 'un-top'}, card);
+    makeHtml('span', {
+      class: 'avatar',
+      text: initials(g.name),
+      style: `border-color:${dietColor(g.diet)}`
+    }, top);
+
+    const info = makeHtml('div', {class: 'g-info'}, top);
+    makeHtml('div', {class: 'g-name', text: g.name}, info);
+    const meta = makeHtml('div', {class: 'g-meta'}, info);
+    meta.innerHTML =
+      `<span>Grupo ${esc(g.group || '?')}</span>` +
+      `<span style="color:${dietColor(g.diet)};font-weight:700">${esc(g.diet || 'Normal')}</span>` +
+      (fromTbl ? `<span style="color:#fbbf24">⚠ ${esc(reason)}</span>` : '') +
+      (g.allergy ? `<span style="color:#ff9d95">! ${esc(g.allergy.slice(0, 18))}</span>` : '');
+
+    const edB = makeHtml('button', {
+      text: '✎',
+      title: 'Editar nombre / comida / alergia',
+      style: 'background:#273429;border:1px solid #3b4e3e;border-radius:5px;padding:3px 6px;font-size:10.5px;color:#dcebe0'
+    }, top);
+    edB.onclick = ev => openGuestPopover(g.id, ev.clientX, ev.clientY);
+
+    if (fromTbl) {
+      const goB = makeHtml('button', {
+        text: '👁',
+        title: `Ir a Mesa ${fromTbl.number}`,
+        style: 'background:#3d2f15;border:1px solid #d49b35;border-radius:5px;padding:3px 6px;font-size:10.5px;color:#fde6b8'
+      }, top);
+      goB.onclick = () => {
+        selected = {type: 'table', id: fromTbl.id};
+        selectedTableIds = new Set([fromTbl.id]);
+        cam.cx = fromTbl.x * S; cam.cy = -fromTbl.y * S;
+        if (cam.zoom < 3) cam.zoom = 3.6;
+        updateViewBox();
+        render();
+      };
+    }
+
+    const acts = makeHtml('div', {class: 'un-actions'}, card);
+    const sel = makeHtml('select', {}, acts);
+    // Mostrar primero mesas con sillas libres (priorizando su mismo grupo!)
+    const withSpace = tablesSorted.filter(tb => tb.guests.length < totalCap(tb));
+    const preferred = withSpace.find(tb => String(tb.group) === String(g.group))
+      || (selected.type === 'table' && withSpace.find(tb => tb.id === selected.id))
+      || withSpace[0];
+
+    if (!withSpace.length) {
+      const op = makeHtml('option', {text: '⚠ Sin sillas libres (suma una silla en una mesa)'}, sel);
+      op.value = '';
+    } else {
+      withSpace.forEach(tb => {
+        const freeN = totalCap(tb) - tb.guests.length;
+        const star = String(tb.group) === String(g.group) ? '★ ' : '';
+        const op = makeHtml('option', {text: `${star}Mesa ${tb.number} · ${tb.name} (${freeN} libre${freeN === 1 ? '' : 's'})`}, sel);
+        op.value = tb.id;
+        if (preferred && tb.id === preferred.id) op.selected = true;
+      });
+    }
+
+    const seatBtn = makeHtml('button', {text: 'Sentar'}, acts);
+    seatBtn.disabled = !withSpace.length;
+    seatBtn.onclick = () => {
+      if (!sel.value) return;
+      moveGuestToTable(g.id, sel.value);
+      const dest = findTable(sel.value);
+      if (dest) {
+        cam.cx = dest.x * S; cam.cy = -dest.y * S;
+        if (cam.zoom < 3) cam.zoom = 3.5;
+        updateViewBox();
+      }
+      renderUnassignedDrawer();
+    };
+  });
+}
+
+function toggleUnassignedDrawer(forceState) {
+  const dr = document.getElementById('unassignedDrawer');
+  const next = forceState !== undefined ? !!forceState : !dr.classList.contains('show');
+  dr.classList.toggle('show', next);
+  if (next) renderUnassignedDrawer();
+}
+
+function autoSeatUnassigned() {
+  const entries = getUnseatedEntries();
+  if (!entries.length) return toast('Todos ya tienen silla.');
+  pushHistory();
+  let placed = 0, remaining = 0;
+  entries.forEach(({guest: g, table: fromTbl}) => {
+    const sameGrp = state.tables.find(tb => String(tb.group) === String(g.group) && tb.guests.length < totalCap(tb));
+    const anyFree = sameGrp || state.tables.find(tb => tb.guests.length < totalCap(tb));
+    if (!anyFree) { remaining++; return; }
+    if (fromTbl) fromTbl.guests = fromTbl.guests.filter(x => x.id !== g.id);
+    else state.unassignedGuests = state.unassignedGuests.filter(x => x.id !== g.id);
+    const used = new Set(anyFree.guests.map(x => x.seatIndex));
+    let slot = 0; while (used.has(slot)) slot++;
+    g.seatIndex = slot;
+    anyFree.guests.push(g);
+    placed++;
+  });
+  persistState(true);
+  render();
+  renderUnassignedDrawer();
+  if (placed > 0 && remaining === 0) {
+    toast(`✅ ¡Listo! ${placed} invitado(s) sentados en sillas libres.`, 3200);
+  } else if (placed > 0) {
+    toast(`Se sentaron ${placed}; quedan ${remaining} porque faltan sillas libres en las mesas.`, 4200);
+  } else {
+    toast('No quedan sillas libres en ninguna mesa. Agrega sillas en alguna mesa primero.', 4000);
+  }
+}
+
 function renderOverviewInspector() {
-  // Invitados sin silla (si Drive trajo nuevos y la mesa estaba llena)
-  if (state.unassignedGuests && state.unassignedGuests.length) {
-    makeHtml('div', {class: 'section', text: `⚠ Por asignar silla (${state.unassignedGuests.length})`}, ins);
-    const uList = makeHtml('div', {class: 'guest-list', style: 'max-height:170px;margin-bottom:8px'}, ins);
-    state.unassignedGuests.forEach(g => {
+  // Invitados sin silla (incluye sin mesa y sobrecupos invisibles)
+  const unAll = getUnseatedEntries();
+  if (unAll.length) {
+    const uBan = makeHtml('div', {class: 'un-banner-ins'}, ins);
+    makeHtml('span', {text: `🚨 ${unAll.length} invitado(s) sin silla`}, uBan);
+    const uOpen = makeHtml('button', {text: 'Abrir cajón flotante'}, uBan);
+    uOpen.onclick = () => toggleUnassignedDrawer(true);
+
+    const uList = makeHtml('div', {class: 'guest-list', style: 'max-height:180px;margin-bottom:8px'}, ins);
+    unAll.forEach(({guest: g, table: fromTbl, reason}) => {
       const card = makeHtml('div', {class: 'guest-card'}, uList);
       const row = makeHtml('div', {class: 'guest-row', draggable: 'true'}, card);
       row.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', g.id); e.dataTransfer.effectAllowed = 'move'; });
       makeHtml('span', {class: 'avatar', text: initials(g.name), style: `border-color:${dietColor(g.diet)}`}, row);
       const info = makeHtml('div', {class: 'g-info'}, row);
       makeHtml('div', {class: 'g-name', text: g.name}, info);
-      makeHtml('div', {class: 'g-meta', text: `Grupo ${g.group} · ${g.diet}`}, info);
+      makeHtml('div', {class: 'g-meta', text: `Grupo ${g.group} · ${g.diet}` + (fromTbl ? ` · ⚠ ${reason}` : '')}, info);
       const putBtn = makeHtml('button', {text: 'Sentar'}, row);
-      putBtn.onclick = () => {
-        const choices = state.tables.map(x => `${x.number} (${x.name}: ${x.guests.length}/${totalCap(x)})`).join('\n');
-        const ans = prompt('Número de mesa destino:\n' + choices, g.group);
-        if (!ans) return;
-        const dest = state.tables.find(x => x.number === ans.trim() || x.name.toLowerCase() === ans.trim().toLowerCase());
-        if (dest) moveGuestToTable(g.id, dest.id);
-      };
+      putBtn.onclick = () => toggleUnassignedDrawer(true);
     });
   }
 
   // Resumen rápido de menús y alergias
   const allG = [...state.tables.flatMap(t => t.guests), ...(state.unassignedGuests || [])];
-  const dCnt = {Normal:0, Vegetariana:0, Vegana:0, 'Menú Niños':0, Especial:0};
+  const dCnt = {Normal:0, Vegetariana:0, Vegana:0, 'Menú Niños':0, Especial:0, 'Sin plato (propio)':0};
   let alCnt = 0;
   allG.forEach(g => { dCnt[dCnt.hasOwnProperty(g.diet) ? g.diet : 'Normal']++; if (g.allergy && g.allergy.trim()) alCnt++; });
-  const babiesTot = totalBabyChairs();
+  const ownTot = dCnt[OWN_FOOD_DIET] + totalBabyChairs();
   const mBox = makeHtml('div', {class: 'note', style: 'display:flex;flex-direction:column;gap:6px'}, ins);
   mBox.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:5px">` +
-    `<span class="pill">Norm: ${dCnt.Normal}</span>` +
+    `<span class="pill" style="background:#1c3352;color:#93c5fd">Norm: ${dCnt.Normal}</span>` +
     `<span class="pill" style="background:#1c3d25;color:#86efac">Veg: ${dCnt.Vegetariana}</span>` +
     `<span class="pill" style="background:#153b37;color:#5eead4">Vgn: ${dCnt.Vegana}</span>` +
     `<span class="pill amber">Niños: ${dCnt['Menú Niños']}</span>` +
     (dCnt.Especial ? `<span class="pill purple">Esp: ${dCnt.Especial}</span>` : '') +
-    `<span class="pill" style="background:#3d1d31;color:#f9a8d4">🍼 Comida propia: ${babiesTot}</span>` +
+    `<span class="pill" style="background:#4a1a36;color:#f9a8d4">🍼 Sin plato: ${ownTot}</span>` +
     `<span class="pill red">⚠ Notas: ${alCnt}</span>` +
     `</div>`;
   const kmWrap = makeHtml('div', {class: 'field', style: 'margin-top:2px'}, mBox);
@@ -3200,6 +3485,13 @@ function removeBabyChairFromTable(t, babyId) {
 }
 
 function renderTableInspector(t) {
+  const unNow = getUnseatedEntries();
+  if (unNow.length > 0) {
+    const uBan = makeHtml('div', {class: 'un-banner-ins'}, ins);
+    makeHtml('span', {text: `🚨 Hay ${unNow.length} invitado(s) sin silla`}, uBan);
+    const uOpen = makeHtml('button', {text: 'Ver / Sentar'}, uBan);
+    uOpen.onclick = () => toggleUnassignedDrawer(true);
+  }
   const actsTop = makeHtml('div', {class: 'actions'}, ins);
   const lockBtn = makeHtml('button', {text: t.locked ? '🔓 Desbloquear' : '🔒 Bloquear'}, actsTop);
   lockBtn.onclick = () => { pushHistory(); t.locked = !t.locked; persistState(); render(); };
@@ -3729,26 +4021,38 @@ function buildKitchenData() {
       babies: bList.map(bc => ({
         label: bc.label || 'Bebé',
         corner: babyCornerLabel(t, bc.corner),
-        note: bc.note || 'Sin plato'
+        note: bc.note || 'Trae silla y comida propia · NO servir plato'
       }))
     };
     totals.babyChairs += bList.length;
     [...t.guests].sort((a, b) => a.seatIndex - b.seatIndex).forEach(g => {
       const isC = !!(localSeats[g.seatIndex] && localSeats[g.seatIndex].isChildExtra);
       const d = DIET_OPTIONS.includes(g.diet) ? g.diet : 'Normal';
-      const dish = guestDishText(g);
-      r.seated++; totals.seated++;
+      const isOwn = (d === OWN_FOOD_DIET);
+      const dish = isOwn ? '' : guestDishText(g);
       if (isC) { r.childSeated++; totals.childSeats++; }
-      r[d]++; totals[d]++;
       const hasNote = !!(g.allergy && g.allergy.trim());
       if (hasNote) totals.allergies++;
-      if (hasNote || isC || d !== 'Normal' || dish) {
-        r.notes.push({ id: g.id, seat: g.seatIndex + 1, name: g.name, diet: d, dish, allergy: g.allergy || '', isChild: isC });
+      if (isOwn) {
+        // NO se suma a platos a servir: va al detalle de comida propia / sin plato
+        r.babyCount++;
+        totals.babyChairs++;
+        r.babies.push({
+          label: `${g.name} (Silla #${g.seatIndex + 1})`,
+          corner: isC ? 'Silla niño' : 'Silla en mesa',
+          note: 'Trae su propio plato · NO servir' + (g.allergy ? ' · ' + g.allergy : '')
+        });
+      } else {
+        r.seated++; totals.seated++;
+        r[d]++; totals[d]++;
+        if (hasNote || isC || d !== 'Normal' || dish) {
+          r.notes.push({ id: g.id, seat: g.seatIndex + 1, name: g.name, diet: d, dish, allergy: g.allergy || '', isChild: isC });
+        }
       }
     });
     return r;
   });
-  return { totals, rows, kidsMenuDesc: state.kidsMenuDesc || 'Fideos con salsa', unassigned: state.unassignedGuests || [] };
+  return { totals, rows, kidsMenuDesc: state.kidsMenuDesc || 'Fideos con salsa', unassigned: (state.unassignedGuests || []).filter(g => !isOwnFoodGuest(g)) };
 }
 
 function openKitchenModal() {
@@ -3769,7 +4073,7 @@ function openKitchenModal() {
       `<input id="kKidsMenuInput" type="text" value="${esc(kidsMenuDesc)}" placeholder="Ej: Fideos con salsa bolognesa / mantequilla / pollo…" />` +
       `<button class="hud-btn" id="kKidsMenuSave" style="background:#3d2f15;border-color:#d49b35;color:#fde6b8;font-weight:700">Guardar plato</button>` +
     `</div>` +
-    (unassigned.length ? `<div class="alert">⚠ Hay <b>${unassigned.length}</b> invitado(s) confirmados sin silla asignada todavía.</div>` : '') +
+    (unassigned.length ? `<div class="alert" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>⚠ Hay <b>${unassigned.length}</b> invitado(s) sin silla asignada: ${esc(unassigned.map(u => u.name).join(', '))}</span><button id="kOpenUnassigned" style="background:#5c201b;border:1px solid #ff7066;border-radius:6px;padding:4px 8px;font-size:10.5px;color:#fff;font-weight:700;white-space:nowrap">Ver / Sentar</button></div>` : '') +
     `<table class="k-tbl"><thead><tr>` +
       `<th>Mesa</th><th class="num">Tot</th><th class="num">Norm</th><th class="num">Veg</th><th class="num">Vgn</th><th class="num">Niños</th><th class="num">Esp</th><th>Detalle Platos Especiales / Alergias / Sillas Niño &amp; Bebé</th>` +
     `</tr></thead><tbody>` +
@@ -3811,6 +4115,8 @@ function openKitchenModal() {
     toast(`🍝 Plato de niños guardado: ${val}`);
   };
   document.getElementById('kKidsMenuSave').onclick = saveKidsDish;
+  const kUnBtn = document.getElementById('kOpenUnassigned');
+  if (kUnBtn) kUnBtn.onclick = () => { document.getElementById('kitchenModal').classList.remove('show'); toggleUnassignedDrawer(true); };
   document.getElementById('kKidsMenuInput').onkeydown = e => { if (e.key === 'Enter') saveKidsDish(); };
 
   body.querySelectorAll('[data-kclear]').forEach(btn => {
@@ -3909,6 +4215,11 @@ function openAllergyModal() {
 }
 
 document.getElementById('allergyBtn').onclick = openAllergyModal;
+document.getElementById('unassignedBtn').onclick = () => toggleUnassignedDrawer();
+document.getElementById('sGuests').onclick = () => toggleUnassignedDrawer(true);
+document.getElementById('unCloseBtn').onclick = () => toggleUnassignedDrawer(false);
+document.getElementById('unAutoSeatBtn').onclick = autoSeatUnassigned;
+document.getElementById('unToOverviewBtn').onclick = () => { selected = {type: null, id: null}; selectedTableIds.clear(); render(); };
 document.getElementById('closeAllergyModal').onclick = () => document.getElementById('allergyModal').classList.remove('show');
 document.getElementById('doneAllergyModal').onclick = () => document.getElementById('allergyModal').classList.remove('show');
 document.getElementById('allergyToKitchenBtn').onclick = () => {
@@ -4615,8 +4926,11 @@ function openGuestPopover(guestId, clientX, clientY) {
     };
   });
 
+  if (isOwnFoodGuest(g)) {
+    makeHtml('div', {class: 'note', style: 'margin:0 0 7px;padding:6px 8px;background:#301627;border-color:#8a3f6b;color:#fbcfe8;font-size:10.5px', text: '🍼 Marcado como Sin plato (propio): NO se suma a los platos de cocina ni al conteo de catering.'}, gPop);
+  }
   // Plato específico para Menú Niños o Especial
-  if (g.diet === 'Menú Niños' || g.diet === 'Especial' || (g.dishDetail && g.dishDetail.trim())) {
+  if (!isOwnFoodGuest(g) && (g.diet === 'Menú Niños' || g.diet === 'Especial' || (g.dishDetail && g.dishDetail.trim()))) {
     const fDish = makeHtml('div', {class: 'gpop-fld'}, gPop);
     makeHtml('label', {text: g.diet === 'Menú Niños' ? `🍝 Plato niños (vacío = ${state.kidsMenuDesc || 'Fideos con salsa'})` : '🍝 Plato específico'}, fDish);
     const dIn = makeHtml('input', {type: 'text', value: g.dishDetail || '', placeholder: g.diet === 'Menú Niños' ? (state.kidsMenuDesc || 'Fideos con salsa') : 'Detalle del plato…'}, fDish);
@@ -4781,6 +5095,7 @@ svg.addEventListener('pointerover', e => {
         `<b>${esc(g.name)}</b>` +
         `Grupo ${esc(g.group)} · Mesa ${esc(found.table.number)} · Silla #${sIdx + 1}${isChild ? ' <span style="color:#7dd3fc">(niño extra)</span>' : ''}<br>` +
         `<span style="display:inline-flex;align-items:center;gap:5px;margin-top:3px"><span class="diet-dot" style="background:${dCol}"></span><strong style="color:${g.diet === 'Normal' ? '#e9efe8' : dCol}">${esc(g.diet || 'Normal')}</strong>${g.dietManual ? ' <span style="color:#c9b0f5">(manual)</span>' : ''}</span>` +
+        (isOwnFoodGuest(g) ? `<div style="margin-top:3px;color:#f9a8d4">🍼 <b>NO servir plato</b> (trae su propia comida)</div>` : '') +
         (dish ? `<div style="margin-top:3px;color:#fcd34d">🍝 <b>Plato:</b> ${esc(dish)}</div>` : '') +
         (g.allergy ? `<div style="margin-top:4px;padding:3px 6px;border-radius:5px;background:#361c1a;color:#ffb4ad"><b>⚠ Nota/Alergia:</b> ${esc(g.allergy)}</div>` : '') +
         `<div style="color:#8d9e8f;font-size:9.5px;margin-top:4px">Doble clic o clic der.: editar aquí · Arrastrar: cambiar silla</div>`;
@@ -4853,6 +5168,7 @@ window.addEventListener('keydown', e => {
     svg.classList.remove('measuring');
     cancelMergeMode();
     closeGuestPopover();
+    toggleUnassignedDrawer(false);
     document.getElementById('kitchenModal').classList.remove('show');
     document.getElementById('allergyModal').classList.remove('show');
     document.getElementById('cfgModal').classList.remove('show');
@@ -5062,6 +5378,18 @@ document.getElementById('searchInput').addEventListener('input', e => {
   ui.search = e.target.value;
   const term = ui.search.trim().toLowerCase();
   if (term) {
+    // 1. Buscar primero en invitados sin silla
+    const unHit = getUnseatedEntries().find(x =>
+      x.guest.name.toLowerCase().includes(term) ||
+      (x.guest.diet || '').toLowerCase().includes(term) ||
+      (x.guest.allergy || '').toLowerCase().includes(term)
+    );
+    if (unHit) {
+      toggleUnassignedDrawer(true);
+      render();
+      return;
+    }
+    // 2. Buscar en invitados sentados en mesas
     const hit = state.tables.flatMap(t => t.guests.map(g => ({g, t}))).find(x =>
       x.g.name.toLowerCase().includes(term) ||
       (x.g.diet || '').toLowerCase().includes(term) ||
@@ -5074,6 +5402,19 @@ document.getElementById('searchInput').addEventListener('input', e => {
       cam.cx = hit.t.x * S; cam.cy = -hit.t.y * S;
       if (cam.zoom < 3.5) cam.zoom = 4.0;
       updateViewBox();
+    } else {
+      // 3. Buscar en sillas de comida propia (Guille, Leonor, etc.)
+      const bHit = state.tables.flatMap(t => (t.babyChairs || []).map(b => ({b, t}))).find(x =>
+        (x.b.label || '').toLowerCase().includes(term) ||
+        (x.b.note || '').toLowerCase().includes(term)
+      );
+      if (bHit) {
+        selected = {type: 'table', id: bHit.t.id};
+        selectedTableIds = new Set([bHit.t.id]);
+        cam.cx = bHit.t.x * S; cam.cy = -bHit.t.y * S;
+        if (cam.zoom < 3.5) cam.zoom = 4.0;
+        updateViewBox();
+      }
     }
   }
   render();
@@ -5167,6 +5508,7 @@ window.addEventListener('resize', updateViewBox);
 pushHistory();
 setViewPreset('clearing');
 render();
+if (getUnseatedEntries().length > 0) toggleUnassignedDrawer(true);
 initFirebase();
 </script>
 </body>
