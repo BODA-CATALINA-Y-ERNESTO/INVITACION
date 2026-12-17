@@ -1129,7 +1129,7 @@ function buildInitial() {
   });
 
   return {
-    schemaVersion: 8,
+    schemaVersion: 9,
     v4ExtrasAdded: true,
     kidsMenuDesc: 'Fideos con salsa',
     updatedAt: new Date().toISOString(),
@@ -1486,26 +1486,60 @@ async function syncFromDrive() {
     const incGuests = Array.isArray(data.guests) ? data.guests : [];
     const incCamping = Array.isArray(data.camping) ? data.camping : [];
 
-    // Index existing seated & unassigned guests to preserve seats and manual edits
-    const existingById = new Map();
-    const existingByKey = new Map();
-    const existingByName = new Map();
-    const registerExisting = (g, table) => {
-      existingById.set(g.id, {g, table});
-      existingByKey.set(normTxt(g.name) + '|' + normTxt(g.invite), {g, table});
-      if (!existingByName.has(normTxt(g.name))) existingByName.set(normTxt(g.name), {g, table});
+    // Emparejamiento ESTRICTO 1-a-1 por Nombre + Invitación (NUNCA por número de fila, así insertar filas en Sheets no corre ni borra a nadie)
+    const existingList = [];
+    const allUsedIds = new Set();
+    state.tables.forEach(t => t.guests.forEach(g => {
+      existingList.push({ g, table: t });
+      allUsedIds.add(g.id);
+    }));
+    (state.unassignedGuests || []).forEach(g => {
+      existingList.push({ g, table: null });
+      allUsedIds.add(g.id);
+    });
+
+    const usedExisting = new Set();
+    const assignments = new Array(incGuests.length).fill(null);
+
+    const claimMatch = (idx, pred) => {
+      const found = existingList.find(e => !usedExisting.has(e.g.id) && pred(e.g));
+      if (found) {
+        usedExisting.add(found.g.id);
+        assignments[idx] = found;
+        return true;
+      }
+      return false;
     };
-    state.tables.forEach(t => t.guests.forEach(g => registerExisting(g, t)));
-    (state.unassignedGuests || []).forEach(g => registerExisting(g, null));
+
+    // Pasada 1: Calce exacto por Nombre + Invitación (distingue ej. "ACOMPAÑANTE" de distintas familias)
+    incGuests.forEach((ig, idx) => {
+      const nm = normTxt(ig.name);
+      const inv = normTxt(ig.invite || ig.name);
+      if (!nm) return;
+      claimMatch(idx, g => normTxt(g.name) === nm && normTxt(g.invite || g.name) === inv);
+    });
+
+    // Pasada 2: Calce exacto solo por Nombre (por si cambió el nombre del titular en Sheets)
+    incGuests.forEach((ig, idx) => {
+      if (assignments[idx]) return;
+      const nm = normTxt(ig.name);
+      if (!nm) return;
+      claimMatch(idx, g => normTxt(g.name) === nm);
+    });
+
+    // Pasada 3: Si el usuario renombró manualmente a alguien en el plano (ej. "ACOMPAÑANTE" -> nombre real), calzar por Invitación + mismo grupo
+    incGuests.forEach((ig, idx) => {
+      if (assignments[idx]) return;
+      const inv = normTxt(ig.invite || ig.name);
+      if (!inv) return;
+      claimMatch(idx, g => g.nameManual && normTxt(g.invite || '') === inv);
+    });
 
     const matchedIds = new Set();
     let added = 0, updated = 0, removed = 0;
 
-    incGuests.forEach(ig => {
-      const hit = existingById.get(ig.id)
-        || existingByKey.get(normTxt(ig.name) + '|' + normTxt(ig.invite))
-        || existingByName.get(normTxt(ig.name));
-
+    incGuests.forEach((ig, idx) => {
+      const hit = assignments[idx];
       const driveDiet = normDiet(ig.diet);
       const driveAllergy = String(ig.allergy || '').trim();
 
@@ -1523,8 +1557,14 @@ async function syncFromDrive() {
         updated++;
       } else {
         added++;
+        let newId = (ig.id && !allUsedIds.has(ig.id))
+          ? ig.id
+          : ('drv_' + Date.now() + '_' + added + '_' + Math.random().toString(36).slice(2, 5));
+        while (allUsedIds.has(newId)) newId += 'x';
+        allUsedIds.add(newId);
+
         const newGuest = {
-          id: ig.id || ('drv_' + Date.now() + '_' + added),
+          id: newId,
           name: String(ig.name || '').trim(),
           unitId: ig.unitId || 'drive',
           invite: String(ig.invite || ig.name || '').trim(),
@@ -1533,13 +1573,17 @@ async function syncFromDrive() {
           diet: driveDiet,
           driveDiet,
           dietManual: false,
+          dishDetail: '',
           allergy: driveAllergy,
           driveAllergy,
           allergyManual: false,
+          nameManual: false,
+          groupManual: false,
+          familyManual: false,
           seatIndex: 0
         };
         matchedIds.add(newGuest.id);
-        // Intentar ubicar automáticamente en una silla libre de su grupo
+        // Intentar ubicar automáticamente en una silla libre de su grupo; si está llena, va al cajón Sin silla
         const targetTable = state.tables.find(t => String(t.group) === newGuest.group && t.guests.length < totalCap(t));
         if (targetTable) {
           const used = new Set(targetTable.guests.map(x => x.seatIndex));
@@ -1552,13 +1596,27 @@ async function syncFromDrive() {
       }
     });
 
-    // Remover invitados que venían de la lista y ya no están confirmados (preserva agregados manuales)
-    state.tables.forEach(t => {
-      const before = t.guests.length;
-      t.guests = t.guests.filter(g => g.unitId === 'manual' || matchedIds.has(g.id));
-      removed += (before - t.guests.length);
-    });
-    state.unassignedGuests = (state.unassignedGuests || []).filter(g => g.unitId === 'manual' || matchedIds.has(g.id));
+    // Seguro anti-borrado accidental: avisar con nombres exactos antes de sacar a alguien del plano
+    const candidatesToRemove = existingList
+      .map(e => e.g)
+      .filter(g => g.unitId !== 'manual' && !matchedIds.has(g.id));
+
+    if (candidatesToRemove.length > 0) {
+      const preview = candidatesToRemove.slice(0, 15).map(g => '• ' + g.name).join('\n')
+        + (candidatesToRemove.length > 15 ? `\n… y ${candidatesToRemove.length - 15} más` : '');
+      const okRemove = confirm(
+        `Drive ya no muestra como confirmados a ${candidatesToRemove.length} invitado(s):\n\n${preview}\n\n¿Quitarlos del plano?\n(Aceptar = quitarlos · Cancelar = dejarlos en sus mesas)`
+      );
+      if (okRemove) {
+        const rmSet = new Set(candidatesToRemove.map(g => g.id));
+        state.tables.forEach(t => {
+          const before = t.guests.length;
+          t.guests = t.guests.filter(g => !rmSet.has(g.id));
+          removed += (before - t.guests.length);
+        });
+        state.unassignedGuests = (state.unassignedGuests || []).filter(g => !rmSet.has(g.id));
+      }
+    }
 
     // Sincronizar carpas de camping entre hileras de pinos sin mover las ya ubicadas
     const campZone = findAux('camping');
@@ -1615,8 +1673,9 @@ async function syncFromDrive() {
     });
 
     state.lastDriveSync = new Date().toISOString();
-    persistState();
+    persistState(true);
     render();
+    if (getUnseatedEntries().length > 0) toggleUnassignedDrawer(true);
     toast(`✅ Drive sincronizado: ${incGuests.length} inv.` + (added ? ` (+${added} nuevos)` : '') + (removed ? ` (-${removed} bajas)` : '') + (newTents ? ` · +${newTents} carpas` : ''), 4200);
   } catch (err) {
     toast('Error leyendo Drive: ' + (err.message || err), 5000);
