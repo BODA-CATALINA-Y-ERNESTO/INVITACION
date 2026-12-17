@@ -227,16 +227,18 @@ svg#floor.measuring{cursor:crosshair}
 /* Modal */
 .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);display:none;place-items:center;z-index:60;padding:14px}
 .modal-backdrop.show{display:grid}
-.modal{width:460px;max-width:95vw;background:var(--panel);border:1px solid #465749;border-radius:12px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;max-height:88vh}
+.modal{width:560px;max-width:96vw;background:var(--panel);border:1px solid #465749;border-radius:12px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;max-height:90vh}
 .modal.wide{width:min(920px,96vw)}
 .modal-head{padding:12px 15px;background:#191f1a;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 .modal-head h3{margin:0;font-size:14px}
 .modal-body{padding:13px 15px;overflow-y:auto;flex:1}
-.preset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:11px}
-.preset-btn{background:#1b221c;border:1px solid #37453a;border-radius:8px;padding:7px 6px;font-size:10px;text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center}
+.preset-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:11px;max-height:260px;overflow-y:auto;padding-right:3px}
+@media(max-width:560px){.preset-grid{grid-template-columns:repeat(2,1fr)}}
+.preset-btn{background:#1b221c;border:1px solid #37453a;border-radius:8px;padding:7px 5px;font-size:10px;text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center;transition:background .12s,border-color .12s}
 .preset-btn:hover,.preset-btn.active{background:#273b2c;border-color:var(--accent)}
-.preset-btn b{font-size:10.5px;color:#edf4ee}
-.preset-btn span{font-size:9px;color:var(--muted)}
+.preset-btn .p-ico{font-size:18px;line-height:1.1}
+.preset-btn b{font-size:10px;color:#edf4ee;line-height:1.2}
+.preset-btn span{font-size:8.8px;color:var(--muted)}
 .modal-foot{padding:10px 15px;background:#191f1a;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:7px}
 
 /* Kitchen Table */
@@ -568,15 +570,32 @@ table.k-tbl td.num,table.k-tbl th.num{text-align:center;font-variant-numeric:tab
         <div class="field">
           <label>Categoría</label>
           <select id="neCategory">
-            <option value="zone">Espacio / Estructura (CAD)</option>
+            <option value="bale">🌾 Fardo individual (1,0 × 0,5 m)</option>
+            <option value="baleArc">🌾 Grupo de Fardos moldeable (recto / arco / círculo)</option>
+            <option value="chairRow">🪑 Sillas con respaldo (fila adultos mayores)</option>
+            <option value="rect10">🍽️ Mesa Rect. 10 (2,40 × 0,80 m)</option>
+            <option value="rect8">🍽️ Mesa Rect. 8 (1,80 × 0,80 m)</option>
+            <option value="round10">⭕ Mesa Redonda 10 (Ø 1,80 m)</option>
             <option value="ceremony">🌿 Rito (Semicírculo sombreado + Arco)</option>
-            <option value="firepit">🔥 Fogón + Fardos para sentarse</option>
-            <option value="parking">🅿️ Corrida de Estacionamiento</option>
+            <option value="firepit">🔥 Fogón + Fardos en círculo</option>
+            <option value="tent">🎪 Carpa / Toldo con estructura</option>
+            <option value="dance">💃 Pista de Baile (cuadrícula)</option>
+            <option value="bar">🍹 Barra de Copetes</option>
+            <option value="candy">🍰 Candybar / Postres</option>
+            <option value="lounge">🛋️ Lounge / Living</option>
+            <option value="catering">🍽️ Cocina / Catering</option>
+            <option value="stage">🎤 Escenario / Techo DJ</option>
+            <option value="booth">🎧 Booth DJ</option>
             <option value="foh">🎛️ Mesa Sonidista / FOH</option>
+            <option value="speaker">🔊 Parlante / Caja Activa</option>
+            <option value="sub">🔈 Subwoofer</option>
             <option value="campTent">⛺ Carpa Camping individual</option>
-            <option value="rect10">Mesa Rect. 10 (2,40 × 0,80 m)</option>
-            <option value="rect8">Mesa Rect. 8 (1,80 × 0,80 m)</option>
-            <option value="round10">Mesa Redonda 10 (Ø 1,80 m)</option>
+            <option value="camping">🌲 Área Camping (entre pinos)</option>
+            <option value="parking">🅿️ Corrida de Estacionamiento</option>
+            <option value="bath">🚻 Baños VIP / Químicos</option>
+            <option value="generator">⚡ Generador Eléctrico</option>
+            <option value="septic">🚧 Fosa Séptica / Zona restringida</option>
+            <option value="zone">📦 Zona Libre personalizada</option>
           </select>
         </div>
         <div class="field" id="neShapeWrap">
@@ -601,6 +620,14 @@ table.k-tbl td.num,table.k-tbl th.num{text-align:center;font-variant-numeric:tab
         <div class="field" id="neSubWrap">
           <label>Etiqueta / Personas (opcional)</label>
           <input id="neSub" type="text" placeholder="Ej: 3 × 3 m · apoyo">
+        </div>
+        <div class="field" id="neCountWrap" style="display:none">
+          <label id="neCountLbl">Cantidad (fardos / sillas)</label>
+          <input id="neCount" type="number" step="1" min="1" max="16" value="3">
+        </div>
+        <div class="field" id="neArcWrap" style="display:none">
+          <label>Curvatura (° · 0=recto · 90=arco · 360=círculo)</label>
+          <input id="neArc" type="number" step="5" min="0" max="360" value="85">
         </div>
       </div>
     </div>
@@ -760,18 +787,33 @@ const CONFLICTS = [
 ];
 
 const PRESETS = [
-  {name:'Mesa Rect. 10', cat:'rect10', shape:'rect', w:0.8, h:2.4, color:'#d9c396', sub:'10 puestos'},
-  {name:'Mesa Rect. 8',  cat:'rect8',  shape:'rect', w:0.8, h:1.8, color:'#d9c396', sub:'8 puestos'},
-  {name:'Mesa Redonda',  cat:'round10',shape:'circle',w:1.8,h:1.8, color:'#d9c396', sub:'10 puestos'},
-  {name:'Rito Semicírculo',cat:'ceremony',shape:'rect',w:18.0,h:9.0,color:'#d8ceb3', sub:'~125 pers. + Arco'},
-  {name:'Fogón + Fardos',cat:'firepit',shape:'circle',w:5.6, h:5.6, color:'#e08238', sub:'6 fardos'},
-  {name:'Sonidista / FOH',cat:'foh',   shape:'rect', w:2.0, h:2.0, color:'#4a6fa5', sub:'Consola audio/luces'},
-  {name:'Estac. Corrida',cat:'parking',shape:'rect', w:4.0, h:58.0,color:'#2d6ba8', sub:'4m entre pinos'},
-  {name:'Carpa Camping', cat:'campTent',shape:'rect', w:2.6, h:3.0, color:'#4fa876', sub:'2 pers.'},
-  {name:'Toldo / Carpa', cat:'zone', shape:'rect', w:3.0, h:3.0, color:'#e8dcc2', sub:'3 × 3 m'},
-  {name:'Barra extra',   cat:'zone', shape:'rect', w:2.0, h:4.0, color:'#a97744', sub:'Tragos'},
-  {name:'Baño VIP / Quím',cat:'zone', shape:'rect', w:2.2, h:5.5, color:'#cdd8d6', sub:'Baños'},
-  {name:'Zona Libre',    cat:'zone', shape:'rect', w:4.0, h:4.0, color:'#6994c9', sub:'Personalizado'}
+  {icon:'🌾', name:'Fardo suelto',    cat:'bale',     shape:'rect',   w:1.0,  h:0.5,  color:'#d9b563', sub:'1 fardo (2–3 p.)'},
+  {icon:'🌙', name:'3 Fardos en arco',cat:'baleArc',  shape:'rect',   w:3.6,  h:1.4,  color:'#d9b563', sub:'3 fardos curvos', count:3, arc:85},
+  {icon:'⭕', name:'Fardos círculo',  cat:'baleArc',  shape:'rect',   w:4.4,  h:4.4,  color:'#d9b563', sub:'6 fardos círculo', count:6, arc:360},
+  {icon:'🪑', name:'Sillas respaldo', cat:'chairRow', shape:'rect',   w:1.4,  h:0.65, color:'#e8dfd1', sub:'2 sillas mayores', count:2},
+  {icon:'🍽️', name:'Mesa Rect. 10',   cat:'rect10',   shape:'rect',   w:0.8,  h:2.4,  color:'#d9c396', sub:'10 puestos'},
+  {icon:'🍽️', name:'Mesa Rect. 8',    cat:'rect8',    shape:'rect',   w:0.8,  h:1.8,  color:'#d9c396', sub:'8 puestos'},
+  {icon:'🔘', name:'Mesa Redonda',    cat:'round10',  shape:'circle', w:1.8,  h:1.8,  color:'#d9c396', sub:'10 puestos'},
+  {icon:'🌿', name:'Rito Semicírculo',cat:'ceremony', shape:'rect',   w:18.0, h:9.0,  color:'#d8ceb3', sub:'~125 p. + Arco'},
+  {icon:'🔥', name:'Fogón + Fardos',  cat:'firepit',  shape:'circle', w:5.6,  h:5.6,  color:'#e08238', sub:'6 fardos', count:6},
+  {icon:'🎪', name:'Carpa / Toldo',   cat:'tent',     shape:'rect',   w:3.0,  h:3.0,  color:'#f5ebd4', sub:'3 × 3 m'},
+  {icon:'💃', name:'Pista de Baile',  cat:'dance',    shape:'rect',   w:4.0,  h:6.0,  color:'#9c74d4', sub:'Pista'},
+  {icon:'🍹', name:'Barra Copetes',   cat:'bar',      shape:'rect',   w:2.4,  h:4.5,  color:'#a97744', sub:'Tragos'},
+  {icon:'🍰', name:'Candybar',        cat:'candy',    shape:'rect',   w:1.3,  h:2.4,  color:'#d6938d', sub:'Postres'},
+  {icon:'🛋️', name:'Lounge / Living', cat:'lounge',   shape:'rect',   w:3.5,  h:4.2,  color:'#b9b595', sub:'Recepción'},
+  {icon:'🍳', name:'Cocina/Catering', cat:'catering', shape:'rect',   w:4.0,  h:5.5,  color:'#7a8f63', sub:'Servicio'},
+  {icon:'🎤', name:'Escenario DJ',    cat:'stage',    shape:'rect',   w:5.8,  h:1.8,  color:'#534263', sub:'Escenario'},
+  {icon:'🎧', name:'Booth DJ',        cat:'booth',    shape:'rect',   w:2.4,  h:1.2,  color:'#3a2947', sub:'Cabina DJ'},
+  {icon:'🎛️', name:'Sonidista / FOH', cat:'foh',      shape:'rect',   w:2.0,  h:2.0,  color:'#4a6fa5', sub:'Consola'},
+  {icon:'🔊', name:'Parlante / PA',   cat:'speaker',  shape:'rect',   w:0.6,  h:0.8,  color:'#2c3333', sub:'Caja activa'},
+  {icon:'🔈', name:'Subwoofer',       cat:'sub',      shape:'rect',   w:0.9,  h:0.7,  color:'#232929', sub:'Sub bajo'},
+  {icon:'⛺', name:'Carpa Camping',   cat:'campTent', shape:'rect',   w:2.6,  h:3.0,  color:'#4fa876', sub:'2 pers.'},
+  {icon:'🌲', name:'Área Camping',    cat:'camping',  shape:'rect',   w:12.0, h:16.0, color:'#7d8582', sub:'Entre pinos'},
+  {icon:'🅿️', name:'Estacionamiento', cat:'parking',  shape:'rect',   w:4.0,  h:40.0, color:'#2d6ba8', sub:'4m entre pinos'},
+  {icon:'🚻', name:'Baño VIP / Quím', cat:'bath',     shape:'rect',   w:2.2,  h:5.2,  color:'#cdd8d6', sub:'Baños'},
+  {icon:'⚡', name:'Generador',       cat:'generator',shape:'rect',   w:2.4,  h:1.2,  color:'#c98a32', sub:'Eléctrico'},
+  {icon:'🚧', name:'Fosa Séptica',    cat:'septic',   shape:'rect',   w:3.2,  h:2.0,  color:'#b8453b', sub:'No estacionar'},
+  {icon:'📦', name:'Zona Libre',      cat:'zone',     shape:'rect',   w:4.0,  h:4.0,  color:'#6994c9', sub:'Personalizado'}
 ];
 
 /* ==================== CONSTANTS & COORDINATE HELPERS ==================== */
@@ -1129,7 +1171,7 @@ function buildInitial() {
   });
 
   return {
-    schemaVersion: 9,
+    schemaVersion: 10,
     v4ExtrasAdded: true,
     kidsMenuDesc: 'Fideos con salsa',
     updatedAt: new Date().toISOString(),
@@ -2540,6 +2582,149 @@ function drawZone(a, parent, campPines) {
     return;
   }
 
+
+  /* FARDO INDIVIDUAL DE PAJA (1,0 × 0,5 m) */
+  if (a.kind === 'bale') {
+    makeEl('rect', {x: -hw - 10, y: -hh - 10, width: w + 20, height: h + 20, rx: 10, class: 'hover-ring'}, g);
+    // Sombra sutil
+    makeEl('rect', {x: -hw + 4, y: -hh + 5, width: w, height: h, rx: 10, fill: 'rgba(0,0,0,0.28)', style: 'pointer-events:none'}, g);
+    // Cuerpo del fardo
+    makeEl('rect', {
+      x: -hw, y: -hh, width: w, height: h, rx: 9,
+      fill: a.color || '#d9b563', stroke: '#7a5d22', 'stroke-width': 4.5
+    }, g);
+    // Textura sutil de paja
+    makeEl('line', {x1: -hw + 12, y1: -hh * 0.32, x2: hw - 12, y2: -hh * 0.32, stroke: 'rgba(122,93,34,0.28)', 'stroke-width': 2.5, 'stroke-dasharray': '14 8', style: 'pointer-events:none'}, g);
+    makeEl('line', {x1: -hw + 14, y1:  hh * 0.32, x2: hw - 14, y2:  hh * 0.32, stroke: 'rgba(122,93,34,0.28)', 'stroke-width': 2.5, 'stroke-dasharray': '10 10', style: 'pointer-events:none'}, g);
+    // Dos amarras del fardo
+    makeEl('line', {x1: -hw * 0.48, y1: -hh, x2: -hw * 0.48, y2: hh, stroke: '#6b4c14', 'stroke-width': 4, style: 'pointer-events:none'}, g);
+    makeEl('line', {x1:  hw * 0.48, y1: -hh, x2:  hw * 0.48, y2: hh, stroke: '#6b4c14', 'stroke-width': 4, style: 'pointer-events:none'}, g);
+    // Etiqueta discreta solo si cabe bien
+    if (w >= 85 && h >= 42) {
+      const lblG = makeEl('g', {transform: `rotate(${-(a.angle || 0)})`, style: 'pointer-events:none'}, g);
+      const t1 = makeEl('text', {x: 0, y: 1, 'font-size': Math.max(15, Math.min(26, Math.min(w, h) * 0.42)), class: 'zone-label'}, lblG);
+      t1.textContent = '🌾' + (a.locked ? '🔒' : '');
+    }
+    appendHandles(g, hw, hh, 'aux', a.id, a.locked, true);
+    return;
+  }
+
+  /* GRUPO MOLDEABLE DE FARDOS (RECTO, ARCO DE A 3, SEMICÍRCULO O CÍRCULO COMPLETO) */
+  if (a.kind === 'baleArc') {
+    const nBales = Math.max(1, Math.min(16, Math.round(Number(a.bales) || 3)));
+    const arcDeg = Math.max(0, Math.min(360, a.arcDeg !== undefined ? Number(a.arcDeg) : 85));
+    const fillCol = a.color || '#d9b563';
+    const bDepth = Math.max(36, Math.min(54, Math.min(w, h) * 0.34));
+
+    // Área transparente agarrable + marco de selección
+    makeEl('rect', {x: -hw - 12, y: -hh - 12, width: w + 24, height: h + 24, rx: 14, class: 'hover-ring'}, g);
+    makeEl('rect', {x: -hw, y: -hh, width: w, height: h, rx: 12, fill: 'rgba(217,181,99,0.06)', stroke: 'rgba(217,181,99,0.22)', 'stroke-width': 2.5, 'stroke-dasharray': '10 8'}, g);
+
+    const drawOneBale = (bx, by, rotDeg, bLen) => {
+      const bg = makeEl('g', {transform: `translate(${bx} ${by}) rotate(${rotDeg})`}, g);
+      makeEl('rect', {x: -bLen / 2 + 3, y: -bDepth / 2 + 4, width: bLen, height: bDepth, rx: 8, fill: 'rgba(0,0,0,0.26)', style: 'pointer-events:none'}, bg);
+      makeEl('rect', {x: -bLen / 2, y: -bDepth / 2, width: bLen, height: bDepth, rx: 8, fill: fillCol, stroke: '#7a5d22', 'stroke-width': 4}, bg);
+      makeEl('line', {x1: -bLen * 0.24, y1: -bDepth / 2, x2: -bLen * 0.24, y2: bDepth / 2, stroke: '#6b4c14', 'stroke-width': 3.2, style: 'pointer-events:none'}, bg);
+      makeEl('line', {x1:  bLen * 0.24, y1: -bDepth / 2, x2:  bLen * 0.24, y2: bDepth / 2, stroke: '#6b4c14', 'stroke-width': 3.2, style: 'pointer-events:none'}, bg);
+    };
+
+    if (arcDeg <= 5 || nBales === 1) {
+      // Fila recta
+      const bLen = Math.max(48, Math.min(108, (w / nBales) * 0.86));
+      for (let i = 0; i < nBales; i++) {
+        const bx = nBales === 1 ? 0 : (-hw + bLen / 2 + (i / (nBales - 1)) * Math.max(0, w - bLen));
+        drawOneBale(bx, 0, 0, bLen);
+      }
+    } else if (arcDeg >= 355) {
+      // Círculo / óvalo completo
+      const rx = Math.max(55, hw - bDepth * 0.7);
+      const ry = Math.max(55, hh - bDepth * 0.7);
+      const approxPerim = Math.PI * (rx + ry);
+      const bLen = Math.max(46, Math.min(105, (approxPerim / nBales) * 0.68));
+      for (let i = 0; i < nBales; i++) {
+        const ang = (i * 2 * Math.PI) / nBales - Math.PI / 2;
+        const bx = Math.cos(ang) * rx;
+        const by = Math.sin(ang) * ry;
+        const tx = -Math.sin(ang) * rx;
+        const ty =  Math.cos(ang) * ry;
+        const rotDeg = Math.atan2(ty, tx) * 180 / Math.PI;
+        drawOneBale(bx, by, rotDeg, bLen);
+      }
+    } else {
+      // Arco curvo suave a semicírculo (normalizado al ancho w y alto h, abriendo hacia arriba = mirando al arco del Rito!)
+      const radSpan = arcDeg * Math.PI / 180;
+      const aStart = Math.PI / 2 + radSpan / 2;
+      const aEnd   = Math.PI / 2 - radSpan / 2;
+      const samplePts = [];
+      for (let k = 0; k <= 40; k++) {
+        const a0 = aStart + (aEnd - aStart) * (k / 40);
+        samplePts.push({ux: Math.cos(a0), uy: Math.sin(a0)});
+      }
+      const minUx = Math.min(...samplePts.map(p => p.ux)), maxUx = Math.max(...samplePts.map(p => p.ux));
+      const minUy = Math.min(...samplePts.map(p => p.uy)), maxUy = Math.max(...samplePts.map(p => p.uy));
+      const spanUx = Math.max(0.001, maxUx - minUx);
+      const spanUy = Math.max(0.001, maxUy - minUy);
+      const padX = Math.min(58, hw * 0.22);
+      const padY = Math.min(34, hh * 0.28);
+      const sx = Math.max(40, (w - padX * 2) / spanUx);
+      const sy = Math.max(24, (h - padY * 2) / spanUy);
+      const midUx = (minUx + maxUx) / 2;
+      const midUy = (minUy + maxUy) / 2;
+      const mapPt = (a0) => ({
+        x: (Math.cos(a0) - midUx) * sx,
+        y: (Math.sin(a0) - midUy) * sy,
+        tx: -Math.sin(a0) * sx,
+        ty:  Math.cos(a0) * sy
+      });
+      // Estimar longitud del arco para tamaño ideal de cada fardo
+      let arcLen = 0;
+      for (let k = 1; k <= 20; k++) {
+        const p0 = mapPt(aStart + (aEnd - aStart) * ((k - 1) / 20));
+        const p1 = mapPt(aStart + (aEnd - aStart) * (k / 20));
+        arcLen += Math.hypot(p1.x - p0.x, p1.y - p0.y);
+      }
+      const bLen = Math.max(46, Math.min(106, (arcLen / nBales) * 0.84));
+      for (let i = 0; i < nBales; i++) {
+        const f = nBales === 1 ? 0.5 : (i + 0.5) / nBales;
+        const ang = aStart + (aEnd - aStart) * f;
+        const mp = mapPt(ang);
+        const rotDeg = Math.atan2(mp.ty, mp.tx) * 180 / Math.PI;
+        drawOneBale(mp.x, mp.y, rotDeg, bLen);
+      }
+    }
+
+    const lblG = makeEl('g', {transform: `rotate(${-(a.angle || 0)})`, style: 'pointer-events:none'}, g);
+    const t1 = makeEl('text', {x: 0, y: hh + 34, 'font-size': 34, class: 'zone-label'}, lblG);
+    t1.textContent = `🌾 ${a.name} (${nBales})` + (a.locked ? ' 🔒' : '');
+    appendHandles(g, hw, hh, 'aux', a.id, a.locked, true);
+    return;
+  }
+
+  /* FILA DE SILLAS CON RESPALDO (PARA ABUELITA Y ADULTOS MAYORES EN EL RITO) */
+  if (a.kind === 'chairRow') {
+    const nChairs = Math.max(1, Math.min(12, Math.round(Number(a.chairs) || 2)));
+    const fillCol = a.color || '#e8dfd1';
+    makeEl('rect', {x: -hw - 10, y: -hh - 10, width: w + 20, height: h + 20, rx: 10, class: 'hover-ring'}, g);
+    makeEl('rect', {x: -hw, y: -hh, width: w, height: h, rx: 8, fill: 'rgba(232,223,209,0.08)', stroke: 'rgba(232,223,209,0.28)', 'stroke-width': 2.5, 'stroke-dasharray': '8 6'}, g);
+
+    const cw = Math.max(34, Math.min(54, (w / nChairs) * 0.78));
+    const ch = Math.max(34, Math.min(54, h * 0.76));
+    for (let i = 0; i < nChairs; i++) {
+      const cx = -hw + ((i + 0.5) / nChairs) * w;
+      const cg = makeEl('g', {transform: `translate(${cx} 0)`}, g);
+      // Asiento
+      makeEl('rect', {x: -cw / 2, y: -ch / 2, width: cw, height: ch, rx: 8, fill: fillCol, stroke: '#5e503d', 'stroke-width': 3.5}, cg);
+      // Respaldo firme atrás (borde inferior, mirando hacia arriba = hacia el arco del Rito)
+      makeEl('rect', {x: -cw / 2 - 2, y: ch / 2 - 11, width: cw + 4, height: 13, rx: 5, fill: '#6e5233', stroke: '#3b2b1a', 'stroke-width': 2.5}, cg);
+    }
+
+    const lblG = makeEl('g', {transform: `rotate(${-(a.angle || 0)})`, style: 'pointer-events:none'}, g);
+    const t1 = makeEl('text', {x: 0, y: hh + 30, 'font-size': 30, class: 'zone-label'}, lblG);
+    t1.textContent = `🪑 ${a.name} (${nChairs})` + (a.locked ? ' 🔒' : '');
+    appendHandles(g, hw, hh, 'aux', a.id, a.locked, true);
+    return;
+  }
+
   /* MESA SONIDISTA / FOH */
   if (a.kind === 'foh') {
     makeEl('rect', {x: -hw - 12, y: -hh - 12, width: w + 24, height: h + 24, rx: 8, class: 'hover-ring'}, g);
@@ -3388,6 +3573,22 @@ function renderAuxInspector(a) {
       a.sub = `${a.bales} fardos (~${a.bales * 2}–${a.bales * 3} pers.)`;
     }, {step: 1, min: 3, max: 12});
   }
+  if (a.kind === 'baleArc') {
+    addInputField(g2, 'Cantidad de fardos', Number(a.bales) || 3, 'number', v => {
+      a.bales = Math.max(1, Math.min(16, parseInt(v, 10) || 3));
+      a.sub = `${a.bales} fardos (~${a.bales * 2}–${a.bales * 3} pers.)`;
+    }, {step: 1, min: 1, max: 16});
+    addInputField(g2, 'Curvatura / Arco (°)', a.arcDeg !== undefined ? Number(a.arcDeg) : 85, 'number', v => {
+      a.arcDeg = Math.max(0, Math.min(360, Number(v) || 0));
+    }, {step: 5, min: 0, max: 360});
+  }
+  if (a.kind === 'chairRow') {
+    addInputField(g2, 'Cantidad de sillas', Number(a.chairs) || 2, 'number', v => {
+      a.chairs = Math.max(1, Math.min(12, parseInt(v, 10) || 2));
+      a.w = round2(Math.max(0.7, a.chairs * 0.68));
+      a.sub = `${a.chairs} silla(s) con respaldo`;
+    }, {step: 1, min: 1, max: 12});
+  }
 
   const rotActs = makeHtml('div', {class: 'actions'}, ins);
   [[-45,'↺ -45°'],[-15,'↺ -15°'],[15,'↻ +15°'],[45,'↻ +45°'],[90,'↻ 90°']].forEach(([d, lbl]) => {
@@ -3408,6 +3609,48 @@ function renderAuxInspector(a) {
     makeHtml('div', {class: 'note', text: `Fogón central + ${nb} fardos de paja en círculo (~${nb * 2} a ${nb * 3} personas sentadas). Mantén al menos 4 m libres de troncos secos y lona de carpa.`}, ins);
   } else if (a.kind === 'foh') {
     makeHtml('div', {class: 'note', text: `Sonidista / FOH (${a.w.toFixed(1)} × ${a.h.toFixed(1)} m). Ideal al costado de la pista con vista al escenario. Si mezclan con iPad puedes achicarlo a 1,2 × 0,8 m; si va a la intemperie con consola física, contempla toldo 3 × 3 m.`}, ins);
+  } else if (a.kind === 'baleArc') {
+    makeHtml('div', {class: 'section', text: 'Moldear forma de los fardos (1 clic)'}, ins);
+    const shapeActs = makeHtml('div', {class: 'actions'}, ins);
+    [
+      {deg: 0,   w: Math.max(2.4, (Number(a.bales)||3) * 1.1), h: 0.8, lbl: '➖ Recto (0°)'},
+      {deg: 85,  w: 3.6, h: 1.4, lbl: '🌙 Arco suave'},
+      {deg: 140, w: 4.6, h: 2.2, lbl: '🌈 Arco Rito'},
+      {deg: 180, w: 5.4, h: 2.8, lbl: '⌒ Semicírculo'},
+      {deg: 360, w: 4.4, h: 4.4, lbl: '⭕ Círculo'}
+    ].forEach(sh => {
+      const b = makeHtml('button', {text: sh.lbl}, shapeActs);
+      b.onclick = () => {
+        if (a.locked) return toast('Desbloquea primero este elemento.');
+        pushHistory();
+        a.arcDeg = sh.deg;
+        a.w = round2(sh.w);
+        a.h = round2(sh.h);
+        persistState(true);
+        render();
+      };
+    });
+    const nb = Number(a.bales) || 3;
+    makeHtml('div', {class: 'note', text: `🌾 ${nb} fardos moldeables (~${nb * 2}–${nb * 3} pers.). Cambia la curvatura o arrastra la esquina azul para abrir o cerrar el arco, y duplica con Ctrl+D para poner otro espejo al otro lado del pasillo.`}, ins);
+  } else if (a.kind === 'bale') {
+    const convBtn = makeHtml('button', {text: '🌙 Convertir en grupo de 3 fardos en arco', style: 'width:100%;background:#3d2f15;border:1px solid #d49b35;border-radius:7px;padding:7px;font-size:11px;font-weight:600;color:#fde6b8;margin-bottom:6px'}, ins);
+    convBtn.onclick = () => {
+      pushHistory();
+      a.kind = 'baleArc';
+      a.name = '3 Fardos en arco';
+      a.bales = 3;
+      a.arcDeg = 85;
+      a.w = 3.6;
+      a.h = 1.4;
+      a.sub = '3 fardos curvos';
+      persistState(true);
+      render();
+      toast('Convertido en grupo moldeable de 3 fardos.');
+    };
+    makeHtml('div', {class: 'note', text: '🌾 Fardo individual (1,0 × 0,5 m, ~2–3 personas). Cúbrelos con mantas o arpillera para que no piquen. Duplica rápido con Ctrl+D.'}, ins);
+  } else if (a.kind === 'chairRow') {
+    const nc = Number(a.chairs) || 2;
+    makeHtml('div', {class: 'note', text: `🪑 ${nc} silla(s) con respaldo firme — ideal para tu abuelita y los mayores con menos movilidad al borde del pasillo del Rito.`}, ins);
   } else if (a.kind === 'camping') {
     const addT = makeHtml('button', {text: '＋ Agregar carpa entre pinos', style: 'width:100%;background:#264631;border:1px solid var(--accent);border-radius:7px;padding:7px;font-size:11px;font-weight:600;color:#d6fae0'}, ins);
     addT.onclick = () => addQuickCampTent();
@@ -5172,6 +5415,24 @@ svg.addEventListener('pointerover', e => {
       tip.style.display = 'block';
       return;
     }
+    if (a && a.kind === 'bale') {
+      tip.innerHTML = `<b>🌾 ${esc(a.name)}</b>${a.w.toFixed(1)} × ${a.h.toFixed(1)} m · ~2–3 personas<br><span style="color:#9aa89b">Arrastra, gira con el puntito verde o duplica con Ctrl+D</span>`;
+      tip.style.display = 'block';
+      return;
+    }
+    if (a && a.kind === 'baleArc') {
+      const nb = Number(a.bales) || 3;
+      const deg = a.arcDeg !== undefined ? Number(a.arcDeg) : 85;
+      tip.innerHTML = `<b>🌾 ${esc(a.name)}</b>${nb} fardos (~${nb * 2}–${nb * 3} pers.) · Curvatura ${deg}°<br><span style="color:#9aa89b">Clic para cambiar cantidad o moldear recto / arco / círculo</span>`;
+      tip.style.display = 'block';
+      return;
+    }
+    if (a && a.kind === 'chairRow') {
+      const nc = Number(a.chairs) || 2;
+      tip.innerHTML = `<b>🪑 ${esc(a.name)}</b>${nc} silla(s) con respaldo firme<br><span style="color:#9aa89b">Ideal para abuelita y adultos mayores en el Rito</span>`;
+      tip.style.display = 'block';
+      return;
+    }
   }
   const rot = e.target.closest('[data-rotate-id]');
   if (rot) {
@@ -5259,10 +5520,11 @@ window.addEventListener('keyup', e => {
 const newModal = document.getElementById('newModal');
 const presetGrid = document.getElementById('presetGrid');
 PRESETS.forEach(p => {
-  const b = makeHtml('button', {class: 'preset-btn'}, presetGrid);
+  const b = makeHtml('button', {class: 'preset-btn', title: 'Clic: seleccionar · Doble clic: agregar directo al plano'}, presetGrid);
+  makeHtml('span', {class: 'p-ico', text: p.icon || '📦'}, b);
   makeHtml('b', {text: p.name}, b);
   makeHtml('span', {text: `${p.w}×${p.h} m`}, b);
-  b.onclick = () => {
+  const applyPreset = () => {
     presetGrid.querySelectorAll('.preset-btn').forEach(x => x.classList.remove('active'));
     b.classList.add('active');
     document.getElementById('neName').value = p.name;
@@ -5272,8 +5534,12 @@ PRESETS.forEach(p => {
     document.getElementById('neH').value = p.h;
     document.getElementById('neColor').value = p.color;
     document.getElementById('neSub').value = p.sub;
+    if (p.count !== undefined) document.getElementById('neCount').value = p.count;
+    if (p.arc !== undefined) document.getElementById('neArc').value = p.arc;
     toggleModalFields();
   };
+  b.onclick = applyPreset;
+  b.ondblclick = () => { applyPreset(); document.getElementById('confirmNewModal').click(); };
 });
 function toggleModalFields() {
   const cat = document.getElementById('neCategory').value;
@@ -5281,6 +5547,12 @@ function toggleModalFields() {
   ['neShapeWrap','neWWrap','neHWrap','neColorWrap','neSubWrap'].forEach(id => {
     document.getElementById(id).style.display = isTable ? 'none' : 'flex';
   });
+  const showCount = ['baleArc', 'firepit', 'chairRow'].includes(cat);
+  document.getElementById('neCountWrap').style.display = showCount ? 'flex' : 'none';
+  if (showCount) {
+    document.getElementById('neCountLbl').textContent = cat === 'chairRow' ? 'Cantidad de sillas' : 'Cantidad de fardos';
+  }
+  document.getElementById('neArcWrap').style.display = (cat === 'baleArc') ? 'flex' : 'none';
 }
 document.getElementById('neCategory').onchange = toggleModalFields;
 document.getElementById('newElemBtn').onclick = () => { newModal.classList.add('show'); toggleModalFields(); };
@@ -5302,27 +5574,47 @@ document.getElementById('confirmNewModal').onclick = () => {
       const free = getCampingAlleySlots(campZone).find(s => !state.aux.some(a => a.kind === 'campTent' && Math.hypot(a.x - s.x, a.y - s.y) < 2.2));
       if (free) { px = free.x; py = free.y; }
     }
+    const zMap = {
+      parking: 1, camping: 1,
+      tent: 2, ceremony: 2, septic: 2,
+      dance: 3, bar: 3, candy: 3, lounge: 3, bath: 3, catering: 3, generator: 3, firepit: 3,
+      bale: 4, baleArc: 4, chairRow: 4, foh: 4, campTent: 4,
+      stage: 5,
+      booth: 6, speaker: 6, sub: 6
+    };
     const newObj = {
       id,
       name,
       sub: document.getElementById('neSub').value.trim() || (isCamp ? '2 pers.' : ''),
       kind: cat === 'zone' ? 'custom' : cat,
-      shape: cat === 'firepit' ? 'circle' : (isCamp ? 'rect' : document.getElementById('neShape').value),
+      shape: cat === 'firepit' ? 'circle' : (['campTent','bale','baleArc','chairRow','ceremony'].includes(cat) ? 'rect' : document.getElementById('neShape').value),
       x: px, y: py,
       w: Math.max(0.3, Number(document.getElementById('neW').value) || 3.0),
       h: Math.max(0.3, Number(document.getElementById('neH').value) || 3.0),
       angle: 0,
       color: document.getElementById('neColor').value,
       locked: false,
-      zOrder: cat === 'parking' ? 1 : (cat === 'ceremony' ? 2 : (cat === 'firepit' ? 3 : 4))
+      zOrder: zMap[cat] || 4
     };
     if (isCamp) {
       newObj.fullName = name;
       newObj.people = parseInt(document.getElementById('neSub').value, 10) || 2;
       newObj.peopleManual = true;
     }
+    if (cat === 'camping') {
+      newObj.alleyW = 4.0;
+      newObj.trunkStep = 2.5;
+    }
     if (cat === 'firepit') {
-      newObj.bales = 6;
+      newObj.bales = Math.max(3, Math.min(12, parseInt(document.getElementById('neCount').value, 10) || 6));
+    }
+    if (cat === 'baleArc') {
+      newObj.bales = Math.max(1, Math.min(16, parseInt(document.getElementById('neCount').value, 10) || 3));
+      newObj.arcDeg = Math.max(0, Math.min(360, Number(document.getElementById('neArc').value)));
+      if (!Number.isFinite(newObj.arcDeg)) newObj.arcDeg = 85;
+    }
+    if (cat === 'chairRow') {
+      newObj.chairs = Math.max(1, Math.min(12, parseInt(document.getElementById('neCount').value, 10) || 2));
     }
     state.aux.push(newObj);
     selected = {type: 'aux', id};
