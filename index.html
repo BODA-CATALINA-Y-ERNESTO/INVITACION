@@ -94,7 +94,7 @@
             <div class="w-full max-w-3xl mx-auto flex flex-col items-center justify-center space-y-4 mb-6 px-4">
                 
                 <div id="guestGreeting" class="text-xs md:text-sm font-mono-code text-orange-200/90 tracking-widest uppercase leading-relaxed w-full text-center">
-                    ¡ESTIMADO/A INVITADO/A!<br>ESTÁS INVITADO AL RITUAL DE UNIÓN DE
+                    RITUAL DE UNIÓN DE
                 </div>
 
                 <div class="w-full flex flex-col items-center justify-center my-2">
@@ -195,6 +195,14 @@
                         <p id="guestBadge" class="mt-5 text-neon-cyan font-mono-code text-sm uppercase tracking-wider bg-[#1f060f] py-2.5 px-5 rounded-xl border border-neon-cyan/30 inline-block text-center shadow-[0_0_15px_rgba(0,243,255,0.2)]"></p>
                     </div>
 
+                    <!-- BLOQUEO SI ENTRAN SIN LINK PERSONAL -->
+                    <div id="invalidInviteBlock" class="hidden w-full max-w-md mx-auto p-6 rounded-2xl bg-[#1a050f]/95 border-2 border-neon-magenta/60 text-center space-y-3 shadow-[0_0_25px_rgba(255,0,127,0.25)]">
+                        <p class="text-sm font-display font-extrabold text-neon-magenta uppercase tracking-wider">Invitación Personal e Intransferible</p>
+                        <p class="text-xs text-gray-200 font-mono-code leading-relaxed uppercase">
+                            Para confirmar tu asistencia, por favor abre esta página desde el enlace único que te enviamos por mensaje.
+                        </p>
+                    </div>
+
                     <form id="rsvpForm" onsubmit="handleRSVPSubmit(event)" class="space-y-6 max-w-md mx-auto text-center w-full">
                         <div>
                             <label class="block text-xs font-mono-code text-neon-orange uppercase mb-2 text-center font-bold">Selecciona tu opción *</label>
@@ -228,6 +236,10 @@
                             <textarea id="guestMessage" rows="3" placeholder="Escribe un mensaje cariñoso para Catalina y Ernesto..." class="w-full px-4 py-3 rounded-xl bg-[#1f060f] border border-magenta-700/60 text-white text-sm focus:outline-none focus:border-neon-magenta text-center transition-all"></textarea>
                         </div>
 
+                        <div id="rsvpErrorMsg" class="hidden p-3 rounded-xl bg-red-950/70 border border-red-500/70 text-red-200 text-xs font-mono-code uppercase">
+                            No pudimos guardar tu respuesta por un problema de conexión. Por favor, intenta nuevamente.
+                        </div>
+
                         <button id="submitBtn" type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-neon-orange via-neon-magenta to-neon-cyan text-black font-extrabold text-base uppercase tracking-wider shadow-[0_0_20px_rgba(255,94,0,0.6)] hover:scale-[1.02] transition-all">
                             Enviar Confirmación
                         </button>
@@ -235,10 +247,19 @@
 
                     <!-- TICKET & QR -->
                     <div id="ticketResult" class="hidden mt-8 p-4 sm:p-6 rounded-2xl bg-[#1f060f]/95 border-2 border-neon-orange text-center space-y-4 flex flex-col items-center justify-center w-full max-w-full overflow-hidden shadow-[0_0_30px_rgba(255,94,0,0.4)]">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neon-green/15 border border-neon-green/60 text-neon-green text-[10px] sm:text-xs font-mono-code uppercase font-bold tracking-wider">
+                            ✅ Confirmación registrada en el sistema
+                        </div>
+
                         <h3 id="ticketTitle" class="text-lg sm:text-2xl font-display font-extrabold text-white uppercase text-center tracking-tight sm:tracking-normal glow-hover-orange px-1 max-w-full leading-snug break-words">¡Asistencia Registrada!</h3>
                         <p id="ticketGuestName" class="text-base font-bold text-neon-cyan text-center"></p>
                         
                         <div id="qrSection" class="w-full flex flex-col items-center space-y-4">
+                            <div id="ticketSummaryBox" class="w-full p-3.5 rounded-xl bg-black/50 border border-neon-cyan/30 text-left space-y-1.5 font-mono-code text-[11px] sm:text-xs text-gray-200">
+                                <p><span class="text-neon-orange font-bold uppercase">Estado:</span> <span id="summaryStatusText"></span></p>
+                                <p id="summaryDetailsRow" class="hidden"><span class="text-neon-cyan font-bold uppercase">Detalles:</span> <span id="summaryDetailsText"></span></p>
+                            </div>
+
                             <p id="ticketSubtitle" class="text-xs text-gray-300 font-mono-code text-center">Presenta este código QR el día del evento:</p>
                             <div class="bg-white p-4 rounded-2xl inline-block shadow-2xl mx-auto border-2 border-neon-orange">
                                 <img id="qrImage" src="" alt="Código QR de Acceso" class="w-36 h-36 mx-auto block rounded-lg">
@@ -287,18 +308,31 @@
     <script>
         lucide.createIcons();
 
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzbjvX04Es4S1eyKsiJoFv7tlLZNEXR-hJgxgy8g_yQ_7dbN6C-v3t7D8wDEh27PdmP/exec";
+
         let guestFullName = "";
         let guestCompanion = "";
         let hasCompanion = false;
         let kidsList = [];
         let allGuestsList = [];
+        let currentDinnerAttendees = [];
         let globalResolvedParams = new URLSearchParams();
+        let isValidInvite = false;
 
         function formatNamesList(arr) {
             if (!arr || arr.length === 0) return "";
             if (arr.length === 1) return arr[0];
             if (arr.length === 2) return `${arr[0]} Y ${arr[1]}`;
             return arr.slice(0, -1).join(', ') + ' Y ' + arr[arr.length - 1];
+        }
+
+        function safeDecode(val) {
+            if (!val) return "";
+            try {
+                return decodeURIComponent(val);
+            } catch (e) {
+                return val;
+            }
         }
 
         const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
@@ -396,11 +430,21 @@
         }
         function adjustVolume(val) { audioEl.volume = val; }
 
+        // DECODIFICADOR INTELIGENTE PARA TILDES Y Ñ (UTF-8 + FALLBACK ISO-8859-1)
         function decodificarToken(token) {
             try {
-                let base64 = token.replace(/-/g, '+').replace(/_/g, '/');
-                while (base64.length % 4) { base64 += '='; }
-                return decodeURIComponent(escape(atob(base64)));
+                let cleanToken = token.trim().replace(/-/g, '+').replace(/_/g, '/');
+                while (cleanToken.length % 4) { cleanToken += '='; }
+                const binStr = atob(cleanToken);
+                const bytes = new Uint8Array(binStr.length);
+                for (let i = 0; i < binStr.length; i++) {
+                    bytes[i] = binStr.charCodeAt(i);
+                }
+                try {
+                    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+                } catch (utfErr) {
+                    return new TextDecoder('iso-8859-1').decode(bytes);
+                }
             } catch (err) {
                 console.error("Error en decodificación base:", err);
                 return "";
@@ -408,7 +452,21 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            const rawSearch = window.location.search;
+            // MEMORIA BLINDADA: conserva identidad aunque recarguen la página
+            let rawSearch = window.location.search;
+            if (rawSearch && rawSearch.length > 1) {
+                try {
+                    localStorage.setItem('weddingParamsCataErnesto', rawSearch);
+                } catch (e) {}
+            } else {
+                try {
+                    const savedSearch = localStorage.getItem('weddingParamsCataErnesto');
+                    if (savedSearch && savedSearch.length > 1) {
+                        rawSearch = savedSearch;
+                    }
+                } catch (e) {}
+            }
+
             const urlParams = new URLSearchParams(rawSearch);
             let params = urlParams;
             const tokenId = urlParams.get('id');
@@ -418,9 +476,6 @@
                     const decoded = decodificarToken(tokenId);
                     if (decoded) {
                         params = new URLSearchParams(decoded);
-                    }
-                    if (window.history && window.history.replaceState) {
-                        window.history.replaceState(null, document.title, window.location.pathname);
                     }
                 } catch (err) { console.error("Error al desempaquetar la invitación:", err); }
             }
@@ -437,19 +492,21 @@
             kidsList = [];
             [h1, h2].forEach(h => {
                 if (h && h.toLowerCase() !== 'nan' && h.trim() !== '' && h.toLowerCase() !== 'no') {
-                    kidsList.push(decodeURIComponent(h).trim().toUpperCase());
+                    kidsList.push(safeDecode(h).trim().toUpperCase());
                 }
             });
 
             const idVal = params.get('id') || tokenId || '';
             const btnTicketInfo = document.getElementById('btnTicketInfo');
-            if (btnTicketInfo) btnTicketInfo.href = `info.html?id=${encodeURIComponent(idVal)}`;
+            if (btnTicketInfo) {
+                btnTicketInfo.href = idVal ? `info.html?id=${encodeURIComponent(idVal)}` : (rawSearch ? `info.html${rawSearch}` : 'info.html');
+            }
 
             const greetingEl = document.getElementById('guestGreeting');
             const verboSpan = document.getElementById('verboUnion');
             const labelMsg = document.querySelector('#messageSection label');
 
-            let tratoRaw = trato ? decodeURIComponent(trato).trim() : '';
+            let tratoRaw = trato ? safeDecode(trato).trim() : '';
             let tratoUpper = tratoRaw.toUpperCase();
             const tratosFemeninos = ['HERMANA', 'PRIMA', 'TIA', 'TÍA', 'ABUELITA', 'AMIGA', 'MAMA', 'MAMÁ', 'MADRE', 'SOBRINA', 'CRA', 'REINA', 'BEBE', 'AMADA'];
             let isFemale = tratosFemeninos.includes(tratoUpper);
@@ -458,8 +515,9 @@
             allGuestsList = [];
             let nameForSearch = "";
 
-            if (grupo) {
-                guestFullName = decodeURIComponent(grupo).toUpperCase();
+            if (grupo && grupo.trim() !== '' && grupo.toLowerCase() !== 'nan') {
+                isValidInvite = true;
+                guestFullName = safeDecode(grupo).trim().toUpperCase();
                 nameForSearch = `FAMILIA ${guestFullName}`;
                 let saludoGrupo = tratoRaw && tratoUpper !== 'NAN' ? tratoUpper : `FAMILIA ${guestFullName}`;
                 if (greetingEl) greetingEl.innerHTML = `¡${saludoGrupo}!<br>ESTÁN INVITADOS AL RITUAL DE UNIÓN DE`;
@@ -471,12 +529,13 @@
                     <option value="todos">¡Sí, asistirá todo el grupo familiar!</option>
                     <option value="ninguno">Lamentablemente no podremos asistir</option>
                 `;
-            } else if (invitado) {
-                guestFullName = decodeURIComponent(invitado).toUpperCase();
+            } else if (invitado && invitado.trim() !== '' && invitado.toLowerCase() !== 'nan') {
+                isValidInvite = true;
+                guestFullName = safeDecode(invitado).trim().toUpperCase();
                 allGuestsList.push(guestFullName);
 
                 if (acompanante && acompanante.toLowerCase() !== 'nan' && acompanante.trim() !== '') {
-                    guestCompanion = decodeURIComponent(acompanante).toUpperCase();
+                    guestCompanion = safeDecode(acompanante).trim().toUpperCase();
                     hasCompanion = true;
                     allGuestsList.push(guestCompanion);
                 }
@@ -508,21 +567,19 @@
                     attendanceSelect.innerHTML = `<option value="" disabled selected>-- Selecciona una opción --</option><option value="todos">¡Sí, asistiré!</option><option value="ninguno">Lamentablemente no podré asistir</option>`;
                 }
             } else {
-                guestFullName = "INVITADO GENERAL";
-                nameForSearch = guestFullName;
-                allGuestsList.push(guestFullName);
-                let prefijo = (tratoRaw && tratoUpper !== 'NAN') ? tratoUpper : 'ESTIMADO/A INVITADO/A';
-                if (greetingEl) greetingEl.innerHTML = `¡${prefijo}!<br>ESTÁS INVITADO AL RITUAL DE UNIÓN DE`;
-                if (verboSpan) verboSpan.textContent = "SEAS";
-                if (labelMsg) labelMsg.textContent = "¿Quieres dejarle un mensaje a los novios?";
-                document.getElementById('guestBadge').textContent = "Invitación General";
-                attendanceSelect.innerHTML = `<option value="" disabled selected>-- Selecciona una opción --</option><option value="todos">¡Sí, asistiré!</option><option value="ninguno">Lamentablemente no podré asistir</option>`;
+                // ACCESO SIN LINK PERSONAL: BLOQUEO TOTAL (CHAO INVITADO GENERAL)
+                isValidInvite = false;
+                if (greetingEl) greetingEl.innerHTML = `RITUAL DE UNIÓN DE`;
+                document.getElementById('guestBadge').classList.add('hidden');
+                document.getElementById('rsvpForm').classList.add('hidden');
+                document.getElementById('invalidInviteBlock').classList.remove('hidden');
+                return;
             }
 
             renderIndividualMemberSelectors();
             toggleAttendanceFields();
 
-            if (nameForSearch) {
+            if (isValidInvite && nameForSearch) {
                 checkExistingResponse(nameForSearch);
             }
         });
@@ -533,16 +590,18 @@
             submitBtn.textContent = "Sincronizando estado...";
 
             try {
-                const searchUrl = `https://script.google.com/macros/s/AKfycbzbjvX04Es4S1eyKsiJoFv7tlLZNEXR-hJgxgy8g_yQ_7dbN6C-v3t7D8wDEh27PdmP/exec?NOMBRE=*${encodeURIComponent(nameForSearch)}*&sheet=Respuestas_Web&casesensitive=false`;
+                const searchUrl = `${APPS_SCRIPT_URL}?NOMBRE=*${encodeURIComponent(nameForSearch)}*&sheet=Respuestas_Web&casesensitive=false`;
                 const response = await fetch(searchUrl);
+                if (!response.ok) throw new Error("Error consultando servidor");
                 const data = await response.json();
 
-                if (data && data.length > 0) {
+                if (Array.isArray(data) && data.length > 0) {
                     const lastRecord = data[data.length - 1];
+                    const estado = (lastRecord.ASISTENCIA || "").toUpperCase();
 
-                    if (lastRecord.ASISTENCIA !== 'PENDIENTE') {
-                        const willAttend = lastRecord.ASISTENCIA.includes('SÍ') || (lastRecord.ASISTENCIA.includes('ASISTE') && !lastRecord.ASISTENCIA.includes('NO ASISTEN'));
-                        mostrarTicket(lastRecord.NOMBRE, lastRecord.ASISTENCIA, willAttend, lastRecord.PREGUNTA);
+                    if (estado && estado !== 'PENDIENTE') {
+                        const willAttend = estado.includes('SÍ') || (estado.includes('ASISTE') && !estado.includes('NO ASISTEN'));
+                        mostrarTicket(lastRecord.NOMBRE, lastRecord.ASISTENCIA, willAttend, lastRecord.PREGUNTA || "");
                         return; 
                     }
                 }
@@ -669,22 +728,29 @@
 
         async function handleRSVPSubmit(e) {
             e.preventDefault();
+            if (!isValidInvite) return;
+
+            const errorBox = document.getElementById('rsvpErrorMsg');
+            errorBox.classList.add('hidden');
+
             const optionVal = document.getElementById('attendanceOption').value;
             if (!optionVal || optionVal === "") { alert("Por favor selecciona tu opción de asistencia."); return; }
 
             const submitBtn = document.getElementById('submitBtn');
             submitBtn.disabled = true;
-            submitBtn.textContent = "Registrando...";
+            submitBtn.textContent = "Guardando en el servidor...";
 
             let asistenciaTexto = "";
-            let finalNameStr = formatNamesList(allGuestsList);
+            const grupo = globalResolvedParams.get('grupo');
+            // Siempre guardamos el nombre completo de la invitación para que cualquier dispositivo lo encuentre después
+            const dbNameStr = grupo ? `FAMILIA ${guestFullName}` : formatNamesList(allGuestsList);
+            let ticketDisplayName = dbNameStr;
             let willAttend = false;
             let extraInfo = "";
-            const grupo = globalResolvedParams.get('grupo');
 
             if (grupo) {
-                if (optionVal === "todos") { asistenciaTexto = "SÍ ASISTE GRUPO FAMILIAR"; finalNameStr = `FAMILIA ${guestFullName}`; willAttend = true; } 
-                else { asistenciaTexto = "NO ASISTEN"; finalNameStr = `FAMILIA ${guestFullName}`; willAttend = false; }
+                if (optionVal === "todos") { asistenciaTexto = "SÍ ASISTE GRUPO FAMILIAR"; willAttend = true; } 
+                else { asistenciaTexto = "NO ASISTEN"; willAttend = false; }
             } else {
                 if (optionVal === "todos") {
                     const totalCount = allGuestsList.length > 0 ? allGuestsList.length : 1;
@@ -701,7 +767,7 @@
                     });
                     if (asistentes.length === 0) { alert("Por favor marca con 'Asiste ✅' a quien nos acompañará."); submitBtn.disabled = false; submitBtn.textContent = "Enviar Confirmación"; return; }
                     asistenciaTexto = `ASISTEN (${asistentes.length}): ${formatNamesList(asistentes)} (NO ASISTE: ${formatNamesList(noAsistentes)})`;
-                    finalNameStr = formatNamesList(asistentes);
+                    ticketDisplayName = formatNamesList(asistentes);
                     willAttend = true;
                 } else {
                     asistenciaTexto = "NO ASISTEN (0)";
@@ -725,24 +791,33 @@
                 extraInfo = `Mensaje: ${guestMessage}`;
             }
 
-            const sheetDbUrl = "https://script.google.com/macros/s/AKfycbzbjvX04Es4S1eyKsiJoFv7tlLZNEXR-hJgxgy8g_yQ_7dbN6C-v3t7D8wDEh27PdmP/exec?sheet=Respuestas_Web"; 
+            const sheetDbUrl = `${APPS_SCRIPT_URL}?sheet=Respuestas_Web`; 
             try {
-                await fetch(sheetDbUrl, {
+                const res = await fetch(sheetDbUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
                     body: JSON.stringify({
                         data: [{
-                            'NOMBRE': finalNameStr,
+                            'NOMBRE': dbNameStr,
                             'ASISTENCIA': asistenciaTexto,
                             'FECHA': new Date().toLocaleString(),
                             'PREGUNTA': extraInfo
                         }]
                     })
                 });
-            } catch (error) { console.error("Error al enviar a Google Sheets:", error); } 
-            finally { submitBtn.disabled = false; submitBtn.textContent = "Enviar Confirmación"; }
 
-            mostrarTicket(finalNameStr, asistenciaTexto, willAttend, extraInfo);
+                if (!res.ok) {
+                    throw new Error(`Error del servidor (${res.status})`);
+                }
+
+                mostrarTicket(ticketDisplayName, asistenciaTexto, willAttend, extraInfo);
+            } catch (error) {
+                console.error("Error al enviar a Google Sheets:", error);
+                errorBox.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Enviar Confirmación";
+            }
         }
 
         function mostrarTicket(finalNameStr, asistenciaTexto, willAttend, extraInfo) {
@@ -757,13 +832,24 @@
             const isPlural = allGuestsList.length > 1 || globalResolvedParams.get('grupo');
             const tratoParam = globalResolvedParams.get('trato');
             const tratosFemeninos = ['HERMANA', 'PRIMA', 'TIA', 'TÍA', 'ABUELITA', 'AMIGA', 'MAMA', 'MAMÁ', 'MADRE', 'SOBRINA', 'CRA', 'REINA', 'BEBE', 'AMADA'];
-            const isFem = tratoParam && tratosFemeninos.includes(decodeURIComponent(tratoParam).trim().toUpperCase());
+            const isFem = tratoParam && tratosFemeninos.includes(safeDecode(tratoParam).trim().toUpperCase());
             const etiquetaInvitado = isPlural ? "Invitados" : (isFem ? "Invitada" : "Invitado");
 
             if (willAttend) {
                 ticketTitle.textContent = "¡Asistencia Registrada!";
                 qrSection.style.display = "flex";
                 noAttendanceMsg.style.display = "none";
+
+                const summaryStatusEl = document.getElementById('summaryStatusText');
+                const summaryDetailsRow = document.getElementById('summaryDetailsRow');
+                const summaryDetailsEl = document.getElementById('summaryDetailsText');
+                if (summaryStatusEl) summaryStatusEl.textContent = asistenciaTexto;
+                if (extraInfo && summaryDetailsEl && summaryDetailsRow) {
+                    summaryDetailsEl.textContent = extraInfo;
+                    summaryDetailsRow.classList.remove('hidden');
+                } else if (summaryDetailsRow) {
+                    summaryDetailsRow.classList.add('hidden');
+                }
                 
                 let qrTextoMensaje = "C&E '27 - TICKET DE ACCESO\n--------------------------------\n" +
                                      etiquetaInvitado + ": " + finalNameStr + "\n" +
@@ -788,7 +874,7 @@
                 const previewContainer = document.getElementById('messagePreviewContainer');
                 const displayMsg = document.getElementById('displayGuestMessage');
                 
-                if (extraInfo.startsWith("Mensaje: ") && extraInfo !== "Mensaje: Sin mensaje") {
+                if (extraInfo && extraInfo.startsWith("Mensaje: ") && extraInfo !== "Mensaje: Sin mensaje") {
                     displayMsg.textContent = `"${extraInfo.replace("Mensaje: ", "")}"`;
                     previewContainer.style.display = "block";
                 } else {
@@ -798,14 +884,16 @@
         }
 
         async function editResponse() {
+            if (!isValidInvite) return;
             const btnEdit = document.getElementById('btnCambiarRespuesta');
             if (btnEdit) { btnEdit.disabled = true; btnEdit.textContent = "Actualizando a pendiente..."; }
 
-            const sheetDbUrl = "https://script.google.com/macros/s/AKfycbzbjvX04Es4S1eyKsiJoFv7tlLZNEXR-hJgxgy8g_yQ_7dbN6C-v3t7D8wDEh27PdmP/exec?sheet=Respuestas_Web";
-            const titularName = guestFullName || (allGuestsList.length > 0 ? allGuestsList[0] : "INVITADO GENERAL");
+            const sheetDbUrl = `${APPS_SCRIPT_URL}?sheet=Respuestas_Web`;
+            const grupo = globalResolvedParams.get('grupo');
+            const titularName = grupo ? `FAMILIA ${guestFullName}` : formatNamesList(allGuestsList);
 
             try {
-                await fetch(sheetDbUrl, {
+                const res = await fetch(sheetDbUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
                     body: JSON.stringify({
@@ -817,8 +905,13 @@
                         }]
                     })
                 });
-            } catch (err) { console.error("Error al actualizar a pendiente:", err); } 
-            finally {
+                if (!res.ok) throw new Error("Error al actualizar");
+            } catch (err) {
+                console.error("Error al actualizar a pendiente:", err);
+                alert("Hubo un problema de conexión al actualizar. Intenta de nuevo.");
+                if (btnEdit) { btnEdit.disabled = false; btnEdit.textContent = "✏️ Cambiar mi respuesta"; }
+                return;
+            } finally {
                 if (btnEdit) { btnEdit.disabled = false; btnEdit.textContent = "✏️ Cambiar mi respuesta"; }
             }
 
@@ -829,16 +922,18 @@
         }
 
         async function resetToPending() {
+            if (!isValidInvite) return;
             if (!confirm("¿Deseas dejar tu respuesta en estado PENDIENTE para confirmar más adelante?")) return;
 
             const btnReset = document.getElementById('btnResetPendiente');
             if (btnReset) { btnReset.disabled = true; btnReset.textContent = "Actualizando..."; }
 
-            const sheetDbUrl = "https://script.google.com/macros/s/AKfycbzbjvX04Es4S1eyKsiJoFv7tlLZNEXR-hJgxgy8g_yQ_7dbN6C-v3t7D8wDEh27PdmP/exec?sheet=Respuestas_Web";
-            const titularName = guestFullName || (allGuestsList.length > 0 ? allGuestsList[0] : "INVITADO GENERAL");
+            const sheetDbUrl = `${APPS_SCRIPT_URL}?sheet=Respuestas_Web`;
+            const grupo = globalResolvedParams.get('grupo');
+            const titularName = grupo ? `FAMILIA ${guestFullName}` : formatNamesList(allGuestsList);
 
             try {
-                await fetch(sheetDbUrl, {
+                const res = await fetch(sheetDbUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
                     body: JSON.stringify({
@@ -850,8 +945,13 @@
                         }]
                     })
                 });
-            } catch (err) { console.error("Error al resetear:", err); } 
-            finally {
+                if (!res.ok) throw new Error("Error al resetear");
+            } catch (err) {
+                console.error("Error al resetear:", err);
+                alert("Hubo un problema de conexión al actualizar. Intenta de nuevo.");
+                if (btnReset) { btnReset.disabled = false; btnReset.textContent = "⏳ Dejar en Pendiente"; }
+                return;
+            } finally {
                 if (btnReset) { btnReset.disabled = false; btnReset.textContent = "⏳ Dejar en Pendiente"; }
             }
 
